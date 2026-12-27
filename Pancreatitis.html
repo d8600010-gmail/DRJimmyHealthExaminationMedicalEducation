@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>急性胰臟炎急診實戰紀實與警訊解析｜槑喆醫師臨床筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Tinted fills & organ diagram tokens */
+      --ok-tint: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --alert-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --warn-tint: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --bruise-tint: color-mix(in srgb, var(--data-4) 36%, var(--error));
+
+      /* Fonts */
+      --font-headline: 'Figtree', 'Noto Sans TC', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', 'Noto Sans TC', sans-serif;
+      --font-label: 'Figtree', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .lede {
+      font-size: 1.125em;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Status cards (Vitals Treatment #1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    /* Chips (Vitals Treatment #4) */
+    .chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-tint);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warn-tint);
+      color: var(--on-surface);
+    }
+
+    /* Section wrapper */
+    .band-wash {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--card-border);
+    }
+
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    /* Vital Figures Grid */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .vital-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .vital-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+
+    .vital-caption {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--error);
+      font-weight: 600;
+    }
+    .vital-caption[data-tone="ok"] { color: var(--secondary); }
+    .vital-caption[data-tone="neutral"] { color: var(--on-surface-variant); font-weight: 400; }
+
+    /* Mini reference range meter inside vital cards */
+    .range-meter {
+      margin: var(--space-sm) 0 var(--space-xs);
+      position: relative;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      overflow: hidden;
+    }
+    .range-meter-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--ok-tint);
+      border-left: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+    }
+    .range-meter-marker {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      width: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--error);
+      transform: translateX(-50%);
+    }
+    .range-legend {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Story Callout */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    /* Timeline Interactive Section */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .step-btn.is-active {
+      background: var(--background);
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .step-btn.is-active[data-severity="alert"] {
+      border-left-color: var(--error);
+    }
+    .step-btn.is-active[data-severity="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .step-summary {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .timeline-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .telemetry-chart-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+      min-height: 210px;
+    }
+
+    .telemetry-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .telemetry-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-metric {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .mini-metric-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .mini-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Severity Split Bar & Pathophysiology */
+    .split-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .proportion-bar {
+      display: flex;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-md) 0 var(--space-sm);
+      border: var(--card-border);
+    }
+
+    .prop-mild {
+      width: 80%;
+      background: var(--ok-tint);
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .prop-severe {
+      width: 20%;
+      background: var(--alert-tint);
+      color: var(--error);
+      border-left: 2px solid var(--error);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .mech-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .mech-diagram-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-pill:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-pill.is-active[data-mode="storm"] {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .organ-cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .organ-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .organ-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .organ-btn.is-active {
+      border-left-color: var(--error);
+      box-shadow: var(--card-lift);
+      background: var(--background);
+    }
+
+    /* Treatment Table */
+    .table-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.clinical-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    table.clinical-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.96rem;
+    }
+
+    table.clinical-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Red Flag Body Map & Comparison */
+    .body-map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .body-svg-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hotspot-btn {
+      cursor: pointer;
+    }
+
+    .hotspot-btn:focus-visible circle.hotspot-ring {
+      stroke: var(--focus);
+      stroke-width: 3;
+    }
+
+    .sign-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .sign-tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sign-tab-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .sign-tab-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive Risk & Triage Checklist */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .check-group {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.is-red input[type="checkbox"] {
+      accent-color: var(--error);
+    }
+
+    .triage-result {
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .triage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Prevention 4-card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* References & Closing */
+    .ref-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .divider {
+      border: none;
+      border-top: var(--card-border);
+      margin: var(--space-lg) 0;
+    }
+
+    @container (max-width: 399px) {
+      .detail-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .timeline-layout,
+      .mech-layout,
+      .body-map-grid,
+      .triage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .band-wash {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .compare-grid,
+      .sign-tabs {
+        grid-template-columns: 1fr;
+      }
+      .detail-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. HERO & CASE HOOK -->
+      <header class="hero">
+        <div class="kicker">槑喆醫師急診臨床筆記｜急性胰臟炎重症紀實</div>
+        <h1 class="title">以為只是吃壞肚子？肚臍周圍那塊神秘瘀青，竟是身體發出的「最後通牒」</h1>
+        <p class="lede">
+          四十多歲的阿豪（化名）平常生活獨立，甚至已經戒酒兩年，僅追蹤高血壓與糖尿病。幾天前他上腹劇痛、嘔吐，原以為只是胃痛或吃壞肚子，轉入急診時卻已出現肺水腫、整天無尿與血壓崩盤——這是一場與死神拔河的「嚴重急性胰臟炎」合併多重器官衰竭。
+        </p>
+
+        <div class="vitals-grid" aria-label="阿豪轉入急診時的關鍵生理指標與正常參考範圍">
+          <article class="status-card" data-status="alert">
+            <div class="vital-label">
+              <span>動脈血壓（BP）</span>
+              <span class="chip" data-status="alert">重度休克</span>
+            </div>
+            <div class="vital-value">92/85 <span style="font-size: 0.6em; font-weight: 600;">mmHg</span></div>
+            <div class="range-meter" aria-hidden="true">
+              <div class="range-meter-band" style="left: 42%; width: 32%;"></div>
+              <div class="range-meter-marker" style="left: 24%;"></div>
+            </div>
+            <div class="range-legend">正常收縮壓參考：90–120 mmHg（脈壓僅 7）</div>
+            <div class="vital-caption">血管內嚴重缺水，血壓急遽滑落</div>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div class="vital-label">
+              <span>心搏速率（HR）</span>
+              <span class="chip" data-status="alert">心搏過速</span>
+            </div>
+            <div class="vital-value">&gt; 120 <span style="font-size: 0.6em; font-weight: 600;">下/分</span></div>
+            <div class="range-meter" aria-hidden="true">
+              <div class="range-meter-band" style="left: 25%; width: 35%;"></div>
+              <div class="range-meter-marker" style="left: 84%;"></div>
+            </div>
+            <div class="range-legend">正常靜息參考：60–100 下/分</div>
+            <div class="vital-caption">心臟代償性狂跳，隨後惡化為 PEA</div>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div class="vital-label">
+              <span>血清鈣離子（Ca）</span>
+              <span class="chip" data-status="alert">危險低血鈣</span>
+            </div>
+            <div class="vital-value">5.7 <span style="font-size: 0.6em; font-weight: 600;">mg/dL</span></div>
+            <div class="range-meter" aria-hidden="true">
+              <div class="range-meter-band" style="left: 55%; width: 25%;"></div>
+              <div class="range-meter-marker" style="left: 18%;"></div>
+            </div>
+            <div class="range-legend">成人參考範圍：約 8.5–10.5 mg/dL</div>
+            <div class="vital-caption">脂肪壞死皂化抓走鈣離子，誘發心律不整</div>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div class="vital-label">
+              <span>腎臟排尿與呼吸</span>
+              <span class="chip" data-status="alert">多重器官衰竭</span>
+            </div>
+            <div class="vital-value">整天無尿</div>
+            <div class="range-meter" aria-hidden="true">
+              <div class="range-meter-band" style="left: 45%; width: 45%;"></div>
+              <div class="range-meter-marker" style="left: 6%;"></div>
+            </div>
+            <div class="range-legend">警訊門檻：超過 6–8 小時無排尿</div>
+            <div class="vital-caption">合併肺水腫喘不過氣，立即插管急救</div>
+          </article>
+        </div>
+      </header>
+
+      <!-- 2. INTERACTIVE EMERGENCY TIMELINE -->
+      <section class="band-wash" aria-labelledby="timeline-heading">
+        <div class="section-head">
+          <h2 id="timeline-heading" class="section-title">急診室搶救時間軸：從「胃痛」誤判到 ROSC 恢復心跳</h2>
+          <p class="section-sub">
+            點擊下方五個臨床轉折階段，觀察阿豪的生命徵象變化與急診團隊的關鍵處置。
+          </p>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="timeline-steps" role="tablist" aria-label="阿豪急診病程階段">
+            <button type="button" class="step-btn is-active" id="tl-btn-0" role="tab" aria-selected="true" data-severity="warn" onclick="selectTimelineStage(0)">
+              <div class="step-head">
+                <span>階段 1｜發病前幾天：誤以為只是胃痛</span>
+                <span class="chip" data-status="warn">早期警訊</span>
+              </div>
+              <div class="step-summary">上腹劇痛、持續嘔吐，原以為吃壞肚子，外院急診確診急性胰臟炎後住院點滴治療。</div>
+            </button>
+
+            <button type="button" class="step-btn" id="tl-btn-1" role="tab" aria-selected="false" data-severity="alert" onclick="selectTimelineStage(1)">
+              <div class="step-head">
+                <span>階段 2｜救護車轉入：發現庫倫氏徵象</span>
+                <span class="chip" data-status="alert">危急轉診</span>
+              </div>
+              <div class="step-summary">呼吸急促如跑完馬拉松、肺水腫、整天無尿，掀開衣服赫見肚臍周圍青紫色瘀斑。</div>
+            </button>
+
+            <button type="button" class="step-btn" id="tl-btn-2" role="tab" aria-selected="false" data-severity="alert" onclick="selectTimelineStage(2)">
+              <div class="step-head">
+                <span>階段 3｜急診全面接管：插管與輸液</span>
+                <span class="chip" data-status="alert">呼吸衰竭</span>
+              </div>
+              <div class="step-summary">血壓 92/85、心跳破 120、血鈣掉到 5.7 mg/dL，立即插管接呼吸器、置放中心靜脈與動脈導管。</div>
+            </button>
+
+            <button type="button" class="step-btn" id="tl-btn-3" role="tab" aria-selected="false" data-severity="alert" onclick="selectTimelineStage(3)">
+              <div class="step-head">
+                <span>階段 4｜傍晚 17:30：突發 PEA 心搏停止</span>
+                <span class="chip" data-status="alert">啟動 CPR</span>
+              </div>
+              <div class="step-summary">監視器長鳴、血壓崩盤，心電圖呈無脈性電氣活動（PEA），團隊壓胸並接力給藥。</div>
+            </button>
+
+            <button type="button" class="step-btn" id="tl-btn-4" role="tab" aria-selected="false" data-severity="ok" onclick="selectTimelineStage(4)">
+              <div class="step-head">
+                <span>階段 5｜CPR 五分鐘後：ROSC 恢復循環</span>
+                <span class="chip">成功挽回</span>
+              </div>
+              <div class="step-summary">波形重新跳動，成功恢復自發性循環（ROSC），接續多重升壓劑與鎮靜藥物等待 ICU 接手。</div>
+            </button>
+          </div>
+
+          <div class="timeline-panel card-wrapper" aria-live="polite">
+            <div class="telemetry-chart-wrap">
+              <div class="telemetry-title">臨床病程與血壓趨勢示意（收縮壓變化軌跡）</div>
+              <div class="telemetry-sub">綠色區域為成人正常收縮壓參考範圍（90–120 mmHg）；圓點標示目前選取階段</div>
+              <svg viewBox="0 0 460 155" width="100%" style="display: block; height: auto;" role="img" aria-label="阿豪五階段臨床病程與血壓趨勢圖">
+                <!-- Normal target band: 90-120 mmHg -->
+                <rect x="44" y="28" width="396" height="38" fill="var(--tertiary)" fill-opacity="0.14" rx="2"></rect>
+                <text x="434" y="42" text-anchor="end" font-size="10" font-weight="600" fill="var(--secondary)">正常參考帶 90–120 mmHg</text>
+
+                <!-- Horizontal gridlines -->
+                <line x1="44" y1="28" x2="440" y2="28" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="44" y1="66" x2="440" y2="66" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="44" y1="104" x2="440" y2="104" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="44" y1="132" x2="440" y2="132" stroke="var(--outline)" stroke-width="1"></line>
+
+                <!-- Y labels -->
+                <text x="38" y="32" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">120</text>
+                <text x="38" y="70" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">90</text>
+                <text x="38" y="108" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">40</text>
+                <text x="38" y="135" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">0</text>
+
+                <!-- Context baseline path -->
+                <polyline points="68,45 156,64 244,72 332,126 420,68" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <!-- Turning point annotation -->
+                <line x1="332" y1="126" x2="332" y2="90" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="2 2"></line>
+                <text x="332" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">17:30 PEA 停止</text>
+
+                <!-- Stage points -->
+                <g id="tl-chart-dots">
+                  <circle cx="68" cy="45" r="5" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                  <circle cx="156" cy="64" r="5" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                  <circle cx="244" cy="72" r="5" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                  <circle cx="332" cy="126" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.5"></circle>
+                  <circle cx="420" cy="68" r="5" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2.5"></circle>
+                </g>
+                <circle id="tl-active-ring" cx="68" cy="45" r="9" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2"></circle>
+
+                <!-- X stage labels -->
+                <text x="68" y="148" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">階段 1</text>
+                <text x="156" y="148" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">階段 2</text>
+                <text x="244" y="148" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">階段 3</text>
+                <text x="332" y="148" text-anchor="middle" font-size="10" fill="var(--error)" font-weight="700">階段 4</text>
+                <text x="420" y="148" text-anchor="middle" font-size="10" fill="var(--secondary)" font-weight="700">階段 5</text>
+              </svg>
+            </div>
+
+            <div id="tl-detail-box">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <h3 id="tl-detail-title" class="card-title" style="margin: 0;">階段 1｜發病初期：容易被忽略的上腹痛</h3>
+                <span id="tl-detail-chip" class="chip" data-status="warn">早期警訊</span>
+              </div>
+              <p id="tl-detail-desc" style="color: var(--on-surface); margin-bottom: var(--space-md);">
+                阿豪出現劇烈上腹痛與持續嘔吐，一開始以為只是「吃壞肚子」或胃痛老毛病。到外院急診檢查後才確診為急性胰臟炎，並開始住院接受點滴輸液治療。
+              </p>
+              <div class="detail-metrics">
+                <div class="mini-metric">
+                  <div class="mini-metric-label">關鍵體徵</div>
+                  <div id="tl-m1" class="mini-metric-val">上腹劇痛、嘔吐</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="mini-metric-label">器官警訊</div>
+                  <div id="tl-m2" class="mini-metric-val">尚在局部發炎期</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="mini-metric-label">臨床處置</div>
+                  <div id="tl-m3" class="mini-metric-val">外院確診並輸液</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PATHOPHYSIOLOGY: WHY DOES THE PANCREAS DIGEST ITSELF? -->
+      <section aria-labelledby="mech-heading">
+        <div class="section-head prose-col">
+          <h2 id="mech-heading" class="section-title">沒喝酒也會得？「消化酵素工廠」如何變成自我消化的風暴</h2>
+          <p class="section-sub">
+            很多人聽到胰臟炎，第一反應總是「酒喝太多」。但像阿豪早已戒酒兩年，仍可能因代謝或膽道阻塞引發重症。根據實證醫學資料庫 UpToDate 與國際胰臟學會指引，多數患者為輕度，但一旦約兩成進展為組織壞死，體內便會引爆失控的「細胞激素風暴（SIRS）」。
+          </p>
+        </div>
+
+        <!-- 80% vs 20% Split Card -->
+        <div class="split-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <h3 class="card-title" style="margin: 0;">急性胰臟炎的臨床嚴重度分布</h3>
+            <span class="chip" data-status="info">來源：UpToDate / 國際胰臟學會指引</span>
+          </div>
+          <div class="proportion-bar" role="img" aria-label="約 80% 屬於輕度胰臟炎，約 20% 會演變為中重度或嚴重急性胰臟炎">
+            <div class="prop-mild">約 80% 輕度｜住院輸液休息數天多可康復</div>
+            <div class="prop-severe">約 20% 中重度／重症</div>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+            台灣最常見三大塞車原因：<strong>膽結石卡住總膽管</strong>、<strong>長期飲酒</strong>、<strong>嚴重高三酸甘油酯血症</strong>。當這兩成病人發生胰臟組織壞死，將引發全身血管滲水與多重器官骨牌效應。
+          </p>
+        </div>
+
+        <div class="mech-layout">
+          <div class="mech-diagram-box">
+            <div class="mode-switch" role="group" aria-label="切換正常生理與重症風暴圖解">
+              <button type="button" class="btn-pill is-active" id="mode-btn-normal" data-mode="normal" onclick="setPancreasMode('normal')">正常運作：酵素安全送達十二指腸</button>
+              <button type="button" class="btn-pill" id="mode-btn-storm" data-mode="storm" onclick="setPancreasMode('storm')">出口塞車：自我消化與 SIRS 風暴</button>
+            </div>
+
+            <svg viewBox="0 0 480 280" width="100%" style="display: block; height: auto;" role="img" aria-label="胰臟消化酵素輸送與阻塞自我消化示意圖">
+              <!-- Background frame -->
+              <rect x="4" y="4" width="472" height="272" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+
+              <!-- Duodenum C-loop -->
+              <path d="M 105 42 C 42 42, 42 224, 118 224 L 152 224" fill="none" stroke="var(--outline)" stroke-width="34" stroke-linecap="round" opacity="0.22"></path>
+              <path d="M 105 42 C 42 42, 42 224, 118 224 L 152 224" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="4 3"></path>
+              <text x="58" y="34" font-size="12" font-weight="700" fill="var(--on-surface)">十二指腸</text>
+
+              <!-- Common Bile Duct -->
+              <path d="M 148 24 L 148 92 L 106 122" fill="none" stroke="var(--tertiary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"></path>
+              <text x="162" y="42" font-size="11" font-weight="600" fill="var(--on-surface-variant)">總膽管（膽汁通道）</text>
+
+              <!-- Pancreas body -->
+              <path id="svg-pancreas-shape" d="M 122 128 C 120 100, 185 96, 260 112 C 335 128, 405 118, 424 138 C 436 152, 412 178, 345 174 C 275 170, 210 184, 148 176 C 122 172, 124 152, 122 128 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"></path>
+              <text x="278" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">胰臟（消化酵素工廠）</text>
+
+              <!-- Main pancreatic duct -->
+              <path d="M 390 144 C 310 144, 215 140, 108 134" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></path>
+
+              <!-- Normal flow arrow -->
+              <g id="svg-flow-normal">
+                <path d="M 185 138 L 122 134" fill="none" stroke="var(--tertiary)" stroke-width="3"></path>
+                <polygon points="112,134 126,127 125,141" fill="var(--tertiary)"></polygon>
+                <rect x="175" y="196" width="276" height="58" rx="8" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+                <text x="190" y="219" font-size="13" font-weight="700" fill="var(--secondary)">正常輸送模式</text>
+                <text x="190" y="240" font-size="12" fill="var(--on-surface-variant)">強效消化液乖乖送入十二指腸分解食物，不傷胰臟本身。</text>
+              </g>
+
+              <!-- Storm / Blockage state -->
+              <g id="svg-flow-storm" style="display: none;">
+                <!-- Stone / Blockage -->
+                <circle cx="114" cy="128" r="11" fill="var(--error)"></circle>
+                <text x="114" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-error)">塞</text>
+                <text x="72" y="166" font-size="11" font-weight="700" fill="var(--error)">出口阻塞</text>
+
+                <!-- Reverse activation bursts -->
+                <circle cx="210" cy="136" r="16" fill="var(--error)" fill-opacity="0.18" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+                <circle cx="325" cy="150" r="18" fill="var(--error)" fill-opacity="0.18" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+
+                <rect x="175" y="196" width="276" height="58" rx="8" fill="var(--alert-tint)" stroke="var(--error)" stroke-width="1.5"></rect>
+                <text x="190" y="219" font-size="13" font-weight="700" fill="var(--error)">酵素提前活化｜開始消化自己</text>
+                <text x="190" y="240" font-size="12" fill="var(--on-surface)">胰臟壞死引爆 SIRS 細胞激素風暴，波及腎、肺與心臟。</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="organ-cards">
+            <h3 class="card-title" style="margin-bottom: 0;">點選查看「細胞激素風暴」三大致命骨牌效應</h3>
+
+            <button type="button" class="organ-btn is-active" id="org-btn-0" onclick="selectOrganCascade(0)">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <strong>1. 血管內大缺水：休克與「無尿」腎衰竭</strong>
+                <span class="chip" data-status="alert">第三空間流失</span>
+              </div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+                發炎風暴讓全身血管像「破了洞的水管」般瘋狂滲水（第三空間體液流失），造成血壓驟降休克；腎臟因灌流不足而罷工，出現無尿與急性腎衰竭。
+              </p>
+            </button>
+
+            <button type="button" class="organ-btn" id="org-btn-1" onclick="selectOrganCascade(1)">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <strong>2. 肺部淹大水：肺水腫與呼吸窘迫（ARDS）</strong>
+                <span class="chip" data-status="alert">需緊急插管</span>
+              </div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+                血管滲出的水分與發炎物質湧入肺部，導致肺水腫、肋膜積液，甚至進展為急性呼吸窘迫症候群（ARDS），使病人極度喘促、必須插管仰賴呼吸器。
+              </p>
+            </button>
+
+            <button type="button" class="organ-btn" id="org-btn-2" onclick="selectOrganCascade(2)">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <strong>3. 電解質風暴：低血鈣與心搏停止風險</strong>
+                <span class="chip" data-status="alert">皂化反應</span>
+              </div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+                壞死的脂肪組織會透過「皂化反應」把血液中的鈣離子大量抓走，導致低血鈣（阿豪僅剩 5.7 mg/dL），直接干擾心肌收縮與神經傳導，是誘發心律不整甚至 PEA 心搏停止的危險推手。
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EVIDENCE-BASED TREATMENT -->
+      <section class="band-wash" aria-labelledby="tx-heading">
+        <div class="section-head prose-col">
+          <h2 id="tx-heading" class="section-title">實證醫療如何救命？掌握發病前 24 至 48 小時的黃金處置</h2>
+          <p class="section-sub">
+            面對急轉直下的重症胰臟炎，現代實證醫學（UpToDate、ACG 指引與 WATERFALL 臨床試驗）強調精準輸液與器官支持，而非盲目大量灌水或常規濫用抗生素。
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">治療支柱</th>
+                <th style="width: 44%;">核心臨床做法</th>
+                <th style="width: 32%;">生理目標與實證重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>早期目標導向適度輸液</strong></td>
+                <td>發病前 24–48 小時精準補充靜脈輸液，首選<strong>乳酸林格氏液（Lactated Ringer's solution）</strong>。</td>
+                <td>補足血管內流失水分，維持胰臟與腎臟血流，避免過度輸液加重肺水腫。</td>
+              </tr>
+              <tr>
+                <td><strong>呼吸、電解質與血糖監測</strong></td>
+                <td>嚴密追蹤血氧與呼吸功，適時氣管插管；監控並矯正低血鈣與高血糖。</td>
+                <td>預防 ARDS 惡化缺氧，並降低嚴重低血鈣誘發致命心律不整的風險。</td>
+              </tr>
+              <tr>
+                <td><strong>疼痛控制與早期腸道營養</strong></td>
+                <td>給予適當止痛支持；在臨床條件允許時，盡早由腸道灌食恢復進食。</td>
+                <td>早期腸道營養能維持腸道黏膜屏障完整，減少細菌移生引發感染。</td>
+              </tr>
+              <tr>
+                <td><strong>審慎使用廣效性抗生素</strong></td>
+                <td>不常規預防性投藥；僅在懷疑合併壞死性感染時，及時給予廣效性抗生素。</td>
+                <td>針對真實細菌感染精準打擊，同時避免抗藥性菌株產生。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. RED FLAG BODY MAP & GASTRIC PAIN COMPARISON -->
+      <section aria-labelledby="redflag-heading">
+        <div class="section-head prose-col">
+          <h2 id="redflag-heading" class="section-title">急診醫師的生死提醒：別把「胰臟求救訊號」當成普通胃痛</h2>
+          <p class="section-sub">
+            點選左側身體部位或右側臨床徵象，認識兩個極度危險的體表出血徵象，以及為什麼「沒尿」有時比「肚子痛」更可怕。
+          </p>
+        </div>
+
+        <div class="body-map-grid">
+          <div class="body-svg-card">
+            <div style="font-family: var(--font-headline); font-weight: 700; font-size: 0.95rem; color: var(--on-surface);">
+              臨床身體警訊互動檢查圖
+            </div>
+            <svg viewBox="0 0 280 340" width="260" style="display: block; max-width: 100%; height: auto;" role="img" aria-label="急性胰臟炎身體警訊部位示意圖">
+              <!-- Simple torso outline -->
+              <path d="M 96 42 C 96 22, 184 22, 184 42 L 220 72 L 212 184 L 204 298 L 76 298 L 68 184 L 60 72 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></path>
+              <!-- Ribcage guide -->
+              <path d="M 86 92 C 110 118, 170 118, 194 92" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"></path>
+
+              <!-- Grey Turner's bilateral flanks -->
+              <ellipse cx="78" cy="202" rx="14" ry="26" fill="var(--bruise-tint)" opacity="0.48"></ellipse>
+              <ellipse cx="202" cy="202" rx="14" ry="26" fill="var(--bruise-tint)" opacity="0.48"></ellipse>
+
+              <!-- Cullen's periumbilical bruise -->
+              <circle cx="140" cy="212" r="22" fill="var(--bruise-tint)" opacity="0.55"></circle>
+              <circle cx="140" cy="212" r="4" fill="var(--on-surface)"></circle>
+
+              <!-- Hotspot 0: Epigastric radiating pain -->
+              <g class="hotspot-btn" role="button" tabindex="0" aria-label="檢視上腹痛穿透至背後" onclick="selectRedFlag(0)" onkeydown="handleHotspotKey(event, 0)">
+                <circle class="hotspot-ring" id="hs-ring-0" cx="140" cy="148" r="18" fill="var(--error)" fill-opacity="0.18" stroke="var(--error)" stroke-width="2.5"></circle>
+                <circle cx="140" cy="148" r="6" fill="var(--error)"></circle>
+                <text x="164" y="152" font-size="11" font-weight="700" fill="var(--on-surface)">上腹深處劇痛</text>
+              </g>
+
+              <!-- Hotspot 1: Cullen's sign -->
+              <g class="hotspot-btn" role="button" tabindex="0" aria-label="檢視庫倫氏徵象：肚臍周圍瘀青" onclick="selectRedFlag(1)" onkeydown="handleHotspotKey(event, 1)">
+                <circle class="hotspot-ring" id="hs-ring-1" cx="140" cy="212" r="20" fill="none" stroke="var(--primary)" stroke-width="2"></circle>
+                <text x="140" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">肚臍瘀青（Cullen）</text>
+              </g>
+
+              <!-- Hotspot 2: Grey Turner's sign -->
+              <g class="hotspot-btn" role="button" tabindex="0" aria-label="檢視格雷特納氏徵象：兩側腰部瘀青" onclick="selectRedFlag(2)" onkeydown="handleHotspotKey(event, 2)">
+                <circle class="hotspot-ring" id="hs-ring-2" cx="78" cy="202" r="18" fill="none" stroke="var(--primary)" stroke-width="2"></circle>
+                <circle cx="202" cy="202" r="18" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+                <text x="48" y="244" font-size="11" font-weight="700" fill="var(--on-surface)">側腰瘀青</text>
+              </g>
+
+              <!-- Hotspot 3: Anuria / Kidney perfusion -->
+              <g class="hotspot-btn" role="button" tabindex="0" aria-label="檢視少尿無尿與休克喘促" onclick="selectRedFlag(3)" onkeydown="handleHotspotKey(event, 3)">
+                <circle class="hotspot-ring" id="hs-ring-3" cx="140" cy="276" r="16" fill="var(--warning)" fill-opacity="0.2" stroke="var(--primary)" stroke-width="2"></circle>
+                <circle cx="140" cy="276" r="5" fill="var(--warning)"></circle>
+                <text x="140" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">無尿／喘促休克</text>
+              </g>
+            </svg>
+            <div style="font-size: 0.84rem; color: var(--on-surface-variant); text-align: center;">
+              點擊圖上標記部位或右側按鈕切換解說
+            </div>
+          </div>
+
+          <div>
+            <div class="sign-tabs" role="tablist" aria-label="四大臨床危險線索">
+              <button type="button" class="sign-tab-btn is-active" id="rf-btn-0" role="tab" aria-selected="true" onclick="selectRedFlag(0)">1. 穿透背部的上腹劇痛</button>
+              <button type="button" class="sign-tab-btn" id="rf-btn-1" role="tab" aria-selected="false" onclick="selectRedFlag(1)">2. Cullen's sign（肚臍瘀青）</button>
+              <button type="button" class="sign-tab-btn" id="rf-btn-2" role="tab" aria-selected="false" onclick="selectRedFlag(2)">3. Grey Turner's sign（側腰瘀青）</button>
+              <button type="button" class="sign-tab-btn" id="rf-btn-3" role="tab" aria-selected="false" onclick="selectRedFlag(3)">4. 沒尿、口渴與呼吸急促</button>
+            </div>
+
+            <article id="rf-detail-card" class="status-card" data-status="alert" aria-live="polite">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <h3 id="rf-title" class="card-title" style="margin: 0;">1. 不要把「胰臟痛」當成普通胃痛</h3>
+                <span id="rf-badge" class="chip" data-status="alert">胃藥無效</span>
+              </div>
+              <p id="rf-body">
+                急性胰臟炎的疼痛通常位於上腹部或肚臍上方，常在吃飽（尤其是油膩大餐）後加劇，痛感常會「穿透到背後」，身體往前傾、蜷縮起來會稍微舒服一點，單吃胃藥完全不會改善。
+              </p>
+            </article>
+
+            <div class="compare-grid">
+              <div class="status-card" data-status="ok">
+                <div class="vital-label"><span>一般胃痛／吃壞肚子</span></div>
+                <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+                  多為悶痛或絞痛、常限於上腹或下腹，制酸劑或胃藥常有暫時緩解感，排尿與呼吸通常正常。
+                </p>
+              </div>
+              <div class="status-card" data-status="alert">
+                <div class="vital-label"><span>急性胰臟炎警訊</span></div>
+                <p style="font-size: 0.92rem; color: var(--on-surface); margin: 0;">
+                  吃飽油膩大餐後劇痛穿透至背部，前傾蜷縮略緩，胃藥無效，且可能伴隨喘促與無尿。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INTERACTIVE SELF-CHECK & TRIAGE -->
+      <section class="band-wash" aria-labelledby="triage-heading">
+        <div class="section-head prose-col">
+          <h2 id="triage-heading" class="section-title">高風險因子與急診紅旗警訊自我檢核</h2>
+          <p class="section-sub">
+            勾選符合自身或親友的現況，系統會依據急診醫學紅旗指標即時整理建議行動（本檢核僅供衛教參考，不能取代醫師親自診療）。
+          </p>
+        </div>
+
+        <div class="triage-grid">
+          <div class="check-group">
+            <h3 class="card-title">A. 日常體質與慢性風險因子</h3>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+              評估是否屬於需要積極追蹤血脂、血糖與膽道健康的族群：
+            </p>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" class="risk-check" onchange="updateTriageResult()">
+                <span>高三酸甘油酯血症（特別是超過 500 甚至 1000 mg/dL）</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="risk-check" onchange="updateTriageResult()">
+                <span>已知有膽結石，或吃完油膩食物常右上腹悶痛</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="risk-check" onchange="updateTriageResult()">
+                <span>患有糖尿病或血糖控制不穩定</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="risk-check" onchange="updateTriageResult()">
+                <span>仍有飲酒習慣，或近期常有大魚大肉、暴飲暴食應酬</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="check-group">
+            <h3 class="card-title">B. 急診就醫紅旗警訊（需立即評估）</h3>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+              若目前正出現以下任一症狀，代表身體可能正在發出求救訊號：
+            </p>
+            <div class="check-list">
+              <label class="check-item is-red">
+                <input type="checkbox" class="red-check" onchange="updateTriageResult()">
+                <span>劇烈上腹痛並穿透至背後，吃胃藥無效</span>
+              </label>
+              <label class="check-item is-red">
+                <input type="checkbox" class="red-check" onchange="updateTriageResult()">
+                <span>持續嘔吐無法進食，或發燒畏寒</span>
+              </label>
+              <label class="check-item is-red">
+                <input type="checkbox" class="red-check" onchange="updateTriageResult()">
+                <span>超過 6–8 小時幾乎沒有排尿、嚴重口乾或頭暈站不穩</span>
+              </label>
+              <label class="check-item is-red">
+                <input type="checkbox" class="red-check" onchange="updateTriageResult()">
+                <span>呼吸急促、心跳過快、意識模糊，或肚臍／側腰出現不明青紫瘀斑</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="triage-output" class="status-card triage-result" data-status="ok" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <h3 id="triage-title" class="card-title" style="margin: 0;">目前未勾選紅旗警訊：持續落實日常護胰與定期健檢</h3>
+            <span id="triage-chip" class="chip">常規追蹤</span>
+          </div>
+          <p id="triage-desc" style="margin: 0;">
+            建議保持低油低糖飲食、避免暴飲暴食與飲酒，並於健康檢查時定期追蹤血脂（三酸甘油酯）、血糖與腹部超音波。
+          </p>
+          <div class="triage-actions">
+            <span id="triage-count" style="font-size: 0.88rem; color: var(--on-surface-variant);">
+              已勾選：風險因子 0 項｜紅旗警訊 0 項
+            </span>
+            <button type="button" class="btn-secondary" onclick="resetTriageChecks()">清除所有勾選</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PREVENTION & CLOSING + REFERENCES -->
+      <section aria-labelledby="prev-heading">
+        <div class="section-head prose-col">
+          <h2 id="prev-heading" class="section-title">遠離胰臟炎威脅：日常生活做得到的四件事</h2>
+          <p class="section-sub">
+            許多重症爆發前都曾透過疼痛、喘不過氣或排尿減少發出警訊。將這四個預防行動納入日常，別再用「只是吃壞肚子」安慰自己。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card-wrapper">
+            <article class="status-card" data-status="ok" style="height: 100%;">
+              <div class="step-badge">1</div>
+              <h3 class="card-title">控制三酸甘油酯與血糖</h3>
+              <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+                高油、高糖飲食容易讓血脂飆升。當三酸甘油酯超過 500 甚至 1000 mg/dL 時，極易誘發急性胰臟炎；糖尿病患者（如阿豪）更應穩定控糖以減少代謝壓力。
+              </p>
+            </article>
+          </div>
+
+          <div class="card-wrapper">
+            <article class="status-card" data-status="ok" style="height: 100%;">
+              <div class="step-badge">2</div>
+              <h3 class="card-title">正視膽結石問題</h3>
+              <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+                健檢若發現膽結石，且平常吃完油膩食物容易右上腹悶痛，請務必諮詢肝膽腸胃科或外科醫師評估處理，避免小石頭掉進總膽管引發胰臟大災難。
+              </p>
+            </article>
+          </div>
+
+          <div class="card-wrapper">
+            <article class="status-card" data-status="ok" style="height: 100%;">
+              <div class="step-badge">3</div>
+              <h3 class="card-title">徹底戒酒與避免暴飲暴食</h3>
+              <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+                酒精對胰臟細胞具有直接毒性；即使平常喝得少，短期內大量飲酒或大魚大肉，仍可能成為壓垮胰臟的最後一根稻草。
+              </p>
+            </article>
+          </div>
+
+          <div class="card-wrapper">
+            <article class="status-card" data-status="alert" style="height: 100%;">
+              <div class="step-badge" style="background: var(--alert-tint); color: var(--error);">4</div>
+              <h3 class="card-title">牢記急診就醫紅旗警訊</h3>
+              <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+                劇烈上腹痛合併背後痛、持續嘔吐無法進食、發燒畏寒、呼吸急促、心跳過快、意識模糊，或超過 6–8 小時無排尿，請立即前往急診，切勿自行吃止痛藥硬撐。
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="callout prose-col">
+          <h3 class="card-title" style="color: var(--on-primary-container);">急救室裡的體悟</h3>
+          <p>
+            「看著心電圖重新跳動的那一刻，我們深刻體會到生命的脆弱與韌性。許多重症在爆發前，其實都曾透過疼痛、喘不過氣或排尿減少發出求救訊號。希望阿豪的故事，能成為大家心中的一盞警世燈。」—— 槑喆醫師
+          </p>
+        </div>
+
+        <div style="margin-top: var(--space-xl);" class="prose-col">
+          <h3 class="card-title">參考文獻（Scientific References）</h3>
+          <ol class="ref-list">
+            <li>Vege SS. Management of acute pancreatitis. <em>UpToDate</em>. Literature review current through Nov 2026; topic last updated Aug 17, 2026.</li>
+            <li>Tenner S, Vege SS, Sheth SG, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. <em>Am J Gastroenterol</em>. 2024;119(3):419–437. doi:10.14309/ajg.0000000000002645</li>
+            <li>de-Madaria E, Buxbaum JL, Maisonneuve P, et al. Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis (WATERFALL Trial). <em>N Engl J Med</em>. 2022;387(11):989–1000. doi:10.1056/NEJMoa2202884</li>
+            <li>Working Group IAP/APA Acute Pancreatitis Guidelines. IAP/APA evidence-based guidelines for the management of acute pancreatitis. <em>Pancreatology</em>. 2013;13(4 Suppl 2):e1–e15. doi:10.1016/j.pan.2013.07.063</li>
+          </ol>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const timelineStages = [
+      {
+        title: `階段 1｜發病初期：容易被忽略的上腹痛`,
+        badge: `早期警訊`,
+        status: `warn`,
+        desc: `阿豪出現劇烈上腹痛與持續嘔吐，一開始以為只是「吃壞肚子」或胃痛老毛病。到外院急診檢查後才確診為急性胰臟炎，並開始住院接受點滴輸液治療。`,
+        m1: `上腹劇痛、嘔吐`,
+        m2: `局部胰臟發炎`,
+        m3: `外院確診輸液`,
+        cx: 68,
+        cy: 45,
+        ringColor: `var(--primary)`
+      },
+      {
+        title: `階段 2｜救護車轉入：腹部鼓脹與庫倫氏徵象`,
+        badge: `危急轉診`,
+        status: `alert`,
+        desc: `住院期間病情急轉直下，出現肺水腫喘不過氣、整天沒有尿液且血壓直直落。急診理學檢查發現肚子脹得像鼓，肚臍周圍更浮現青紫色瘀斑（Cullen's sign），顯示腹腔內恐已嚴重出血與壞死。`,
+        m1: `肚臍周圍瘀青`,
+        m2: `肺水腫＋無尿`,
+        m3: `立即高階急救`,
+        cx: 156,
+        cy: 64,
+        ringColor: `var(--error)`
+      },
+      {
+        title: `階段 3｜急診全面接管：呼吸衰竭與危險低血鈣`,
+        badge: `多重器官衰竭`,
+        status: `alert`,
+        desc: `生命徵象與抽血拉響最高警報：血壓 92/85 mmHg、心跳飆破 120 下、血鈣掉到 5.7 mg/dL。團隊果斷執行氣管內管插管接呼吸器，置入中心靜脈與動脈導管，並啟動大量輸液與升壓藥物。`,
+        m1: `BP 92/85｜HR >120`,
+        m2: `血鈣 5.7 mg/dL`,
+        m3: `插管＋升壓輸液`,
+        cx: 244,
+        cy: 72,
+        ringColor: `var(--error)`
+      },
+      {
+        title: `階段 4｜傍晚 17:30：突發 PEA 心搏停止`,
+        badge: `啟動 CPR`,
+        status: `alert`,
+        desc: `監視器突然發出刺耳長鳴，血壓瞬間崩盤，心電圖顯示「無脈性電氣活動（PEA）」，心臟停止跳動。急診團隊立刻壓胸搶救，並接力給予腎上腺素、升壓素與鈣離子與死神搶人。`,
+        m1: `心電圖呈 PEA`,
+        m2: `心搏完全停止`,
+        m3: `CPR＋鈣／腎上腺素`,
+        cx: 332,
+        cy: 126,
+        ringColor: `var(--error)`
+      },
+      {
+        title: `階段 5｜CPR 五分鐘後：ROSC 恢復自發性循環`,
+        badge: `成功挽回`,
+        status: `ok`,
+        desc: `持續急救約五分鐘後，監視器上的波形重新跳動起來——ROSC（恢復自發性循環）！團隊將阿豪從鬼門關前拉回，接上多重升壓劑與鎮靜藥物嚴密守護，等待加護病房（ICU）接手後續戰鬥。`,
+        m1: `心跳恢復跳動`,
+        m2: `需升壓劑維持`,
+        m3: `ICU 接手後續`,
+        cx: 420,
+        cy: 68,
+        ringColor: `var(--tertiary)`
+      }
+    ];
+
+    const redFlags = [
+      {
+        title: `1. 不要把「胰臟痛」當成普通胃痛`,
+        badge: `胃藥無效`,
+        status: `alert`,
+        body: `急性胰臟炎的痛通常位於上腹部或肚臍上方，常在吃飽（尤其是油膩大餐）後加劇，痛感常會「穿透到背後」，身體往前傾、蜷縮起來會稍微舒服一點，單吃胃藥完全不會改善。`
+      },
+      {
+        title: `2. 肚臍周圍瘀青：Cullen's sign（庫倫氏徵象）`,
+        badge: `內出血警訊`,
+        status: `alert`,
+        body: `在沒有撞傷的情況下，肚臍周圍浮現一片青紫色的瘀斑，代表腹腔內或後腹腔可能已經發生嚴重的出血與組織壞死，血液順著筋膜滲到了肚臍周圍，是極度危險的重症體徵。`
+      },
+      {
+        title: `3. 兩側腰部瘀青：Grey Turner's sign（格雷特納氏徵象）`,
+        badge: `高死亡率體徵`,
+        status: `alert`,
+        body: `若兩側腰部出現青紫瘀斑，稱為格雷特納氏徵象。雖然這兩個體徵不一定每個病人都會出現，但一旦出現，往往代表腹腔內已有嚴重出血或壞死性胰臟炎，死亡率極高。`
+      },
+      {
+        title: `4. 「沒尿」比「肚子痛」更可怕`,
+        badge: `休克與腎衰竭`,
+        status: `alert`,
+        body: `許多民眾以為止痛藥壓住疼痛就沒事，卻忽略整天幾乎沒有排尿、口乾舌燥、頭暈站不穩或呼吸越來越喘。這代表身體已經進入休克與多重器官受損階段，一刻都不能等！`
+      }
+    ];
+
+    function selectTimelineStage(idx) {
+      const stage = timelineStages[idx];
+      if (!stage) return;
+
+      for (let i = 0; i < timelineStages.length; i++) {
+        const btn = document.getElementById(`tl-btn-${i}`);
+        if (btn) {
+          const active = i === idx;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+
+      const titleEl = document.getElementById(`tl-detail-title`);
+      const chipEl = document.getElementById(`tl-detail-chip`);
+      const descEl = document.getElementById(`tl-detail-desc`);
+      const m1El = document.getElementById(`tl-m1`);
+      const m2El = document.getElementById(`tl-m2`);
+      const m3El = document.getElementById(`tl-m3`);
+      const ringEl = document.getElementById(`tl-active-ring`);
+
+      if (titleEl) titleEl.textContent = stage.title;
+      if (chipEl) {
+        chipEl.textContent = stage.badge;
+        if (stage.status === `ok`) {
+          chipEl.removeAttribute(`data-status`);
+        } else {
+          chipEl.setAttribute(`data-status`, stage.status);
+        }
+      }
+      if (descEl) descEl.textContent = stage.desc;
+      if (m1El) m1El.textContent = stage.m1;
+      if (m2El) m2El.textContent = stage.m2;
+      if (m3El) m3El.textContent = stage.m3;
+      if (ringEl) {
+        ringEl.setAttribute(`cx`, String(stage.cx));
+        ringEl.setAttribute(`cy`, String(stage.cy));
+        ringEl.setAttribute(`stroke`, stage.ringColor);
+        ringEl.setAttribute(`fill`, stage.ringColor);
+      }
+    }
+
+    function setPancreasMode(mode) {
+      const btnNormal = document.getElementById(`mode-btn-normal`);
+      const btnStorm = document.getElementById(`mode-btn-storm`);
+      const gNormal = document.getElementById(`svg-flow-normal`);
+      const gStorm = document.getElementById(`svg-flow-storm`);
+      const pancreasShape = document.getElementById(`svg-pancreas-shape`);
+
+      const isStorm = mode === `storm`;
+      if (btnNormal) btnNormal.classList.toggle(`is-active`, !isStorm);
+      if (btnStorm) btnStorm.classList.toggle(`is-active`, isStorm);
+      if (gNormal) gNormal.style.display = isStorm ? `none` : `inline`;
+      if (gStorm) gStorm.style.display = isStorm ? `inline` : `none`;
+      if (pancreasShape) {
+        pancreasShape.setAttribute(`fill`, isStorm ? `var(--alert-tint)` : `var(--primary-container)`);
+        pancreasShape.setAttribute(`stroke`, isStorm ? `var(--error)` : `var(--primary)`);
+      }
+    }
+
+    function selectOrganCascade(idx) {
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`org-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      setPancreasMode(`storm`);
+    }
+
+    function selectRedFlag(idx) {
+      const item = redFlags[idx];
+      if (!item) return;
+
+      for (let i = 0; i < redFlags.length; i++) {
+        const btn = document.getElementById(`rf-btn-${i}`);
+        if (btn) {
+          const active = i === idx;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+        const ring = document.getElementById(`hs-ring-${i}`);
+        if (ring) {
+          const active = i === idx;
+          ring.setAttribute(`stroke`, active ? `var(--error)` : `var(--primary)`);
+          ring.setAttribute(`stroke-width`, active ? `3` : `2`);
+        }
+      }
+
+      const titleEl = document.getElementById(`rf-title`);
+      const badgeEl = document.getElementById(`rf-badge`);
+      const bodyEl = document.getElementById(`rf-body`);
+      if (titleEl) titleEl.textContent = item.title;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (bodyEl) bodyEl.textContent = item.body;
+    }
+
+    function handleHotspotKey(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectRedFlag(idx);
+      }
+    }
+
+    function updateTriageResult() {
+      const riskChecks = document.querySelectorAll(`.risk-check`);
+      const redChecks = document.querySelectorAll(`.red-check`);
+      let riskCount = 0;
+      let redCount = 0;
+
+      riskChecks.forEach(function (el) {
+        if (el.checked) riskCount++;
+      });
+      redChecks.forEach(function (el) {
+        if (el.checked) redCount++;
+      });
+
+      const outCard = document.getElementById(`triage-output`);
+      const titleEl = document.getElementById(`triage-title`);
+      const chipEl = document.getElementById(`triage-chip`);
+      const descEl = document.getElementById(`triage-desc`);
+      const countEl = document.getElementById(`triage-count`);
+
+      if (countEl) {
+        countEl.textContent = `已勾選：風險因子 ${riskCount} 項｜紅旗警訊 ${redCount} 項`;
+      }
+
+      if (redCount > 0) {
+        if (outCard) outCard.setAttribute(`data-status`, `alert`);
+        if (titleEl) titleEl.textContent = `偵測到 ${redCount} 項急診紅旗警訊：請立即前往急診就醫`;
+        if (chipEl) {
+          chipEl.textContent = `立即急診評估`;
+          chipEl.setAttribute(`data-status`, `alert`);
+        }
+        if (descEl) {
+          descEl.textContent = `您已勾選急性胰臟炎或器官休克的危險徵象，切勿自行服用止痛藥或胃藥硬撐，請立即前往醫院急診由醫師進行抽血、影像與輸液評估。`;
+        }
+      } else if (riskCount > 0) {
+        if (outCard) outCard.setAttribute(`data-status`, `warn`);
+        if (titleEl) titleEl.textContent = `具備 ${riskCount} 項胰臟炎高風險因子：建議主動與醫師規劃追蹤`;
+        if (chipEl) {
+          chipEl.textContent = `需積極預防`;
+          chipEl.setAttribute(`data-status`, `warn`);
+        }
+        if (descEl) {
+          descEl.textContent = `雖然目前無急診紅旗症狀，但高血脂（尤其三酸甘油酯 ≥ 500 mg/dL）、糖尿病、膽結石或飲酒習慣都是誘發急性胰臟炎的主因，建議定期追蹤血脂、血糖與腹部超音波，並避免大魚大肉。`;
+        }
+      } else {
+        if (outCard) outCard.setAttribute(`data-status`, `ok`);
+        if (titleEl) titleEl.textContent = `目前未勾選紅旗警訊：持續落實日常護胰與定期健檢`;
+        if (chipEl) {
+          chipEl.textContent = `常規追蹤`;
+          chipEl.removeAttribute(`data-status`);
+        }
+        if (descEl) {
+          descEl.textContent = `建議保持低油低糖飲食、避免暴飲暴食與飲酒，並於健康檢查時定期追蹤血脂（三酸甘油酯）、血糖與腹部超音波。`;
+        }
+      }
+    }
+
+    function resetTriageChecks() {
+      const boxes = document.querySelectorAll(`.risk-check, .red-check`);
+      boxes.forEach(function (el) {
+        el.checked = false;
+      });
+      updateTriageResult();
+    }
+  </script>
+</body>
+</html>
