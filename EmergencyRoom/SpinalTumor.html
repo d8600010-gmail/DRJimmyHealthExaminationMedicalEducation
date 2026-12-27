@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>從腰椎誤判到胸椎脊髓壓迫：去識別化急診臨床案例剖析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & focus */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+      --range-fill: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --alert-fill: color-mix(in srgb, var(--error) 10%, var(--background));
+      --watch-fill: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --watch-ink: #7a4700;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --border-input: 1px solid var(--outline);
+      --border-focus: 3px solid var(--focus);
+      --tab-indicator: 3px solid var(--primary);
+      --bar-radius: 3px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section pacing */
+    .band-wash {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Quick Jump Nav */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+    }
+
+    /* Treatment 1: Status accent bar cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 600; }
+    .kpi-caption[data-status="alert"] { color: var(--error); font-weight: 600; }
+    .kpi-caption[data-status="watch"] { color: var(--watch-ink); font-weight: 600; }
+
+    /* Treatment 4: Reassurance chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--range-fill);
+      color: var(--secondary);
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-fill);
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: var(--watch-fill);
+      color: var(--watch-ink);
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+      border-left: var(--status-bar-width) solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout[data-status="alert"] {
+      background: var(--alert-fill);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    /* Case Context Accordion / Two-column Patient Summary */
+    .context-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .fact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .fact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .fact-key {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .fact-val {
+      text-align: right;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* Section 2: Interactive Clinical Timeline */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-low);
+      border-left-color: var(--primary);
+    }
+
+    .step-btn[aria-selected="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      border-left: var(--status-bar-width) solid var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .step-btn[data-pivot="true"][aria-selected="true"] {
+      border-left-color: var(--error);
+    }
+
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-code {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    .timeline-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dx-transition {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    .dx-old {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .order-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .order-tag {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Vitals Comparison Chart */
+    .vitals-chart-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .legend-swatch.triage { background: var(--data-1); }
+    .legend-swatch.followup { background: var(--data-2); }
+    .legend-swatch.range { background: var(--range-fill); border: 1px solid var(--tertiary); }
+
+    .svg-box {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Section 3: Interactive Spine & MRI Anatomy */
+    .anatomy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .anatomy-svg-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .finding-buttons {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .finding-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .finding-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .finding-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      border-left-color: var(--error);
+    }
+
+    .finding-num {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Section 4: Lab Explorer */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .input-field {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 220px;
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-input);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .unit-toggle-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--warning);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .unit-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--label-size);
+    }
+
+    .lab-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      white-space: nowrap;
+    }
+
+    .lab-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+      color: var(--on-surface);
+    }
+
+    .lab-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lab-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    .range-meter {
+      position: relative;
+      width: 140px;
+      height: 16px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      overflow: hidden;
+    }
+
+    .range-band-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--range-fill);
+      border-left: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+    }
+
+    .range-dot {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      transform: translate(-50%, -50%);
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+    .range-dot[data-status="ok"] { background: var(--tertiary); }
+    .range-dot[data-status="alert"] { background: var(--error); }
+    .range-dot[data-status="watch"] { background: var(--warning); }
+
+    /* Section 5: Privacy & De-identification */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-status {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .checklist-status[data-status="ok"] {
+      background: var(--range-fill);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* Container query example on card-wrapper */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .pe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    @container (min-width: 440px) {
+      .pe-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .pe-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .context-grid,
+      .timeline-layout,
+      .anatomy-layout,
+      .privacy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .band-wash,
+      .panel,
+      .timeline-detail,
+      .vitals-chart-panel {
+        padding: var(--space-md);
+      }
+      .controls-bar {
+        align-items: stretch;
+      }
+      .input-field {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. OPENING HEADER & CORE TAKEAWAY -->
+      <header class="section-block">
+        <div>
+          <span class="kicker">去識別化急診案例剖析 · HIPAA Safe Harbor</span>
+          <h1 class="title">從腰椎神經根病變到胸椎脊髓壓迫：T8 皮節定位如何改寫急診診斷</h1>
+          <p class="lede">
+            一位 50 多歲、曾接受左側乳癌手術的女性，因背痛與下肢麻木無力四天至急診就醫。初步診斷原列為常見的腰椎神經根病變（M54.16），但今晚新出現的「T8 皮節麻木」揭露了真正病灶——位於 T4–T6、約 6 × 9 公分的胸椎旁腫塊正延伸入椎管壓迫脊髓。
+          </p>
+        </div>
+
+        <nav class="toc-nav" aria-label="頁面章節導覽">
+          <a class="toc-link" href="#sec-overview">個案基線與理學檢查</a>
+          <a class="toc-link" href="#sec-timeline">四階段診斷轉折與生命徵象</a>
+          <a class="toc-link" href="#sec-mri">胸椎 MRI 與神經解剖定位</a>
+          <a class="toc-link" href="#sec-labs">檢驗數據與參考區間</a>
+          <a class="toc-link" href="#sec-privacy">去識別化稽核與分享檢核</a>
+        </nav>
+
+        <div class="card-grid" aria-label="核心臨床指標摘要">
+          <article class="status-card" data-status="alert">
+            <span class="kpi-label">檢傷主訴與疼痛評估</span>
+            <div class="kpi-value">4–7 分背痛</div>
+            <div class="kpi-caption" data-status="alert">急性中央中度背痛，伴隨下肢麻木無力 4 天</div>
+          </article>
+
+          <article class="status-card" data-status="info">
+            <span class="kpi-label">關鍵神經定位線索</span>
+            <div class="kpi-value">T8 皮節麻木</div>
+            <div class="kpi-caption">今晚新出現感覺異常；無大小便失禁</div>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="kpi-label">胸椎 MRI 腫塊規模</span>
+            <div class="kpi-value">約 6 × 9 cm</div>
+            <div class="kpi-caption" data-status="alert">左側 T4–T6 脊柱旁腫塊向椎管內延伸壓迫脊髓</div>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <span class="kpi-label">到院意識與血氧狀態</span>
+            <div class="kpi-value">E4V5M6 / 99%</div>
+            <div class="kpi-caption" data-status="ok">意識清楚、呼吸順暢，私家車自行就醫</div>
+          </article>
+        </div>
+      </header>
+
+      <!-- SECTION 1: CASE BASELINE & PHYSICAL EXAM -->
+      <section id="sec-overview" class="section-block band-wash reveal">
+        <div class="section-header">
+          <h2 class="section-title">急診初診基線：乳癌病史與「無大小便失禁」的意義</h2>
+          <p class="prose-muted">
+            下肢無力與感覺異常在急診常與腰椎退化或椎間盤突出混淆；然而結合過去乳癌病史與 T8 軀幹皮節麻木，臨床警覺必須立刻上移至胸段脊柱。
+          </p>
+        </div>
+
+        <div class="context-grid">
+          <div class="panel">
+            <h3 class="subhead" style="margin-bottom: var(--space-md);">就醫背景與過去病史</h3>
+            <ul class="fact-list">
+              <li class="fact-item">
+                <span class="fact-key">個案輪廓</span>
+                <span class="fact-val">50 多歲女性（年齡已依十位數去識別化）</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">到院方式</span>
+                <span class="fact-val">自行乘私家車就醫；身高與體重已遮蔽</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">過敏與接觸史</span>
+                <span class="fact-val">無已知藥物過敏；近 1 個月無接觸、旅遊或群聚史</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">惡性腫瘤史</span>
+                <span class="fact-val">左側乳癌病史，曾接受乳頭保留乳房切除術（NSM）與重建</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">其他過去史</span>
+                <span class="fact-val">蜂窩性組織炎（未明示部位）、脊椎狹窄（未明示部位）</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">括約肌功能</span>
+                <span class="fact-val"><span class="chip" data-status="ok">無大小便失禁</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel card-wrapper">
+            <h3 class="subhead" style="margin-bottom: var(--space-md);">急診理學檢查紀錄</h3>
+            <div class="pe-grid">
+              <div class="pe-item">
+                <span class="kpi-label">一般外觀與意識</span>
+                <span>清醒警覺（Alert），GCS E4V5M6</span>
+              </div>
+              <div class="pe-item">
+                <span class="kpi-label">瞳孔與頭頸部</span>
+                <span>瞳孔 3+/3+；結膜無貧血或黃疸</span>
+              </div>
+              <div class="pe-item">
+                <span class="kpi-label">頸部檢查</span>
+                <span>柔軟，無頸靜脈怒張</span>
+              </div>
+              <div class="pe-item">
+                <span class="kpi-label">心肺聽診</span>
+                <span>雙側呼吸音清澈；心律規則</span>
+              </div>
+              <div class="pe-item">
+                <span class="kpi-label">腹部檢查</span>
+                <span>平軟，無壓痛或反彈痛</span>
+              </div>
+              <div class="pe-item">
+                <span class="kpi-label">四肢活動度</span>
+                <span>紀錄可自由活動、無水腫（主訴仍具主觀無力感）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE CLINICAL TIMELINE & VITALS -->
+      <section id="sec-timeline" class="section-block reveal">
+        <div class="section-header">
+          <h2 class="section-title">診斷代碼從 M54.16 改寫為 M54.14：四個時間點的急診決策</h2>
+          <p class="prose">
+            原病歷中的精確時間戳記已依規範置換為相對時間點（Timepoint 1–4）。點選下列各階段，檢視醫囑、處置與診斷修正的臨床脈絡。
+          </p>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="step-list" role="tablist" aria-label="急診四階段時間軸">
+            <button class="step-btn" role="tab" aria-selected="true" id="tab-tp1" onclick="selectTimepoint(0)">
+              <div class="step-meta">
+                <span class="step-code">Timepoint 1 · 初步評估</span>
+                <span class="chip" data-status="info">初診 M54.16</span>
+              </div>
+              <div class="step-title">先以腰椎神經根病變收案，給藥止痛並抽血</div>
+            </button>
+
+            <button class="step-btn" role="tab" aria-selected="false" id="tab-tp2" onclick="selectTimepoint(1)">
+              <div class="step-meta">
+                <span class="step-code">Timepoint 2 · 影像醫囑</span>
+                <span class="chip" data-status="watch">STAT 胸椎 MRI</span>
+              </div>
+              <div class="step-title">鎖定胸段定位，緊急開立胸椎磁振造影</div>
+            </button>
+
+            <button class="step-btn" role="tab" aria-selected="false" id="tab-tp3" data-pivot="true" onclick="selectTimepoint(2)">
+              <div class="step-meta">
+                <span class="step-code">Timepoint 3 · 診斷轉折</span>
+                <span class="chip" data-status="alert">修正為 M54.14</span>
+              </div>
+              <div class="step-title">移除腰椎診斷，正式更新為胸椎神經根病變</div>
+            </button>
+
+            <button class="step-btn" role="tab" aria-selected="false" id="tab-tp4" onclick="selectTimepoint(3)">
+              <div class="step-meta">
+                <span class="step-code">Timepoint 4 · 交班與照會</span>
+                <span class="chip" data-status="alert">神經外科會診</span>
+              </div>
+              <div class="step-title">追蹤生命徵象並啟動神經外科與術前準備</div>
+            </button>
+          </div>
+
+          <div class="timeline-detail" id="timeline-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Vitals Comparison SVG Chart with Reference Range Band -->
+        <div class="vitals-chart-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <h3 class="subhead">檢傷初診與交班追蹤之生命徵象變化（含一般成人參考區間帶）</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch triage"></span>檢傷時（Timepoint 0）</span>
+              <span class="legend-item"><span class="legend-swatch followup"></span>交班追蹤（Timepoint 4）</span>
+              <span class="legend-item"><span class="legend-swatch range"></span>一般成人參考區間</span>
+            </div>
+          </div>
+          <p class="prose-muted" style="font-size: var(--label-size);">
+            檢傷時血壓高達 164/111 mmHg（與急性背痛及壓力反應相符）；於 Timepoint 1 肌肉注射 Ketorolac 30 mg 後，至 Timepoint 4 追蹤血壓回穩至 146/89 mmHg，體溫、脈搏、呼吸與血氧皆維持平穩。
+          </p>
+          <div class="svg-box">
+            <svg viewBox="0 0 760 230" width="100%" role="img" aria-label="檢傷時與交班追蹤生命徵象對比圖表">
+              <!-- Horizontal baseline grid -->
+              <line x1="20" y1="200" x2="740" y2="200" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Group 1: Systolic BP (mmHg) [scale 60-200 -> y 190 to 40] normal 90-120 -->
+              <g transform="translate(30,0)">
+                <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">收縮壓 (mmHg)</text>
+                <!-- Range band 90-120 -->
+                <rect x="10" y="126" width="90" height="32" fill="var(--tertiary)" fill-opacity="0.14" rx="2" />
+                <text x="105" y="145" font-size="10" fill="var(--secondary)">90–120</text>
+                <!-- Triage 164 -->
+                <rect x="22" y="79" width="26" height="121" fill="var(--error)" rx="3" />
+                <text x="35" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">164</text>
+                <!-- Followup 146 -->
+                <rect x="58" y="98" width="26" height="102" fill="var(--data-2)" rx="3" />
+                <text x="71" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">146</text>
+                <text x="55" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">檢傷 / 追蹤</text>
+              </g>
+
+              <!-- Group 2: Diastolic BP (mmHg) [scale 40-130 -> y 190 to 40] normal 60-80 -->
+              <g transform="translate(175,0)">
+                <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">舒張壓 (mmHg)</text>
+                <rect x="10" y="123" width="90" height="33" fill="var(--tertiary)" fill-opacity="0.14" rx="2" />
+                <text x="105" y="142" font-size="10" fill="var(--secondary)">60–80</text>
+                <!-- Triage 111 -->
+                <rect x="22" y="72" width="26" height="128" fill="var(--error)" rx="3" />
+                <text x="35" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">111</text>
+                <!-- Followup 89 -->
+                <rect x="58" y="108" width="26" height="92" fill="var(--data-2)" rx="3" />
+                <text x="71" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">89</text>
+                <text x="55" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">檢傷 / 追蹤</text>
+              </g>
+
+              <!-- Group 3: Pulse (bpm) [scale 40-110] normal 60-100 -->
+              <g transform="translate(320,0)">
+                <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">脈搏 (bpm)</text>
+                <rect x="10" y="61" width="90" height="86" fill="var(--tertiary)" fill-opacity="0.14" rx="2" />
+                <text x="105" y="105" font-size="10" fill="var(--secondary)">60–100</text>
+                <!-- Triage 64 -->
+                <rect x="22" y="149" width="26" height="51" fill="var(--data-1)" rx="3" />
+                <text x="35" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">64</text>
+                <!-- Followup 66 -->
+                <rect x="58" y="144" width="26" height="56" fill="var(--data-2)" rx="3" />
+                <text x="71" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">66</text>
+                <text x="55" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">檢傷 / 追蹤</text>
+              </g>
+
+              <!-- Group 4: Temp (C) [scale 34-40] normal 36.0-37.5 -->
+              <g transform="translate(465,0)">
+                <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">體溫 (°C)</text>
+                <rect x="10" y="102" width="90" height="38" fill="var(--tertiary)" fill-opacity="0.14" rx="2" />
+                <text x="105" y="124" font-size="10" fill="var(--secondary)">36–37.5</text>
+                <!-- Triage 36.0 -->
+                <rect x="22" y="140" width="26" height="60" fill="var(--data-1)" rx="3" />
+                <text x="35" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">36.0</text>
+                <!-- Followup 36.5 -->
+                <rect x="58" y="128" width="26" height="72" fill="var(--data-2)" rx="3" />
+                <text x="71" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">36.5</text>
+                <text x="55" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">檢傷 / 追蹤</text>
+              </g>
+
+              <!-- Group 5: SpO2 (%) [scale 85-100] normal 95-100 -->
+              <g transform="translate(610,0)">
+                <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">血氧 SpO2 (%)</text>
+                <rect x="10" y="40" width="90" height="53" fill="var(--tertiary)" fill-opacity="0.14" rx="2" />
+                <text x="104" y="69" font-size="10" fill="var(--secondary)">95–100</text>
+                <!-- Triage 99 -->
+                <rect x="22" y="51" width="26" height="149" fill="var(--data-1)" rx="3" />
+                <text x="35" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">99%</text>
+                <!-- Followup 98 -->
+                <rect x="58" y="61" width="26" height="139" fill="var(--data-2)" rx="3" />
+                <text x="71" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">98%</text>
+                <text x="55" y="218" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">檢傷 / 追蹤</text>
+              </g>
+            </svg>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--label-size); color: var(--on-surface-variant);">
+            <span>呼吸速率：檢傷 <strong class="tabular">15 /min</strong> → 追蹤 <strong class="tabular">14 /min</strong></span>
+            <span>指尖血糖（Timepoint 4 STAT）：<strong class="tabular">114 mg/dL</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE THORACIC SPINE & MRI ANATOMY -->
+      <section id="sec-mri" class="section-block band-wash reveal">
+        <div class="section-header">
+          <h2 class="section-title">胸椎 MRI 報告圖解：T4–T6 病灶如何引發下肢症狀？</h2>
+          <p class="prose-muted">
+            胸椎磁振造影（含顯影劑及無顯影劑）明確顯示左側 T4–T6 有一約 6 × 9 公分的脊柱旁腫塊，高度懷疑為左側乳癌轉移。點選右側 5 項影像發現，於左側解剖示意圖上即時標示病灶結構。
+          </p>
+        </div>
+
+        <div class="anatomy-layout">
+          <div class="anatomy-svg-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="kpi-label">胸椎 T3–T9 與橫切面（T5 層級）交互示意圖</span>
+              <span class="chip" data-status="alert" id="anatomy-badge">顯示：全部 5 項發現</span>
+            </div>
+
+            <svg id="spine-svg" viewBox="0 0 460 400" width="100%" role="img" aria-label="胸椎矢狀面與橫切面腫瘤壓迫脊髓示意圖">
+              <!-- Left Panel: Sagittal / Coronal Thoracic Column T3 - T9 -->
+              <rect x="10" y="10" width="215" height="380" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="117" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">胸段脊柱正面示意（T3–T9）</text>
+
+              <!-- Spinal Canal / Cord vertical track -->
+              <rect x="105" y="54" width="24" height="305" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+              <line x1="117" y1="58" x2="117" y2="354" stroke="var(--primary)" stroke-width="3" stroke-dasharray="4 3" />
+
+              <!-- Left Paraspinal Mass (approx 6x9 cm) involving left T4-T6 ribs -->
+              <g id="layer-mass" opacity="1">
+                <path d="M 32 105 C 20 130, 22 205, 45 225 C 68 242, 108 228, 114 202 C 118 178, 115 112, 92 98 C 68 84, 44 86, 32 105 Z"
+                      fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="2" />
+                <text x="64" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">約 6×9 cm</text>
+                <text x="64" y="171" text-anchor="middle" font-size="10" fill="var(--error)">左側腫塊</text>
+              </g>
+
+              <!-- Vertebral Bodies T3 to T9 -->
+              <!-- T3 -->
+              <rect x="86" y="58" width="62" height="30" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="165" y="77" font-size="11" fill="var(--on-surface-variant)">T3</text>
+
+              <!-- T4, T5, T6 (Marrow replacement T1-low / T2-iso + heterogeneous enhancement) -->
+              <g id="layer-marrow">
+                <rect x="86" y="96" width="62" height="32" rx="4" fill="var(--watch-fill)" stroke="var(--warning)" stroke-width="2" />
+                <rect x="86" y="136" width="62" height="32" rx="4" fill="var(--watch-fill)" stroke="var(--warning)" stroke-width="2" />
+                <rect x="86" y="176" width="62" height="32" rx="4" fill="var(--watch-fill)" stroke="var(--warning)" stroke-width="2" />
+                <text x="165" y="116" font-size="11" font-weight="700" fill="var(--error)">T4 骨髓置換</text>
+                <text x="165" y="156" font-size="11" font-weight="700" fill="var(--error)">T5 骨髓置換</text>
+                <text x="165" y="196" font-size="11" font-weight="700" fill="var(--error)">T6 骨髓置換</text>
+              </g>
+
+              <!-- T7, T8, T9 -->
+              <rect x="86" y="216" width="62" height="30" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="165" y="235" font-size="11" fill="var(--on-surface-variant)">T7</text>
+
+              <rect x="86" y="254" width="62" height="30" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="165" y="273" font-size="11" font-weight="700" fill="var(--on-primary-container)">T8 皮節對應</text>
+
+              <rect x="86" y="292" width="62" height="30" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="165" y="311" font-size="11" fill="var(--on-surface-variant)">T9</text>
+
+              <!-- Intraspinal compression highlight -->
+              <g id="layer-cord">
+                <ellipse cx="111" cy="152" rx="14" ry="44" fill="var(--error)" fill-opacity="0.45" stroke="var(--error)" stroke-width="2" />
+                <text x="117" y="375" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-primary-container)">胸髓受壓 → T8以下感覺與下肢傳導受阻</text>
+              </g>
+
+              <!-- Right Panel: Axial View at T5 Level -->
+              <rect x="235" y="10" width="215" height="225" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="342" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">T5 橫切面示意（由下往上看）</text>
+              <text x="260" y="55" font-size="10" fill="var(--on-surface-variant)">右側 (R)</text>
+              <text x="400" y="55" font-size="10" fill="var(--on-surface-variant)">左側 (L)</text>
+
+              <!-- Vertebral Body (Anterior) -->
+              <ellipse cx="342" cy="100" rx="34" ry="24" fill="var(--watch-fill)" stroke="var(--warning)" stroke-width="2" />
+              <text x="342" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="var(--watch-ink)">椎體 (Body)</text>
+
+              <!-- Pedicles & Posterior Elements -->
+              <g id="layer-pedicle">
+                <!-- Right Pedicle & Lamina -->
+                <path d="M 314 114 L 306 148 L 342 178" fill="none" stroke="var(--outline)" stroke-width="8" stroke-linecap="round" />
+                <!-- Left Pedicle & Posterior elements (invaded) -->
+                <path d="M 370 114 L 378 148 L 342 178" fill="none" stroke="var(--error)" stroke-width="10" stroke-linecap="round" />
+                <text x="388" y="168" font-size="10" font-weight="700" fill="var(--error)">左側椎弓根/後方構造受侵</text>
+              </g>
+
+              <!-- Spinal Canal & Compressed Cord -->
+              <circle cx="342" cy="145" r="22" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <!-- Normal cord shifted right/compressed -->
+              <ellipse cx="333" cy="145" rx="9" ry="12" fill="var(--primary)" fill-opacity="0.35" stroke="var(--primary)" stroke-width="1.5" />
+              <!-- Intraspinal tumor extension from left -->
+              <g id="layer-axial-cord">
+                <path d="M 364 128 C 348 128, 341 136, 341 145 C 341 155, 348 163, 364 162 Z"
+                      fill="var(--error)" fill-opacity="0.55" stroke="var(--error)" stroke-width="1.5" />
+              </g>
+
+              <!-- Left paraspinal mass in axial view -->
+              <g id="layer-axial-mass">
+                <ellipse cx="402" cy="112" rx="34" ry="40" fill="var(--error)" fill-opacity="0.22" stroke="var(--error)" stroke-width="2" />
+                <text x="402" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">左脊柱旁</text>
+                <text x="402" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">腫塊</text>
+              </g>
+
+              <text x="342" y="218" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">椎管內延伸直接壓迫胸段脊髓</text>
+
+              <!-- Bottom Right Explanatory Box -->
+              <rect x="235" y="246" width="215" height="144" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+              <text x="250" y="270" font-size="12" font-weight="700" fill="var(--on-surface)">為何原誤判為腰椎？</text>
+              <text x="250" y="293" font-size="11" fill="var(--on-surface-variant)">1. 主訴為「下肢麻木無力」，</text>
+              <text x="250" y="311" font-size="11" fill="var(--on-surface-variant)">   臨床直覺易先聯想腰椎神經根。</text>
+              <text x="250" y="335" font-size="11" fill="var(--primary)">2. 今晚出現「T8 皮節麻木」，</text>
+              <text x="250" y="353" font-size="11" fill="var(--primary)">   感覺平面高於腰椎，迫使定位</text>
+              <text x="250" y="371" font-size="11" fill="var(--primary)">   轉向胸椎（T4–T6 脊髓壓迫）。</text>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="finding-buttons" role="group" aria-label="MRI 五項影像發現切換">
+              <button class="finding-btn" aria-pressed="true" id="btn-find-all" onclick="highlightFinding('all')">
+                <span class="finding-num">全部總覽 · Impression</span>
+                <span>顯示全部 5 項影像發現：疑似乳癌轉移之左側 T4–T6 腫塊併胸段脊髓壓迫</span>
+              </button>
+
+              <button class="finding-btn" aria-pressed="false" id="btn-find-1" onclick="highlightFinding('mass')">
+                <span class="finding-num">發現 01 · 腫塊範圍與肋骨侵犯</span>
+                <span>左側脊柱旁腫塊（約 6 × 9 cm），波及左側 T4–T6 肋骨、椎體、椎弓根與後方構造</span>
+              </button>
+
+              <button class="finding-btn" aria-pressed="false" id="btn-find-2" onclick="highlightFinding('marrow')">
+                <span class="finding-num">發現 02 & 04 · 骨髓置換與 MRI 訊號特徵</span>
+                <span>T4 至 T6 椎體出現骨髓置換，呈 T1 低訊號、T2 等訊號，且顯影劑注射後呈不均勻強化</span>
+              </button>
+
+              <button class="finding-btn" aria-pressed="false" id="btn-find-3" onclick="highlightFinding('pedicle')">
+                <span class="finding-num">發現 05 · 左側椎弓根與後方構造延伸</span>
+                <span>腫瘤進一步延伸至左側椎弓根（Pedicles）及／或後方脊柱構造</span>
+              </button>
+
+              <button class="finding-btn" aria-pressed="false" id="btn-find-4" onclick="highlightFinding('cord')">
+                <span class="finding-num">發現 03 · 椎管內壓迫（最關鍵急症）</span>
+                <span>腫瘤向椎管內延伸並直接壓迫胸段脊髓，解釋了 4 天下肢無力與今晚的 T8 麻木感</span>
+              </button>
+            </div>
+
+            <div class="callout" data-status="alert">
+              <span class="callout-title">影像判讀結論（Impression）與臨床連動</span>
+              <span style="font-size: var(--label-size); line-height: 1.55;">
+                結合左側乳癌 NSM 術後病史，該 6 × 9 cm 左側胸椎旁腫塊高度懷疑為<strong>惡性腫瘤轉移（C50.919 / C50.912）</strong>。因脊髓已出現實質壓迫但尚未合併大小便失禁，把握時間照會神經外科並完成站立式胸部 X 光及心電圖術前評估至關重要。
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LABORATORY PANEL WITH TARGET REFERENCE RANGE BANDS -->
+      <section id="sec-labs" class="section-block reveal">
+        <div class="section-header">
+          <h2 class="section-title">急診實驗室檢驗總覽與參考區間判讀</h2>
+          <p class="prose">
+            檢驗清單涵蓋血液常規（17 項）、凝血功能（3 項）與生化血氣（8 項）。由於去識別化過程已移除機構專屬檢驗代碼與部分單位，針對 <strong>Lactate (B): 10.6</strong> 與 <strong>CRP: 4.24</strong> 等項目，下方提供單位情境切換以協助正確理解。
+          </p>
+        </div>
+
+        <!-- Unit Ambiguity Callout (Interactive) -->
+        <div class="unit-toggle-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <strong style="font-size: var(--body-size);">去識別化限制說明：無單位數值之臨床情境判讀（Lactate 10.6 / CRP 4.24）</strong>
+            <div class="unit-controls" role="group" aria-label="切換機構常見檢驗單位">
+              <button class="filter-btn" aria-pressed="true" id="unit-mode-mg" onclick="setUnitContext('conventional')">情境 A：常見傳統單位（Lactate mg/dL · CRP mg/dL）</button>
+              <button class="filter-btn" aria-pressed="false" id="unit-mode-si" onclick="setUnitContext('si')">情境 B：SI / mg/L 單位（Lactate mmol/L · CRP mg/L）</button>
+            </div>
+          </div>
+          <p class="prose-muted" id="unit-explanation" style="font-size: var(--label-size);"></p>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="controls-bar">
+          <div class="filter-group" role="group" aria-label="檢驗類別篩選">
+            <button class="filter-btn" aria-pressed="true" id="cat-all" onclick="setLabCategory('all')">全部項目 (28)</button>
+            <button class="filter-btn" aria-pressed="false" id="cat-heme" onclick="setLabCategory('heme')">血液常規與分類 (17)</button>
+            <button class="filter-btn" aria-pressed="false" id="cat-coag" onclick="setLabCategory('coag')">凝血功能 (3)</button>
+            <button class="filter-btn" aria-pressed="false" id="cat-chem" onclick="setLabCategory('chem')">生化與血氣 (8)</button>
+            <button class="filter-btn" aria-pressed="false" id="cat-flag" onclick="setLabCategory('flag')">僅看異常 / 需留意項目</button>
+          </div>
+
+          <div class="input-field">
+            <label class="input-label" for="lab-search">搜尋檢驗項目名稱</label>
+            <input class="text-input" type="search" id="lab-search" placeholder="輸入如 ALT、CRP、Hb、APTT…" oninput="filterLabSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>檢驗項目</th>
+                <th>類別</th>
+                <th>病患檢驗值</th>
+                <th>成人標準參考區間（對照）</th>
+                <th>參考區間視覺帶</th>
+                <th>狀態判讀</th>
+              </tr>
+            </thead>
+            <tbody id="lab-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PRIVACY & DE-IDENTIFICATION AUDIT -->
+      <section id="sec-privacy" class="section-block band-wash reveal">
+        <div class="section-header">
+          <h2 class="section-title">HIPAA Safe Harbor 去識別化稽核與公開分享檢核</h2>
+          <p class="prose-muted">
+            本文件已移除或泛化個人識別資訊以符合臨床隱私標準；但若計劃將此案例改寫為公開衛教或社群粉專貼文，仍需評估「間接再識別（Re-identification）」風險。
+          </p>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="panel">
+            <h3 class="subhead" style="margin-bottom: var(--space-md);">已執行之 4 大去識別化處理</h3>
+            <ul class="fact-list">
+              <li class="fact-item">
+                <span class="fact-key">醫師姓名與職員編號</span>
+                <span class="fact-val">已全數遮蔽 5 位醫師姓名與內部工號</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">精確日期與時間戳記</span>
+                <span class="fact-val">以相對標記 [Timepoint 1–4] 與 [Date Redacted] 取代</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">機構專屬醫囑／檢驗碼</span>
+                <span class="fact-val">已移除 L72-001*、CHG-010、X75-989B、EMS-066 等內部代碼</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-key">年齡與生物特徵微調</span>
+                <span class="fact-val">年齡泛化為 50 多歲（50s）、腫瘤約整為 6 × 9 cm、身高體重移除</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">公開衛教／粉專發佈前自檢清單</h3>
+            <p class="prose-muted" style="font-size: var(--label-size); margin-bottom: var(--space-md);">
+              原紀錄特別提醒：乳癌病史與就診時序的特定組合，仍可能讓親友或在地讀者聯想至當事人。請於發佈前逐項確認：
+            </p>
+            <div class="checklist">
+              <label class="check-item">
+                <input type="checkbox" onchange="updatePrivacyCheck()" class="priv-check">
+                <span>確認未保留任何院區特徵、急診床號或就診星期／節慶線索</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" onchange="updatePrivacyCheck()" class="priv-check">
+                <span>確認「左側 NSM 術後重建」與「T4–T6 轉移」敘述已適度衛教化，不致讓熟人對號入座</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" onchange="updatePrivacyCheck()" class="priv-check">
+                <span>確認貼文發佈時間與實際就醫時間已錯開，降低時序交叉比對風險</span>
+              </label>
+            </div>
+            <div class="checklist-status" id="privacy-status" style="margin-top: var(--space-md);">
+              <strong>目前檢核進度：0 / 3 項已確認</strong>
+              <span>建議完成上述三項雙重檢查後再行公開發佈。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer-note">
+        <strong>資料來源與臨床聲明</strong>
+        <span>資料來源：去識別化急診病歷紀錄、急診醫囑與生命徵象時間軸、胸椎 MRI 影像報告及實驗室檢驗摘要（依 HIPAA Safe Harbor 原則去識別化）。</span>
+        <span>本頁面供臨床個案教學、診療決策回顧與醫療隱私去識別化示範之用；表中標準成人參考區間僅作數值閱讀輔助，實際臨床判讀仍須以原檢驗機構儀器單位與主治團隊評估為準。</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. Timeline data (backtick template literals for safety)
+    const timepoints = [
+      {
+        code: `Timepoint 1 · 初步評估（Initial Assessment）`,
+        title: `以常見下背痛線索切入：先給止痛處置並開立完整血液與血氣檢驗`,
+        statusText: `初診編碼 M54.16`,
+        statusType: `info`,
+        oldDx: null,
+        currentDx: `M54.16 — 腰椎區域神經根病變（Radiculopathy, lumbar region）`,
+        reasoning: `病患主訴 4 天下肢麻木無力及急性中央背痛，急診初評先以最常見的腰椎神經根病變立案，同時給予肌肉注射止痛藥緩解交感神經緊繃，並立即抽血評估發炎（CRP）、肝腎功能（ALT, BUN, Cr）、電解質、凝血及乳酸（Lactate）以排除急性缺血或感染。`,
+        orders: [
+          `Ketorolac tromethamine 30 mg/1 mL IM STAT`,
+          `CBC with differential（血液常規與分類）`,
+          `Na, K, BUN, Creatinine, ALT (GPT), CRP`,
+          `Fingerstick glucose (STAT)`,
+          `Venous Blood Gas, Lactate`,
+          `PT, APTT`,
+          `Saline lock & NS 500 mL`
+        ]
+      },
+      {
+        code: `Timepoint 2 · 影像醫囑（Imaging Order）`,
+        title: `神經定位轉向胸椎：緊急開立含顯影劑之胸椎 MRI`,
+        statusText: `STAT 影像排查`,
+        statusType: `watch`,
+        oldDx: `M54.16（待影像驗證）`,
+        currentDx: `檢查適應症：排除神經根病變（Rule out radiculopathy）`,
+        reasoning: `由於今晚新出現「T8 皮節麻木」且病患有乳癌病史，單純腰椎神經根病變無法解釋位於中上腹肋緣高度的感覺平面。團隊果斷跳過一般 X 光，直接申請緊急胸椎磁振造影（MRI of T-Spine w/ and w/o contrast STAT），爭取評估脊髓是否受壓的黃金時間。`,
+        orders: [
+          `MRI of T-Spine with and without contrast (STAT)`,
+          `適應症設定：Rule out radiculopathy`
+        ]
+      },
+      {
+        code: `Timepoint 3 · 診斷轉折（Diagnosis Update）`,
+        title: `正式修正病歷診斷：移除腰椎 M54.16，更新為胸椎 M54.14`,
+        statusText: `關鍵診斷修正`,
+        statusType: `alert`,
+        oldDx: `已移除：M54.16 — 腰椎區域神經根病變`,
+        currentDx: `M54.14 — 胸椎區域神經根病變（Radiculopathy, thoracic region）`,
+        reasoning: `隨臨床評估與胸椎方向確認，病歷正式移除最初的腰椎診斷（M54.16），改列胸椎神經根病變（M54.14）。這一修正反映了醫療團隊對「T8 皮節感覺異常」與「胸椎病變」一致性的掌握，避免了誤將焦點停留在腰椎而延誤胸段脊髓減壓時機。`,
+        orders: [
+          `診斷更新為 M54.14 Thoracic radiculopathy`,
+          `等待 / 整合胸椎 MRI 報告與乳癌轉移評估`
+        ]
+      },
+      {
+        code: `Timepoint 4 & 最終處置（Handoff & Pre-op Orders）`,
+        title: `追蹤生命徵象回穩，照會神經外科並補齊乳癌診斷與術前檢查`,
+        statusText: `神外會診 & 術前準備`,
+        statusType: `alert`,
+        oldDx: `M54.14 併胸椎 MRI 證實 T4–T6 壓迫`,
+        currentDx: `M54.14 胸椎神經根病變 ＋ C50.919 / C50.912 女性乳癌惡性腫瘤`,
+        reasoning: `交班追蹤顯示止痛後血壓由 164/111 降至 146/89 mmHg，指尖血糖 114 mg/dL。胸椎 MRI 證實左側 6 × 9 cm 腫塊壓迫脊髓，隨即申請神經外科緊急會診，並開立站立式胸部 P-A View X 光與靜態心電圖（EKG STAT）完成可能手術之術前檢查。`,
+        orders: [
+          `Neurosurgery consultation（神經外科會診）`,
+          `診斷增列：C50.919, C50.912（女性乳癌）`,
+          `Chest P-A View (Standing, STAT)`,
+          `EKG (STAT)`,
+          `追蹤生命徵象：T 36.5°C | P 66 | R 14 | BP 146/89 | SpO2 98% | Glu 114`
+        ]
+      }
+    ];
+
+    function selectTimepoint(index) {
+      const buttons = document.querySelectorAll('.step-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+      });
+
+      const panel = document.getElementById('timeline-detail-panel');
+      const item = timepoints[index];
+      if (!panel || !item) return;
+
+      panel.style.borderLeftColor = item.statusType === 'alert'
+        ? 'var(--error)'
+        : item.statusType === 'watch'
+          ? 'var(--warning)'
+          : 'var(--primary)';
+
+      const dxHtml = item.oldDx
+        ? `<div class="dx-transition"><span class="dx-old">${item.oldDx}</span><span>→</span><strong>${item.currentDx}</strong></div>`
+        : `<div class="dx-transition"><strong>${item.currentDx}</strong></div>`;
+
+      const ordersHtml = item.orders.map(function (o) {
+        return `<span class="order-tag">${o}</span>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="kpi-label">${item.code}</span>
+          <span class="chip" data-status="${item.statusType}">${item.statusText}</span>
+        </div>
+        <h3 class="subhead">${item.title}</h3>
+        ${dxHtml}
+        <div>
+          <span class="kpi-label" style="display:block; margin-bottom:var(--space-xs);">臨床決策剖析</span>
+          <p class="prose">${item.reasoning}</p>
+        </div>
+        <div>
+          <span class="kpi-label" style="display:block; margin-bottom:var(--space-xs);">該階段醫囑與行動紀錄</span>
+          <div class="order-grid">${ordersHtml}</div>
+        </div>
+      `;
+    }
+
+    // 2. MRI Anatomy Interactive Highlight
+    function highlightFinding(mode) {
+      const btns = {
+        all: document.getElementById('btn-find-all'),
+        mass: document.getElementById('btn-find-1'),
+        marrow: document.getElementById('btn-find-2'),
+        pedicle: document.getElementById('btn-find-3'),
+        cord: document.getElementById('btn-find-4')
+      };
+
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) {
+          btns[k].setAttribute('aria-pressed', k === mode ? 'true' : 'false');
+        }
+      });
+
+      const layers = {
+        mass: [document.getElementById('layer-mass'), document.getElementById('layer-axial-mass')],
+        marrow: [document.getElementById('layer-marrow')],
+        pedicle: [document.getElementById('layer-pedicle')],
+        cord: [document.getElementById('layer-cord'), document.getElementById('layer-axial-cord')]
+      };
+
+      const badge = document.getElementById('anatomy-badge');
+      const labels = {
+        all: `顯示：全部 5 項發現`,
+        mass: `聚焦：約 6 × 9 cm 左側腫塊`,
+        marrow: `聚焦：T4–T6 椎體骨髓置換`,
+        pedicle: `聚焦：左側椎弓根與後方構造`,
+        cord: `聚焦：椎管內壓迫胸段脊髓`
+      };
+      if (badge) badge.textContent = labels[mode] || labels.all;
+
+      Object.keys(layers).forEach(function (key) {
+        layers[key].forEach(function (el) {
+          if (!el) return;
+          if (mode === 'all') {
+            el.setAttribute('opacity', '1');
+          } else {
+            el.setAttribute('opacity', key === mode ? '1' : '0.18');
+          }
+        });
+      });
+    }
+
+    // 3. Laboratory Panel Data & Interactive Controls
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let unitContext = 'conventional'; // 'conventional' or 'si'
+
+    const labData = [
+      // Hematology (17)
+      { name: `WBC（白血球）`, cat: `heme`, catLabel: `血液常規`, val: 5.4, unit: `×10³/µL`, refText: `4.0 – 10.0`, min: 4.0, max: 10.0, scaleMin: 1, scaleMax: 14, status: `ok`, statusLabel: `範圍內` },
+      { name: `RBC（紅血球）`, cat: `heme`, catLabel: `血液常規`, val: 4.52, unit: `×10⁶/µL`, refText: `3.80 – 5.10 (女)`, min: 3.8, max: 5.1, scaleMin: 3, scaleMax: 6, status: `ok`, statusLabel: `範圍內` },
+      { name: `Hb（血紅素）`, cat: `heme`, catLabel: `血液常規`, val: 12.4, unit: `g/dL`, refText: `11.5 – 15.5 (女)`, min: 11.5, max: 15.5, scaleMin: 8, scaleMax: 17, status: `ok`, statusLabel: `範圍內` },
+      { name: `Hct（血比容）`, cat: `heme`, catLabel: `血液常規`, val: 39.2, unit: `%`, refText: `35.0 – 46.0 (女)`, min: 35.0, max: 46.0, scaleMin: 25, scaleMax: 52, status: `ok`, statusLabel: `範圍內` },
+      { name: `MCV（平均紅血球容積）`, cat: `heme`, catLabel: `血液常規`, val: 86.7, unit: `fL`, refText: `80.0 – 100.0`, min: 80.0, max: 100.0, scaleMin: 65, scaleMax: 110, status: `ok`, statusLabel: `範圍內` },
+      { name: `MCH（平均血紅素量）`, cat: `heme`, catLabel: `血液常規`, val: 27.4, unit: `pg`, refText: `27.0 – 33.0`, min: 27.0, max: 33.0, scaleMin: 22, scaleMax: 37, status: `ok`, statusLabel: `範圍內` },
+      { name: `MCHC（平均血紅素濃度）`, cat: `heme`, catLabel: `血液常規`, val: 31.6, unit: `g/dL`, refText: `31.5 – 36.0`, min: 31.5, max: 36.0, scaleMin: 28, scaleMax: 38, status: `ok`, statusLabel: `臨界正常` },
+      { name: `RDW（紅血球分佈寬度）`, cat: `heme`, catLabel: `血液常規`, val: 13.6, unit: `%`, refText: `11.5 – 14.5`, min: 11.5, max: 14.5, scaleMin: 10, scaleMax: 18, status: `ok`, statusLabel: `範圍內` },
+      { name: `Platelets（血小板）`, cat: `heme`, catLabel: `血液常規`, val: 287, unit: `×10³/µL`, refText: `150 – 400`, min: 150, max: 400, scaleMin: 50, scaleMax: 500, status: `ok`, statusLabel: `範圍內` },
+      { name: `PDW（血小板分佈寬度）`, cat: `heme`, catLabel: `血液常規`, val: 8.8, unit: `fL / 比率`, refText: `9.0 – 17.0`, min: 9.0, max: 17.0, scaleMin: 5, scaleMax: 20, status: `watch`, statusLabel: `略低 (非特異)` },
+      { name: `MPV（平均血小板體積）`, cat: `heme`, catLabel: `血液常規`, val: 9.2, unit: `fL`, refText: `7.5 – 11.5`, min: 7.5, max: 11.5, scaleMin: 5, scaleMax: 14, status: `ok`, statusLabel: `範圍內` },
+      { name: `Segments（嗜中性球比例）`, cat: `heme`, catLabel: `白血球分類`, val: 53.3, unit: `%`, refText: `40.0 – 74.0`, min: 40, max: 74, scaleMin: 20, scaleMax: 90, status: `ok`, statusLabel: `範圍內` },
+      { name: `Lymphocytes（淋巴球比例）`, cat: `heme`, catLabel: `白血球分類`, val: 36.4, unit: `%`, refText: `19.0 – 48.0`, min: 19, max: 48, scaleMin: 5, scaleMax: 60, status: `ok`, statusLabel: `範圍內` },
+      { name: `Monocytes（單核球比例）`, cat: `heme`, catLabel: `白血球分類`, val: 6.3, unit: `%`, refText: `3.0 – 10.0`, min: 3, max: 10, scaleMin: 0, scaleMax: 15, status: `ok`, statusLabel: `範圍內` },
+      { name: `Eosinophils（嗜酸性球比例）`, cat: `heme`, catLabel: `白血球分類`, val: 3.4, unit: `%`, refText: `0.0 – 5.0`, min: 0, max: 5, scaleMin: 0, scaleMax: 10, status: `ok`, statusLabel: `範圍內` },
+      { name: `Basophils（嗜鹼性球比例）`, cat: `heme`, catLabel: `白血球分類`, val: 0.6, unit: `%`, refText: `0.0 – 1.5`, min: 0, max: 1.5, scaleMin: 0, scaleMax: 3, status: `ok`, statusLabel: `範圍內` },
+      { name: `Abs. Neutrophils（絕對嗜中性球）`, cat: `heme`, catLabel: `白血球分類`, val: 2878, unit: `/µL`, refText: `1,800 – 7,500`, min: 1800, max: 7500, scaleMin: 500, scaleMax: 9000, status: `ok`, statusLabel: `範圍內` },
+
+      // Coagulation (3)
+      { name: `PT（凝血酶原時間）`, cat: `coag`, catLabel: `凝血功能`, val: 11.2, unit: `sec (Mean 11.2)`, refText: `9.5 – 12.5`, min: 9.5, max: 12.5, scaleMin: 7, scaleMax: 16, status: `ok`, statusLabel: `範圍內` },
+      { name: `INR（國際標準化比值）`, cat: `coag`, catLabel: `凝血功能`, val: 1.0, unit: `ratio`, refText: `0.85 – 1.15`, min: 0.85, max: 1.15, scaleMin: 0.7, scaleMax: 1.6, status: `ok`, statusLabel: `正常 (1.0)` },
+      { name: `APTT（活化部分凝血活酶時間）`, cat: `coag`, catLabel: `凝血功能`, val: 23.8, unit: `sec (Mean 28.3, Ratio 0.84)`, refText: `24.0 – 36.0`, min: 24.0, max: 36.0, scaleMin: 18, scaleMax: 44, status: `watch`, statusLabel: `略短 (Ratio 0.84)` },
+
+      // Biochemistry & Blood Gas (7)
+      { name: `ALT / GPT（丙胺酸轉胺酶）`, cat: `chem`, catLabel: `生化檢驗`, val: 88, unit: `U/L`, refText: `0 – 40`, min: 0, max: 40, scaleMin: 0, scaleMax: 120, status: `alert`, statusLabel: `偏高 (約 2.2 倍)` },
+      { name: `BUN（血中尿素氮）`, cat: `chem`, catLabel: `生化檢驗`, val: 11.7, unit: `mg/dL`, refText: `7.0 – 20.0`, min: 7, max: 20, scaleMin: 0, scaleMax: 30, status: `ok`, statusLabel: `範圍內` },
+      { name: `Creatinine（肌酸酐）`, cat: `chem`, catLabel: `生化檢驗`, val: 0.49, unit: `mg/dL`, refText: `0.50 – 1.10 (女)`, min: 0.5, max: 1.1, scaleMin: 0.2, scaleMax: 1.6, status: `ok`, statusLabel: `腎功能良好` },
+      { name: `eGFR（預估腎絲球過濾率）`, cat: `chem`, catLabel: `生化檢驗`, val: 112.15, unit: `mL/min/1.73m²`, refText: `> 90.0`, min: 90, max: 140, scaleMin: 30, scaleMax: 140, status: `ok`, statusLabel: `正常 (>90)` },
+      { name: `Na（血清鈉離子）`, cat: `chem`, catLabel: `電解質`, val: 137, unit: `mEq/L`, refText: `135 – 145`, min: 135, max: 145, scaleMin: 125, scaleMax: 155, status: `ok`, statusLabel: `範圍內` },
+      { name: `K（血清鉀離子）`, cat: `chem`, catLabel: `電解質`, val: 4.4, unit: `mEq/L`, refText: `3.5 – 5.1`, min: 3.5, max: 5.1, scaleMin: 2.5, scaleMax: 6.0, status: `ok`, statusLabel: `範圍內` },
+      { name: `Lactate (B)（血中乳酸）`, cat: `chem`, catLabel: `血氣分析`, val: 10.6, unit: `[單位已遮蔽]`, refText: `動態依單位`, dynamic: `lactate`, status: `ok`, statusLabel: `視單位而定` },
+      { name: `CRP（C-反應蛋白）`, cat: `chem`, catLabel: `發炎指標`, val: 4.24, unit: `[單位已遮蔽]`, refText: `動態依單位`, dynamic: `crp`, status: `alert`, statusLabel: `視單位而定` }
+    ];
+
+    function setUnitContext(mode) {
+      unitContext = mode;
+      const btnConv = document.getElementById('unit-mode-mg');
+      const btnSi = document.getElementById('unit-mode-si');
+      if (btnConv) btnConv.setAttribute('aria-pressed', mode === 'conventional' ? 'true' : 'false');
+      if (btnSi) btnSi.setAttribute('aria-pressed', mode === 'si' ? 'true' : 'false');
+
+      const desc = document.getElementById('unit-explanation');
+      if (desc) {
+        if (mode === 'conventional') {
+          desc.textContent = `在臺灣多數醫院急診慣用單位下：若 Lactate (B) 為 mg/dL（成人參考 4.5–19.8 mg/dL），10.6 屬正常範圍（對應血氣穩定）；而若 CRP 為 mg/dL（正常常為 < 0.5 或 < 0.8 mg/dL），4.24 代表存在明顯發炎反應，與惡性腫瘤或組織破壞相符。`;
+        } else {
+          desc.textContent = `若改以 SI / mg/L 單位判讀：Lactate 若為 mmol/L（正常 < 2.0 mmol/L），10.6 將屬於極危急高乳酸血症——但這與病患意識清醒、血壓回穩及呼吸平順的臨床表現並不相符（強烈提示原單位較可能為 mg/dL）；而 CRP 若為 mg/L（正常 < 5.0 mg/L），4.24 則落於正常邊緣。此對照突顯了去識別化時保留標準單位的臨床重要性。`;
+        }
+      }
+      renderLabTable();
+    }
+
+    function setLabCategory(cat) {
+      currentCategory = cat;
+      const ids = ['all', 'heme', 'coag', 'chem', 'flag'];
+      ids.forEach(function (id) {
+        const el = document.getElementById('cat-' + id);
+        if (el) el.setAttribute('aria-pressed', id === cat ? 'true' : 'false');
+      });
+      renderLabTable();
+    }
+
+    function filterLabSearch(val) {
+      currentSearch = (val || '').trim().toLowerCase();
+      renderLabTable();
+    }
+
+    function renderLabTable() {
+      const tbody = document.getElementById('lab-tbody');
+      if (!tbody) return;
+
+      const resolved = labData.map(function (row) {
+        const copy = Object.assign({}, row);
+        if (copy.dynamic === 'lactate') {
+          if (unitContext === 'conventional') {
+            copy.unit = `mg/dL (推測情境)`;
+            copy.refText = `4.5 – 19.8 mg/dL`;
+            copy.min = 4.5; copy.max = 19.8; copy.scaleMin = 0; copy.scaleMax = 25;
+            copy.status = `ok`; copy.statusLabel = `若為 mg/dL 屬正常`;
+          } else {
+            copy.unit = `mmol/L (假設情境)`;
+            copy.refText = `0.5 – 2.2 mmol/L`;
+            copy.min = 0.5; copy.max = 2.2; copy.scaleMin = 0; copy.scaleMax = 12;
+            copy.status = `alert`; copy.statusLabel = `若為 mmol/L 極高（與臨床不符）`;
+          }
+        }
+        if (copy.dynamic === 'crp') {
+          if (unitContext === 'conventional') {
+            copy.unit = `mg/dL (推測情境)`;
+            copy.refText = `< 0.5 mg/dL`;
+            copy.min = 0; copy.max = 0.5; copy.scaleMin = 0; copy.scaleMax = 6;
+            copy.status = `alert`; copy.statusLabel = `若為 mg/dL 顯著偏高`;
+          } else {
+            copy.unit = `mg/L (假設情境)`;
+            copy.refText = `< 5.0 mg/L`;
+            copy.min = 0; copy.max = 5.0; copy.scaleMin = 0; copy.scaleMax = 10;
+            copy.status = `ok`; copy.statusLabel = `若為 mg/L 屬範圍內`;
+          }
+        }
+        return copy;
+      });
+
+      const filtered = resolved.filter(function (row) {
+        const matchCat = currentCategory === 'all'
+          ? true
+          : currentCategory === 'flag'
+            ? (row.status === 'alert' || row.status === 'watch')
+            : row.cat === currentCategory;
+
+        const matchText = !currentSearch || row.name.toLowerCase().indexOf(currentSearch) !== -1 || row.catLabel.toLowerCase().indexOf(currentSearch) !== -1;
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:var(--space-xl); color:var(--on-surface-variant);">找不到符合「${currentSearch}」的檢驗項目，請清除關鍵字或切換其他類別篩選。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (row) {
+        const span = row.scaleMax - row.scaleMin;
+        const leftPct = Math.max(0, Math.min(100, ((row.min - row.scaleMin) / span) * 100));
+        const rightPct = Math.max(0, Math.min(100, ((row.max - row.scaleMin) / span) * 100));
+        const widthPct = Math.max(4, rightPct - leftPct);
+        const dotPct = Math.max(3, Math.min(97, ((row.val - row.scaleMin) / span) * 100));
+
+        return `
+          <tr>
+            <td><strong>${row.name}</strong></td>
+            <td><span style="color:var(--on-surface-variant);">${row.catLabel}</span></td>
+            <td class="tabular"><strong>${row.val}</strong> <span style="color:var(--on-surface-variant); font-size:0.85em;">${row.unit}</span></td>
+            <td class="tabular">${row.refText}</td>
+            <td>
+              <div class="range-meter" aria-label="參考區間位置指示">
+                <div class="range-band-bar" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
+                <div class="range-dot" data-status="${row.status}" style="left:${dotPct.toFixed(1)}%;"></div>
+              </div>
+            </td>
+            <td><span class="chip" data-status="${row.status}">${row.statusLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 4. Privacy Self-Check
+    function updatePrivacyCheck() {
+      const checks = document.querySelectorAll('.priv-check');
+      let done = 0;
+      checks.forEach(function (c) {
+        if (c.checked) done += 1;
+      });
+      const box = document.getElementById('privacy-status');
+      if (!box) return;
+      if (done === checks.length && checks.length > 0) {
+        box.setAttribute('data-status', 'ok');
+        box.innerHTML = `<strong>目前檢核進度：${done} / ${checks.length} 項已全數確認</strong><span>已充分降低個案被間接交叉識別的風險，適合用於匿名衛教與醫學案例分享。</span>`;
+      } else {
+        box.removeAttribute('data-status');
+        box.innerHTML = `<strong>目前檢核進度：${done} / ${checks.length} 項已確認</strong><span>建議完成上述全部檢查後再行公開發佈。</span>`;
+      }
+    }
+
+    // 5. Scroll Reveal via IntersectionObserver (once per element)
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectTimepoint(0);
+      highlightFinding('all');
+      setUnitContext('conventional');
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
