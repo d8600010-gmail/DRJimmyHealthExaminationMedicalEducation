@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>他明明只是「癲癇發作」，為什麼急診醫師一邊打藥，一邊說要插管？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b6570;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Non-Latin first per design_foundation.md) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & derived surface tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+      --chip-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --chip-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+      --chip-warn-bg: color-mix(in srgb, var(--warning) 14%, var(--background));
+      --range-band-fill: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --alert-band-fill: color-mix(in srgb, var(--error) 8%, transparent);
+      --warn-text: #7d4a00;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.95rem, 1.3rem + 2.5vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset + PIN CORE */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Vitals Treatment #2: 6px Teal top bar */
+    .page-shell {
+      border-top: var(--top-bar);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* PIN CORE — kept verbatim in mechanics */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+    .steps {
+      padding: 28vh 0;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        padding-top: var(--space-xs);
+        padding-bottom: var(--space-xs);
+        background: var(--background);
+        z-index: 2;
+        border-bottom: var(--card-border);
+      }
+      .monitor-card {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-xs);
+      }
+      .spo2-svg-wrap { min-height: 90px; }
+      .spo2-svg-wrap svg { height: 90px; }
+      .airway-svg-box { padding: var(--space-xs) var(--space-sm); }
+      .airway-svg-box svg { width: 68px; height: 58px; }
+      .steps { padding: 6vh 0 12vh; }
+      .step { min-height: 58vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .title {
+      font-size: var(--display-size);
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin-top: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 1.25;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: 'Figtree', 'Noto Sans TC', sans-serif;
+    }
+
+    /* Vitals Treatment #4: Reassurance & Status Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Vitals Treatment #1: Status accent bar cards */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout strong { color: var(--on-primary-container); }
+
+    /* Hero section */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .vitals-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .vital-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .vital-value {
+      font-family: 'Figtree', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .vital-unit {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .vital-caption {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    .vital-caption.is-alert { color: var(--error); font-weight: 600; }
+    .vital-caption.is-ok { color: var(--secondary); font-weight: 600; }
+
+    /* Jump / Quick orientation bar inside hero */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    /* Section bands */
+    .band-wash {
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      padding: var(--space-2xl) 0;
+    }
+    .band-plain {
+      padding: var(--space-2xl) 0;
+    }
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+    .section-head .lede {
+      margin-top: var(--space-sm);
+    }
+
+    /* Scrollytelling visual monitor */
+    .monitor-card {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .monitor-card[data-status="alert"] { border-left-color: var(--error); }
+    .monitor-card[data-status="ok"] { border-left-color: var(--tertiary); }
+
+    .monitor-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .monitor-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .monitor-spo2-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .spo2-readout {
+      min-width: 104px;
+    }
+    .spo2-num {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--error);
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    .spo2-num.is-ok { color: var(--tertiary); }
+    .spo2-sub {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .spo2-svg-wrap {
+      width: 100%;
+      min-height: 120px;
+    }
+    .spo2-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: 120px;
+    }
+
+    .dual-track-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @media (max-width: 540px) {
+      .dual-track-grid { grid-template-columns: 1fr; }
+      .monitor-spo2-row { grid-template-columns: 1fr; }
+    }
+
+    .track-box {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+    .track-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .track-state {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .track-note {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+    .meter-bar {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-alert { background: var(--error); }
+    .meter-fill.is-ok { background: var(--tertiary); }
+
+    .airway-svg-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .airway-svg-box svg {
+      width: 88px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+    .airway-summary {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Beat selector indicator dots inside monitor */
+    .beat-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .beat-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .beat-dot.is-done { background: var(--primary-container); }
+    .beat-dot.is-current { background: var(--primary); }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-left-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .step.is-active .step-card[data-status="alert"] { border-left-color: var(--error); }
+    .step.is-active .step-card[data-status="ok"] { border-left-color: var(--tertiary); }
+
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+      line-height: 1.3;
+    }
+    .step-dialogue {
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Interactive Section 2: 5-minute threshold & state explorer */
+    .interactive-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--background);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-input:focus {
+      border-color: var(--primary);
+    }
+    .timeline-chart-box {
+      min-height: 220px;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .timeline-chart-box svg {
+      display: block;
+      width: 100%;
+      height: 190px;
+    }
+
+    /* Comparison cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      align-content: start;
+      gap: var(--space-sm);
+    }
+    .info-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .clean-list li {
+      line-height: 1.6;
+    }
+
+    /* Two-column narrative split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Medication table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive Section 3: Intubation Decision Sandbox */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-tile:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .check-tile.is-checked {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .check-tile input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-tile-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .check-tile-sub {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* ICU Flow steps */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flow-step {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      align-content: start;
+      gap: var(--space-xs);
+    }
+    .flow-num {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    /* Ending quote band */
+    .ending-story {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details for references */
+    details.ref-drawer {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.ref-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.ref-drawer summary::-webkit-details-marker { display: none; }
+    .ref-list {
+      margin: var(--space-md) 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--card-border);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Reveal animation (one-shot via IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile padding guardrail */
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .band-wash, .band-plain { padding: var(--space-xl) 0; }
+      .ending-story { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER & OPENING HOOK -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-meta-row">
+          <span class="chip" data-status="info">急診衛教故事與臨床解析</span>
+          <span class="chip">虛構綜合改編案例｜非真實個案</span>
+        </div>
+
+        <h1 class="title">他明明只是「癲癇發作」，<br>為什麼急診醫師一邊打藥，一邊說要插管？</h1>
+
+        <p class="lede">
+          抗癲癇藥物是在撲滅大腦裡的火；氣管插管是在火還沒滅之前，先替病人守住呼吸這條生命線。透過 38 歲的阿仁在急診室的關鍵時刻，看懂「癲癇重積狀態」為何需要雙軌並行搶救。
+        </p>
+
+        <!-- Key initial vital figures (Vitals Treatment #1) -->
+        <div class="vitals-strip" aria-label="阿仁到院時的關鍵生命徵象">
+          <div class="status-card" data-status="alert">
+            <span class="vital-label">血氧飽和度 (SpO₂)</span>
+            <div class="vital-value">86<span class="vital-unit">%</span></div>
+            <div class="vital-caption is-alert">低於正常參考區間（≥ 95%），臉色發紫</div>
+          </div>
+
+          <div class="status-card" data-status="alert">
+            <span class="vital-label">抽搐型態</span>
+            <div class="vital-value">連續發作<span class="vital-unit">未清醒</span></div>
+            <div class="vital-caption is-alert">在家抽搐、救護車再抽，中間沒醒過</div>
+          </div>
+
+          <div class="status-card" data-status="warn">
+            <span class="vital-label">心跳與血壓</span>
+            <div class="vital-value">130<span class="vital-unit">bpm</span></div>
+            <div class="vital-caption">心跳偏快、血壓偏高，呼吸道有痰音與嘔吐物</div>
+          </div>
+
+          <div class="status-card" data-status="ok">
+            <span class="vital-label">即時血糖</span>
+            <div class="vital-value">112<span class="vital-unit">mg/dL</span></div>
+            <div class="vital-caption is-ok">在安全範圍內，先排除低血糖引起的抽搐</div>
+          </div>
+        </div>
+
+        <nav class="quick-nav" aria-label="章節快速導覽">
+          <a class="nav-pill" href="#sec-story">1. 急診復甦現場</a>
+          <a class="nav-pill" href="#sec-status">2. 什麼是癲癇重積狀態</a>
+          <a class="nav-pill" href="#sec-airway">3. 用藥與插管的雙軌評估</a>
+          <a class="nav-pill" href="#sec-takeaways">4. 家屬必記三個重點</a>
+          <a class="nav-pill" href="#sec-evidence">5. 科學文獻與證據</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 1: STICKY SCROLLYTELLING — ER RESUSCITATION TIMELINE -->
+      <section class="band-plain" id="sec-story" aria-labelledby="story-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">現場還原｜從救護車到復甦區的雙軌搶救</span>
+            <h2 class="section-title" id="story-heading">為什麼急診團隊沒有「只打針」，而是一面看血氧、一面準備插管？</h2>
+            <p class="lede">
+              往下滑動閱讀阿仁的急診故事，右側的生理監測與氣道狀態圖會隨情節推進，呈現「大腦止抽」與「呼吸道保護」如何同時進行。
+            </p>
+          </div>
+
+          <div class="scrolly">
+            <!-- Sticky Graphic Column -->
+            <figure class="scrolly-graphic" aria-label="急診室雙軌生理監測與呼吸道保護模擬儀">
+              <div class="monitor-card" id="monitor-card" data-status="alert">
+                <div class="monitor-header">
+                  <div>
+                    <div class="monitor-id">復甦區即時狀態｜阿仁（38 歲男性｜規律服藥病史）</div>
+                    <strong id="monitor-phase">步驟 1 / 6：到院評估，血氧警示</strong>
+                  </div>
+                  <span class="chip" id="monitor-chip" data-status="alert">急診警戒</span>
+                </div>
+
+                <!-- Beat progress bar -->
+                <div class="beat-progress" id="beat-progress" aria-hidden="true">
+                  <span class="beat-dot is-current"></span>
+                  <span class="beat-dot"></span>
+                  <span class="beat-dot"></span>
+                  <span class="beat-dot"></span>
+                  <span class="beat-dot"></span>
+                  <span class="beat-dot"></span>
+                </div>
+
+                <!-- SpO2 Chart with Vitals Treatment #5 Target Reference Band -->
+                <div class="monitor-spo2-row">
+                  <div class="spo2-readout">
+                    <span class="vital-label">血氧 SpO₂</span>
+                    <div class="spo2-num" id="spo2-num">86%</div>
+                    <div class="spo2-sub" id="spo2-sub">參考範圍：95–100%</div>
+                  </div>
+                  <div class="spo2-svg-wrap">
+                    <svg id="spo2-svg" viewBox="0 0 360 120" role="img" aria-label="阿仁血氧變化與正常參考區間">
+                      <!-- Normal target band (95-100%) -->
+                      <rect x="34" y="10" width="316" height="22" fill="var(--range-band-fill)"></rect>
+                      <text x="346" y="24" text-anchor="end" font-size="10" font-weight="700" fill="var(--secondary)">正常參考帶 95–100%</text>
+
+                      <!-- Gridlines -->
+                      <line x1="34" y1="32" x2="350" y2="32" stroke="var(--outline-variant)" stroke-width="1"></line>
+                      <line x1="34" y1="54" x2="350" y2="54" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 3"></line>
+                      <text x="38" y="50" font-size="9" font-weight="600" fill="var(--on-surface-variant)">90% 低血氧警戒線</text>
+                      <line x1="34" y1="98" x2="350" y2="98" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+                      <!-- Y axis ticks -->
+                      <text x="28" y="18" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">100</text>
+                      <text x="28" y="57" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">90</text>
+                      <text x="28" y="101" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">80</text>
+
+                      <!-- Context ghost line -->
+                      <path id="spo2-ghost" d="M 48 72 L 106 76 L 164 81 L 222 76 L 280 23 L 338 19" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                      <!-- Active progress line -->
+                      <path id="spo2-line" d="M 48 72" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <circle id="spo2-dot" cx="48" cy="72" r="5.5" fill="var(--error)" stroke="var(--background)" stroke-width="2"></circle>
+                      <text id="spo2-point-label" x="48" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="var(--error)">86%</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Dual Track Meters: Medication vs Airway -->
+                <div class="dual-track-grid">
+                  <div class="track-box">
+                    <div class="track-title">
+                      <span>軌道 A｜撲滅大腦異常放電</span>
+                      <span class="chip" id="track-a-chip" data-status="alert">持續放電</span>
+                    </div>
+                    <div class="track-state" id="track-a-state">大腦電路持續短路</div>
+                    <div class="meter-bar" aria-hidden="true">
+                      <div class="meter-fill is-alert" id="track-a-bar" style="width: 88%;"></div>
+                    </div>
+                    <div class="track-note" id="track-a-note">正在抽血、測血糖並備妥第一線針劑。</div>
+                  </div>
+
+                  <div class="track-box">
+                    <div class="track-title">
+                      <span>軌道 B｜守住呼吸道與空氣</span>
+                      <span class="chip" id="track-b-chip" data-status="alert">保護不足</span>
+                    </div>
+                    <div class="track-state" id="track-b-state">自主呼吸受阻、發紺</div>
+                    <div class="meter-bar" aria-hidden="true">
+                      <div class="meter-fill is-alert" id="track-b-bar" style="width: 28%;"></div>
+                    </div>
+                    <div class="track-note" id="track-b-note">嘴角泡沫與嘔吐物，呼吸聲有「呼嚕呼嚕」雜音。</div>
+                  </div>
+                </div>
+
+                <!-- Airway & Ventilation Schematic -->
+                <div class="airway-svg-box">
+                  <svg id="airway-svg" viewBox="0 0 110 90" aria-hidden="true">
+                    <!-- Outer airway silhouette -->
+                    <path d="M22 14 C46 14 58 24 58 44 L58 64 L38 82 M58 64 L78 82" fill="none" stroke="var(--outline)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"></path>
+                    <!-- Secretions / obstruction markers (beats 1-4) -->
+                    <g id="svg-obstruction">
+                      <circle cx="42" cy="24" r="4" fill="var(--error)"></circle>
+                      <circle cx="52" cy="34" r="3.5" fill="var(--warning)"></circle>
+                      <circle cx="57" cy="48" r="3" fill="var(--error)"></circle>
+                    </g>
+                    <!-- Endotracheal tube (beats 5-6) -->
+                    <path id="svg-ett" d="M20 14 C44 14 58 24 58 44 L58 60" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" opacity="0"></path>
+                    <!-- Oxygen flow arrow -->
+                    <path id="svg-airflow" d="M12 14 L34 14" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" opacity="0"></path>
+                    <!-- Lungs -->
+                    <ellipse cx="36" cy="78" rx="14" ry="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" id="svg-lung-l"></ellipse>
+                    <ellipse cx="80" cy="78" rx="14" ry="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" id="svg-lung-r"></ellipse>
+                  </svg>
+                  <div class="airway-summary" id="airway-summary">
+                    <strong>氣道評估：</strong>口水分泌物與嘔吐物滯留，舌根可能後墜，存在吸入性肺炎風險。
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <!-- Scroll Steps Column -->
+            <div class="steps" id="steps"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHAT IS STATUS EPILEPTICUS + INTERACTIVE 5-MIN EXPLORER -->
+      <section class="band-wash" id="sec-status" aria-labelledby="status-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">核心觀念｜大腦的「煞車」失靈</span>
+            <h2 class="section-title" id="status-heading">什麼是癲癇重積狀態？「5 分鐘」是關鍵分水嶺</h2>
+            <p class="lede">
+              大多數癲癇發作會在 1 到 2 分鐘內自行停止。但若大腦電路持續短路停不下來，超過 5 分鐘就需要立即治療，拖越久神經元受傷風險越高。
+            </p>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: Interactive Time & State Explorer -->
+            <div class="interactive-panel reveal">
+              <div>
+                <h3 class="subhead">互動探索：發作時間與意識狀態分辨</h3>
+                <p class="vital-caption">切換不同臨床情境，並拖動發作／未清醒時間，觀察處置判斷如何改變。</p>
+              </div>
+
+              <div class="controls-stack">
+                <div>
+                  <span class="field-label">選擇發作表現情境</span>
+                  <div class="segmented-row" role="group" aria-label="發作表現情境">
+                    <button type="button" class="seg-btn" data-scenario="convulsive" aria-pressed="true" onclick="setTimelineScenario('convulsive')">
+                      連續抽搐未清醒（重積狀態）
+                    </button>
+                    <button type="button" class="seg-btn" data-scenario="postictal" aria-pressed="false" onclick="setTimelineScenario('postictal')">
+                      已停抽、處於發作後期昏睡
+                    </button>
+                    <button type="button" class="seg-btn" data-scenario="ncse" aria-pressed="false" onclick="setTimelineScenario('ncse')">
+                      身體停抽，但腦波仍在放電
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="time-slider">發作或意識未恢復持續時間（分鐘）</label>
+                  <div class="slider-row">
+                    <input class="range-input" id="time-slider" type="range" min="0.5" max="15" step="0.5" value="6" oninput="syncTimelineFromSlider(this.value)">
+                    <input class="num-input" id="time-number" type="number" min="0.5" max="15" step="0.5" value="6" aria-label="持續分鐘數" oninput="syncTimelineFromNumber(this.value)">
+                  </div>
+                </div>
+              </div>
+
+              <!-- SVG Conceptual Chart with 5-minute threshold & 1-2 minute normal stop band -->
+              <div class="timeline-chart-box">
+                <svg id="timeline-svg" viewBox="0 0 520 190" role="img" aria-label="癲癇發作持續時間與 5 分鐘治療時間點趨勢圖">
+                  <!-- 1-2 min typical spontaneous stop band -->
+                  <rect x="44" y="18" width="60" height="140" fill="var(--range-band-fill)"></rect>
+                  <text x="74" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">1–2 分鐘</text>
+                  <text x="74" y="44" text-anchor="middle" font-size="9" fill="var(--secondary)">多數自停</text>
+
+                  <!-- >= 5 min danger band -->
+                  <rect x="194" y="18" width="306" height="140" fill="var(--alert-band-fill)"></rect>
+
+                  <!-- Horizontal gridlines -->
+                  <line x1="44" y1="158" x2="500" y2="158" stroke="var(--outline)" stroke-width="1"></line>
+                  <line x1="44" y1="88" x2="500" y2="88" stroke="var(--outline-variant)" stroke-width="1"></line>
+                  <line x1="44" y1="18" x2="500" y2="18" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+                  <!-- 5-min ILAE threshold dashed line -->
+                  <line x1="194" y1="18" x2="194" y2="158" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                  <text x="200" y="32" font-size="10" font-weight="700" fill="var(--error)">ILAE 5 分鐘治療臨界點</text>
+
+                  <!-- Conceptual curves (qualitative trends grounded in source) -->
+                  <path d="M 44 36 C 100 40, 150 96, 194 118 C 260 144, 360 150, 500 153" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round"></path>
+                  <text x="115" y="64" font-size="10" font-weight="700" fill="var(--tertiary)">自行停止機會</text>
+
+                  <path d="M 44 150 C 120 146, 165 130, 194 112 C 265 68, 360 36, 500 26" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"></path>
+                  <text x="355" y="62" font-size="10" font-weight="700" fill="var(--error)">神經元受傷與併發症風險</text>
+
+                  <!-- Interactive Playhead -->
+                  <line id="tl-playhead" x1="224" y1="14" x2="224" y2="162" stroke="var(--primary)" stroke-width="2.5"></line>
+                  <circle id="tl-dot-risk" cx="224" cy="96" r="5" fill="var(--error)" stroke="var(--background)" stroke-width="2"></circle>
+                  <text id="tl-label" x="224" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)">6.0 分鐘</text>
+
+                  <!-- X-axis labels -->
+                  <text x="44" y="178" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">0</text>
+                  <text x="194" y="178" text-anchor="middle" font-size="10" fill="var(--error)">5 分</text>
+                  <text x="344" y="178" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">10 分</text>
+                  <text x="494" y="178" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">15 分</text>
+                </svg>
+                <div class="vital-caption">說明：本圖依國際抗癲癇聯盟（ILAE）5 分鐘治療時間點繪製趨勢示意，實際風險仍視發作型態與個別生理條件而定。</div>
+              </div>
+
+              <!-- Dynamic Result Box -->
+              <div class="status-card" id="timeline-result" data-status="alert">
+                <div class="hero-meta-row">
+                  <span class="chip" id="tl-status-chip" data-status="alert">符合重積狀態治療時間點</span>
+                </div>
+                <h4 class="subhead" id="tl-result-title">全身抽搐或連續發作未醒已達 6.0 分鐘</h4>
+                <p id="tl-result-body">
+                  超過 5 分鐘後，發作自行停止的機會變低、神經元受傷風險上升。此時必須立刻呼叫救護車或由急診啟動第一線抗癲癇藥物治療，並同步監測呼吸與血氧。
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Core Definitions & Postictal vs NCSE -->
+            <div class="controls-stack">
+              <div class="status-card reveal" data-status="alert">
+                <span class="chip" data-status="alert">全身抽搐型癲癇重積狀態（實務定義）</span>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">兩種情況符合其一，就必須當成急症搶救</h3>
+                <ul class="clean-list" style="margin-top: var(--space-sm);">
+                  <li>全身強直陣攣發作持續 <strong>5 分鐘以上</strong>。</li>
+                  <li>或是<strong>連續多次發作，而且中間意識沒有恢復</strong>（正如阿仁在家抽搐、救護車上又抽，中間始終沒醒）。</li>
+                </ul>
+              </div>
+
+              <div class="status-card reveal" data-status="info">
+                <span class="chip" data-status="info">重要區分</span>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">昏睡，不等於還在發作</h3>
+                <p style="margin-top: var(--space-sm);">
+                  發作之後，大腦像跑完馬拉松，需要時間休息。這段<strong>「發作後期」（postictal state）</strong>可能昏沉、迷糊、叫不太醒，但通常會隨時間逐漸好轉。因此「叫不醒」本身不能直接斷定是重積狀態，醫師會綜合觀察：
+                </p>
+                <ul class="clean-list">
+                  <li>有沒有持續或反覆的抽動。</li>
+                  <li>意識有沒有隨時間逐漸恢復。</li>
+                  <li>呼吸、血氧、血糖和其他身體原因有沒有異常。</li>
+                </ul>
+              </div>
+
+              <div class="status-card reveal" data-status="warn">
+                <span class="chip" data-status="warn">隱藏風險｜需靠腦波確認</span>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">非痙攣性癲癇重積狀態（NCSE）</h3>
+                <p style="margin-top: var(--space-sm);">
+                  有些病人雖然身體不再抽動，大腦的異常放電卻仍在持續。這種情況從外表很難看出來，必須依靠<strong>腦波（EEG）</strong>才能確認，也是後續入住加護病房進行連續腦波監測的原因之一。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SYSTEMIC DANGERS + DRUGS + INTERACTIVE INTUBATION SANDBOX -->
+      <section class="band-plain" id="sec-airway" aria-labelledby="airway-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">急救決策｜滅火與守住呼吸</span>
+            <h2 class="section-title" id="airway-heading">為什麼只打藥還不夠？用藥、全身風險與插管評估</h2>
+            <p class="lede">
+              癲癇重積狀態會牽動全身呼吸與代謝；而能讓大腦安靜下來的抗癲癇藥物，同時也可能讓呼吸變得更淺、意識更低。
+            </p>
+          </div>
+
+          <!-- 7 Systemic Dangers Grid -->
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">癲癇重積狀態對全身的七大連鎖衝擊</h3>
+          <div class="card-grid reveal" style="margin-bottom: var(--space-2xl);">
+            <div class="status-card" data-status="alert">
+              <h4>1. 呼吸受影響與缺氧</h4>
+              <p class="vital-caption">胸壁肌肉僵硬抽動，加上大腦與藥物抑制，呼吸可能變淺；血氧下降會直接傷害大腦與心臟。</p>
+            </div>
+            <div class="status-card" data-status="alert">
+              <h4>2. 呼吸道阻塞與吸入性肺炎</h4>
+              <p class="vital-caption">舌根後墜與分泌物堆積容易堵住氣道；口水或嘔吐物流進氣管會引發吸入性肺炎。</p>
+            </div>
+            <div class="status-card" data-status="warn">
+              <h4>3. 代謝異常與全身併發症</h4>
+              <p class="vital-caption">劇烈抽搐可引起酸中毒、體溫升高、電解質變化，以及橫紋肌溶解、心律不整等併發症。</p>
+            </div>
+            <div class="status-card" data-status="alert">
+              <h4>4. 神經元傷害</h4>
+              <p class="vital-caption">大腦持續短路發作拖得越久，神經元受到不可逆傷害的風險就越高。</p>
+            </div>
+          </div>
+
+          <!-- Metaphor Callout + Medication Evidence Table -->
+          <div class="callout reveal" style="margin-bottom: var(--space-xl);">
+            <p>
+              <strong>用一個比喻看懂雙軌急救：</strong>
+              <strong>抗癲癇藥物，是在撲滅大腦裡的火；氣管插管，是在火還沒滅之前，確保病人有空氣可以呼吸。</strong>
+              這是兩件不同的事，在緊急時常常需要同時進行。
+            </p>
+          </div>
+
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">急診標準階梯用藥與實證研究</h3>
+          <div class="table-wrap reveal" style="margin-bottom: var(--space-2xl);">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">治療階梯</th>
+                  <th scope="col">常用藥物</th>
+                  <th scope="col">臨床重點與關鍵試驗證據</th>
+                  <th scope="col">對呼吸的現實影響</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="chip" data-status="info">第一線急救藥</span></td>
+                  <td><strong>苯二氮平類藥物（Benzodiazepines）</strong><br>肌肉注射 midazolam，或靜脈注射 lorazepam、diazepam</td>
+                  <td>藥一定要打而且要快，用來第一時間壓下異常放電。RAMPART 試驗比較了到院前肌肉注射與靜脈注射的搶救效果。</td>
+                  <td>讓大腦「安靜」的同時，可能加深鎮靜、讓呼吸變得更淺慢。</td>
+                </tr>
+                <tr>
+                  <td><span class="chip" data-status="warn">第二線藥物</span></td>
+                  <td><strong>靜脈注射抗癲癇藥</strong><br>levetiracetam、fosphenytoin 或 valproate</td>
+                  <td>若第一線給藥後發作仍未停止，立即接續使用。<strong>ESETT 試驗（2019）</strong>比較這三種藥物，證實它們在讓發作停止的效果上<strong>沒有明顯差別</strong>。</td>
+                  <td>若發作仍持續且合併發作本身或先前鎮靜影響，仍需嚴密監控氣道與通氣。</td>
+                </tr>
+                <tr>
+                  <td><span class="chip" data-status="alert">難治型（第三線）</span></td>
+                  <td><strong>麻醉或強力鎮靜藥物</strong></td>
+                  <td>當第一、二線藥物皆無法控制發作時即屬難治型重積狀態；目前麻醉藥物的最佳選擇與腦波抑制深度，高品質證據仍有限。</td>
+                  <td>此類藥物會明顯抑制自主呼吸，幾乎必須搭配氣管插管與呼吸器支持。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Intubation Decision Sandbox -->
+          <div class="interactive-panel reveal" id="sandbox-panel">
+            <div>
+              <span class="kicker">迷思釐清｜不是每個癲癇都要插管</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">互動臨床評估沙盤：醫師什麼時候會決定插管？</h3>
+              <p class="vital-caption">
+                插管沒有單一硬性公式，而是根據個別病人的呼吸道保護能力、通氣氧合與治療需求逐一判斷。你可以載入預設案例，或自由勾選下列臨床條件來觀察決策變化。
+              </p>
+            </div>
+
+            <div>
+              <span class="field-label">載入常見情境比較</span>
+              <div class="segmented-row" role="group" aria-label="插管決策預設情境">
+                <button type="button" class="seg-btn" id="preset-aren" aria-pressed="true" onclick="applyAirwayPreset('aren')">
+                  情境 A：阿仁的急診實況
+                </button>
+                <button type="button" class="seg-btn" id="preset-postictal" aria-pressed="false" onclick="applyAirwayPreset('postictal')">
+                  情境 B：止抽後穩定但仍昏睡（迷思檢驗）
+                </button>
+                <button type="button" class="seg-btn" id="preset-refractory" aria-pressed="false" onclick="applyAirwayPreset('refractory')">
+                  情境 C：難治型重積狀態
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">勾選病人當下的臨床評估發現</span>
+              <div class="check-grid" id="airway-checks">
+                <label class="check-tile is-checked">
+                  <input type="checkbox" id="chk-protect" checked onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    無法維持或保護呼吸道
+                    <span class="check-tile-sub">分泌物多、嘔吐物、舌根後墜</span>
+                  </span>
+                </label>
+
+                <label class="check-tile is-checked">
+                  <input type="checkbox" id="chk-hypoxia" checked onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    氧合持續不佳
+                    <span class="check-tile-sub">如給氧後血氧仍偏低（阿仁 SpO₂ 86%）</span>
+                  </span>
+                </label>
+
+                <label class="check-tile is-checked">
+                  <input type="checkbox" id="chk-depress" checked onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    藥物或發作造成呼吸抑制
+                    <span class="check-tile-sub">給藥後呼吸變得又淺又慢</span>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" id="chk-vent" onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    通氣不足、二氧化碳累積
+                    <span class="check-tile-sub">換氣量不足導致呼吸性酸中毒風險</span>
+                  </span>
+                </label>
+
+                <label class="check-tile is-checked">
+                  <input type="checkbox" id="chk-aspiration" checked onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    反覆吸入風險很高
+                    <span class="check-tile-sub">嘴角有泡沫或嘔吐物易嗆入氣管</span>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" id="chk-anesthetic" onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    第一、二線無效，需麻醉藥物
+                    <span class="check-tile-sub">難治型重積狀態，鎮靜藥會抑制呼吸</span>
+                  </span>
+                </label>
+
+                <label class="check-tile is-checked">
+                  <input type="checkbox" id="chk-unconscious" checked onchange="evaluateAirway()">
+                  <span class="check-tile-text">
+                    病人意識不清／叫不醒
+                    <span class="check-tile-sub">測試迷思：單純叫不醒是否等於要插管？</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="status-card" id="airway-decision-card" data-status="alert">
+              <div class="hero-meta-row">
+                <span class="chip" id="airway-decision-chip" data-status="alert">建議雙軌並行：續給抗癲癇藥 ＋ 準備氣管插管</span>
+              </div>
+              <h4 class="subhead" id="airway-decision-title">呼吸道保護不足與氧合警訊並存，需先替病人守住生命線</h4>
+              <p id="airway-decision-body">
+                目前已符合 4 項氣道或呼吸警訊。如同阿仁的狀況，急診團隊不會放棄用藥，而是第二線抗癲癇藥照給，同時進行氣管插管，確保大腦在有足夠氧氣的情況下繼續接受治療。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: AFTER INTUBATION + ENDING + 3 TAKEAWAYS -->
+      <section class="band-wash" id="sec-takeaways" aria-labelledby="takeaways-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">後續照護與衛教重點</span>
+            <h2 class="section-title" id="takeaways-heading">插管之後還沒結束，而這些是每個家庭都該記住的事</h2>
+            <p class="lede">
+              插管只是穩住呼吸的第一步。進到加護病房後，醫療團隊會一步步找出誘因、保護器官，直到確認發作控制與呼吸穩定才安全拔管。
+            </p>
+          </div>
+
+          <!-- 5 ICU steps -->
+          <div class="flow-grid reveal" style="margin-bottom: var(--space-2xl);">
+            <div class="flow-step">
+              <span class="flow-num">01</span>
+              <h4>持續控制發作</h4>
+              <p class="vital-caption">視需要調整抗癲癇藥、鎮靜或麻醉藥物，徹底停下大腦放電。</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">02</span>
+              <h4>連續腦波監測</h4>
+              <p class="vital-caption">確認外表停抽後，是否仍有看不見的「非痙攣性發作」。</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">03</span>
+              <h4>找出發作誘因</h4>
+              <p class="vital-caption">排查漏藥、感染、睡眠不足、酒精或藥物、代謝異常、腦部病變等。</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">04</span>
+              <h4>加護病房照護</h4>
+              <p class="vital-caption">嚴密監測呼吸、血壓、體溫與全身各器官功能。</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">05</span>
+              <h4>評估安全拔管</h4>
+              <p class="vital-caption">等發作完全控制、意識與自主呼吸足夠穩定時，再安全拔管。</p>
+            </div>
+          </div>
+
+          <!-- Ending Story -->
+          <div class="ending-story reveal" style="margin-bottom: var(--space-2xl);">
+            <div class="hero-meta-row">
+              <span class="chip">結局：希望，但不誇大</span>
+            </div>
+            <p>
+              阿仁被送進加護病房。經過治療，發作被控制，腦波監測也在持續進行。幾天後，他的狀況慢慢好轉，最後順利拔管。他睜開眼睛，第一句話是：「我老婆呢？」
+            </p>
+            <p>
+              太太在床邊又哭又笑：「你嚇死我們了。」阿仁虛弱地說：「我只是睡了一覺。」急診醫師忍不住回他：「你這一覺，可是全急診室一起幫你守著的。」
+            </p>
+            <p class="vital-caption">
+              註：並不是每位重積狀態病人都有如此順利的結局，但「在守住呼吸與氧氣的前提下，盡全力保護大腦恢復」正是急診與重症團隊努力的方向。
+            </p>
+          </div>
+
+          <!-- 3 Key Takeaways -->
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">給病人和家屬的三個重點</h3>
+          <div class="card-grid reveal">
+            <div class="status-card" data-status="alert">
+              <span class="chip" data-status="alert">重點一｜急救時間與禁忌</span>
+              <h4 class="subhead" style="margin-top: var(--space-sm);">超過 5 分鐘或連續未醒，立刻叫救護車</h4>
+              <p style="margin-top: var(--space-xs);">
+                不要等發作自己停，也<strong>不要餵藥、不要餵水，更不要把任何東西塞進病人嘴裡</strong>。
+              </p>
+            </div>
+
+            <div class="status-card" data-status="info">
+              <span class="chip" data-status="info">重點二｜分辨意識狀態</span>
+              <h4 class="subhead" style="margin-top: var(--space-sm);">叫不醒不一定是還在發作，也不一定不嚴重</h4>
+              <p style="margin-top: var(--space-xs);">
+                發作後昏睡與非痙攣性發作從外表不易區分，必須交由醫師完整評估，有時需要腦波（EEG）協助確認。
+              </p>
+            </div>
+
+            <div class="status-card" data-status="ok">
+              <span class="chip">重點三｜理解插管意義</span>
+              <h4 class="subhead" style="margin-top: var(--space-sm);">插管是保護呼吸的治療，不是放棄</h4>
+              <p style="margin-top: var(--space-xs);">
+                它通常與抗癲癇藥物同時進行，目的是在大腦恢復前守住呼吸與生命線，而且並不是每個發作的人都需要。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SCIENTIFIC REFERENCES & EVIDENCE CERTAINTY -->
+      <section class="band-plain" id="sec-evidence" aria-labelledby="evidence-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">實證基礎與文獻來源</span>
+            <h2 class="section-title" id="evidence-heading">科學證據強度說明與參考文獻</h2>
+            <p class="lede">
+              癲癇重積狀態的搶救，不只是讓抽搐停止，更重要的是在大腦恢復之前，守住病人的呼吸與生命。以下呈現目前臨床實證的確立程度與原始論文出處。
+            </p>
+          </div>
+
+          <div class="card-grid reveal" style="margin-bottom: var(--space-xl);">
+            <div class="status-card" data-status="ok">
+              <span class="chip">證據較明確</span>
+              <p style="margin-top: var(--space-sm);">
+                以 <strong>5 分鐘</strong>作為開始治療的時間點、以<strong>苯二氮平類</strong>作為第一線急救藥物，以及三種第二線藥物（levetiracetam、fosphenytoin、valproate）在 ESETT 試驗中療效相近。
+              </p>
+            </div>
+
+            <div class="status-card" data-status="warn">
+              <span class="chip" data-status="warn">仍有不確定性</span>
+              <p style="margin-top: var(--space-sm);">
+                針對<strong>難治型癲癇重積狀態</strong>，麻醉藥物的最佳選擇、劑量與目標腦波抑制深度，目前高品質證據仍有限。
+              </p>
+            </div>
+
+            <div class="status-card" data-status="info">
+              <span class="chip" data-status="info">插管臨床決策</span>
+              <p style="margin-top: var(--space-sm);">
+                氣管插管<strong>沒有單一硬性標準</strong>，必須依個別病人的呼吸道保護能力、通氣氧合與後續用藥需求進行臨床判斷。
+              </p>
+            </div>
+          </div>
+
+          <details class="ref-drawer reveal" open>
+            <summary>
+              <span>展開／收合 6 篇臨床指引與核心試驗文獻（含 DOI 識別碼）</span>
+              <span class="chip" data-status="info">
+                <span>6 篇同儕審查文獻</span>
+                <i data-lucide="chevron-down" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+              </span>
+            </summary>
+            <ol class="ref-list">
+              <li>
+                Trinka E, Cock H, Hesdorffer D, et al. A definition and classification of status epilepticus – Report of the ILAE Task Force on Classification of Status Epilepticus. <em>Epilepsia</em>. 2015;56(10):1515-1523. doi:10.1111/epi.13121
+              </li>
+              <li>
+                Glauser T, Shinnar S, Gloss D, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults: report of the Guideline Committee of the American Epilepsy Society. <em>Epilepsy Curr</em>. 2016;16(1):48-61. doi:10.5698/1535-7511-16.1.48
+              </li>
+              <li>
+                Brophy GM, Bell R, Claassen J, et al. Guidelines for the evaluation and management of status epilepticus. <em>Neurocrit Care</em>. 2012;17(1):3-23. doi:10.1007/s12028-012-9695-z (Neurocritical Care Society)
+              </li>
+              <li>
+                Kapur J, Elm J, Chamberlain JM, et al. Randomized trial of three anticonvulsant medications for status epilepticus (ESETT). <em>N Engl J Med</em>. 2019;381(22):2103-2113. doi:10.1056/NEJMoa1905795
+              </li>
+              <li>
+                Silbergleit R, Durkalski V, Lowenstein D, et al. Intramuscular versus intravenous therapy for prehospital status epilepticus (RAMPART). <em>N Engl J Med</em>. 2012;366(7):591-600. doi:10.1056/NEJMoa1107494
+              </li>
+              <li>
+                Alldredge BK, Gelb AM, Isaacs SM, et al. A comparison of lorazepam, diazepam, and placebo for the treatment of out-of-hospital status epilepticus. <em>N Engl J Med</em>. 2001;345(9):631-637. doi:10.1056/NEJMoa002141
+              </li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>醫療免責聲明：</strong>本頁面內容為教育用途的虛構綜合改編故事與臨床衛教解析，僅供參考，不能取代專業醫療診斷、急救處置與醫師治療建議。若遇疑似癲癇重積狀態，請立即撥打當地緊急救護專線就醫。
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ═══ 1. SCROLLYTELLING BEATS & MONITOR LOGIC ═══════════════════════════════ */
+    const STEPS = [
+      {
+        badge: `第 1 幕｜到院評估`,
+        title: `救護車抵達：血氧 86%，臉色發紫、嘴角有嘔吐物`,
+        body: `傍晚急診自動門被推開，救護員報告 38 歲的阿仁有癲癇病史且規律服藥，但在家抽搐後於救護車上又抽了一次，中間完全沒有醒過來。護理師小芸火速接上監視器：血氧 86%、血糖 112、血壓偏高、心跳 130，呼吸聲帶著「呼嚕呼嚕」的雜音。`,
+        dialogue: `「搬到復甦區！接監視器、血氧、抽血、測血糖！」`,
+        status: `alert`,
+        chip: `呼吸警訊｜SpO₂ 86%`,
+        phase: `步驟 1 / 6：到院評估，血氧警示`,
+        spo2: 86,
+        spo2Ok: false,
+        pts: [[48, 72]],
+        trackAChip: `持續放電`,
+        trackAStatus: `alert`,
+        trackAState: `反覆抽搐、中間未醒`,
+        trackABar: 88,
+        trackANote: `抽血排除低血糖（血糖 112），同時備妥第一線抗癲癇針劑。`,
+        trackBChip: `保護不足`,
+        trackBStatus: `alert`,
+        trackBState: `氣道雜音、嘴角泡沫與嘔吐物`,
+        trackBBar: 28,
+        trackBNote: `86% 的低血氧讓整個復甦區氣氛瞬間變重，呼吸道隨時有阻塞與吸入風險。`,
+        airwaySummary: `<strong>氣道評估：</strong>口角泡沫與嘔吐物滯留，舌根後墜與分泌物造成「呼嚕」雜音，急需清理並保護氣道。`,
+        showObstruction: true,
+        showEtt: false,
+        showAirflow: false
+      },
+      {
+        badge: `第 2 幕｜家屬質問與第一線給藥`,
+        title: `「為什麼還在看呼吸？」—— 雙軌同時啟動`,
+        body: `太太抓著醫師的袖子落淚：「以前發作打個針就好了啊！」哥哥也急著問為何不快給抗癲癇藥。檢查瞳孔的同時，阿仁的手臂再度僵硬抽動。團隊立即靜脈注射第一線「苯二氮平類藥物」（benzodiazepine），讓大腦異常放電停下來。`,
+        dialogue: `「藥，我們馬上給，而且已經在準備了。又來了！給藥！」`,
+        status: `alert`,
+        chip: `第一線給藥中`,
+        phase: `步驟 2 / 6：再度抽搐，注射苯二氮平`,
+        spo2: 85,
+        spo2Ok: false,
+        pts: [[48, 72], [106, 76]],
+        trackAChip: `第一線介入`,
+        trackAStatus: `warn`,
+        trackAState: `注射苯二氮平類藥物`,
+        trackABar: 76,
+        trackANote: `第一線藥物目的在於迅速撲滅大腦異常放電。`,
+        trackBChip: `嚴密監測`,
+        trackBStatus: `alert`,
+        trackBState: `再度強直陣攣影響換氣`,
+        trackBBar: 26,
+        trackBNote: `胸壁肌肉僵硬抽動，使換氣效率進一步受限。`,
+        airwaySummary: `<strong>氣道評估：</strong>抽搐中胸壁僵硬，分泌物仍存在，氧合維持困難。`,
+        showObstruction: true,
+        showEtt: false,
+        showAirflow: false
+      },
+      {
+        badge: `第 3 幕｜抽搐減弱但呼吸變淺`,
+        title: `抽動慢慢停了，但人沒醒，呼吸變得又淺又慢`,
+        body: `藥打完後，抽動逐漸減弱，但阿仁依然沒有醒，經面罩給氧後血氧仍偏低，且呼吸變得又淺又慢。因為鎮靜藥物讓大腦安靜的同時，也會抑制呼吸中樞；而阿仁本身又存在分泌物與嘔吐物跡象，單靠自主呼吸可能撐不住。`,
+        dialogue: `「我擔心他不只是發作完很累，而是處於癲癇重積狀態。我們可能需要插管。」`,
+        status: `alert`,
+        chip: `呼吸抑制警示`,
+        phase: `步驟 3 / 6：抽動減弱但呼吸變淺慢`,
+        spo2: 84,
+        spo2Ok: false,
+        pts: [[48, 72], [106, 76], [164, 81]],
+        trackAChip: `放電減弱`,
+        trackAStatus: `warn`,
+        trackAState: `抽動減緩，但意識未恢復`,
+        trackABar: 54,
+        trackANote: `需提防表面停抽但腦波仍在放電，準備第二線藥物銜接。`,
+        trackBChip: `通氣不足`,
+        trackBStatus: `alert`,
+        trackBState: `呼吸變淺慢、面罩給氧仍不足`,
+        trackBBar: 20,
+        trackBNote: `發作消耗＋藥物抑制＋嘔吐物吸入風險，自主呼吸已無法確保大腦供氧。`,
+        airwaySummary: `<strong>氣道評估：</strong>呼吸中樞受抑制導致通氣淺慢，面罩給氧無法解決分泌物吸入與氣道保護問題。`,
+        showObstruction: true,
+        showEtt: false,
+        showAirflow: false
+      },
+      {
+        badge: `第 4 幕｜溫柔但堅定的溝通`,
+        title: `「插管是不是代表他快不行了？」`,
+        body: `這是急診室最令人心疼的問題。醫師蹲下來與太太視線同高，說明抗癲癇藥是用來撲滅大腦裡的火，而插管是在火還沒滅之前，替他守住呼吸這條生命線。不是放棄用藥，而是第二線抗癲癇藥照給、插管同時進行。`,
+        dialogue: `「插管不代表放棄，而是在必要時，先替他守住呼吸這條生命線。」`,
+        status: `warn`,
+        chip: `雙軌指令啟動`,
+        phase: `步驟 4 / 6：第二線用藥 ＋ 準備氣管插管`,
+        spo2: 85,
+        spo2Ok: false,
+        pts: [[48, 72], [106, 76], [164, 81], [222, 76]],
+        trackAChip: `第二線照給`,
+        trackAStatus: `info`,
+        trackAState: `靜脈輸注第二線抗癲癇藥`,
+        trackABar: 42,
+        trackANote: `同時準備後續可能需要的鎮靜藥物，持續阻斷大腦異常放電。`,
+        trackBChip: `準備插管`,
+        trackBStatus: `warn`,
+        trackBState: `預先給氧並準備氣管內管`,
+        trackBBar: 45,
+        trackBNote: `目標是在下一波藥物或分泌物威脅前，建立安全的氣道屏障。`,
+        airwaySummary: `<strong>氣道評估：</strong>呼吸道保護不夠、氧合不佳、還需更多藥物——臨床綜合判斷必須立刻確立氣道。`,
+        showObstruction: true,
+        showEtt: false,
+        showAirflow: true
+      },
+      {
+        badge: `第 5 幕｜確立呼吸道生命線`,
+        title: `氣管插管完成：血氧回到 97% 綠色安全帶`,
+        body: `氣管內管順利置入後，氣道與口鼻分泌物完全被隔絕，大幅降低反覆吸入性肺炎的風險；呼吸器穩定提供氧氣與通氣，阿仁的血氧迅速回升至正常參考區間。大腦終於能在充足氧氣的保護下，安全接受完整的抗癲癇治療。`,
+        dialogue: `「準備插管，同時第二線抗癲癇藥照給。」`,
+        status: `ok`,
+        chip: `氣道已保護｜SpO₂ 97%`,
+        phase: `步驟 5 / 6：插管保護氣道，血氧回升`,
+        spo2: 97,
+        spo2Ok: true,
+        pts: [[48, 72], [106, 76], [164, 81], [222, 76], [280, 23]],
+        trackAChip: `放電受控中`,
+        trackAStatus: `info`,
+        trackAState: `持續給藥與鎮靜控制`,
+        trackABar: 22,
+        trackANote: `大腦在足夠氧氣與血流下接受藥物治療，降低神經元缺氧傷害。`,
+        trackBChip: `呼吸道已確立`,
+        trackBStatus: `ok`,
+        trackBState: `氣管內管就位＋呼吸器支持`,
+        trackBBar: 94,
+        trackBNote: `有效防止嘔吐物與口水流入肺部，通氣與氧合獲得穩定保障。`,
+        airwaySummary: `<strong>氣道評估：</strong>氣管內管已建立安全氣道屏障，氧氣順暢送達雙側肺葉，排除吸入與缺氧危機。`,
+        showObstruction: false,
+        showEtt: true,
+        showAirflow: true
+      },
+      {
+        badge: `第 6 幕｜ICU 監測與順利拔管`,
+        title: `連續腦波監測確認安全，幾天後順利拔管清醒`,
+        body: `送進加護病房後，團隊持續控制發作、接上連續腦波監測（排除非痙攣性發作）並排查誘因。幾天後狀況好轉、順利拔管，阿仁睜開眼第一句便找太太：「你這一覺，可是全急診室一起幫你守著的。」`,
+        dialogue: `「我只是睡了一覺。」「你這一覺，可是全急診室一起幫你守著的。」`,
+        status: `ok`,
+        chip: `治療穩定｜順利拔管`,
+        phase: `步驟 6 / 6：ICU 控制、安全拔管清醒`,
+        spo2: 98,
+        spo2Ok: true,
+        pts: [[48, 72], [106, 76], [164, 81], [222, 76], [280, 23], [338, 19]],
+        trackAChip: `腦波平穩`,
+        trackAStatus: `ok`,
+        trackAState: `發作獲得控制、意識恢復`,
+        trackABar: 8,
+        trackANote: `連續腦波確認無持續放電，找出並處理誘因後逐步減藥。`,
+        trackBChip: `自主呼吸穩定`,
+        trackBStatus: `ok`,
+        trackBState: `通過評估、安全移除氣管內管`,
+        trackBBar: 100,
+        trackBNote: `咳嗽反射、氣道保護與自主氧合皆恢復良好，無須再依賴呼吸器。`,
+        airwaySummary: `<strong>氣道評估：</strong>已安全拔管，恢復自主呼吸與完整呼吸道保護能力，血氧穩定維持在 98%。`,
+        showObstruction: false,
+        showEtt: false,
+        showAirflow: true
+      }
+    ];
+
+    function buildGraphic() {
+      /* Initial SVG elements are already present in DOM; nothing heavy to rebuild */
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+
+      const card = document.getElementById(`monitor-card`);
+      const phaseEl = document.getElementById(`monitor-phase`);
+      const chipEl = document.getElementById(`monitor-chip`);
+      const spo2Num = document.getElementById(`spo2-num`);
+      const spo2Sub = document.getElementById(`spo2-sub`);
+      const spo2Line = document.getElementById(`spo2-line`);
+      const spo2Dot = document.getElementById(`spo2-dot`);
+      const spo2PointLabel = document.getElementById(`spo2-point-label`);
+
+      if (card) card.setAttribute(`data-status`, s.status);
+      if (phaseEl) phaseEl.textContent = s.phase;
+      if (chipEl) {
+        chipEl.textContent = s.chip;
+        chipEl.setAttribute(`data-status`, s.status);
+      }
+
+      if (spo2Num) {
+        spo2Num.textContent = `${s.spo2}%`;
+        spo2Num.classList.toggle(`is-ok`, s.spo2Ok);
+      }
+      if (spo2Sub) {
+        spo2Sub.textContent = s.spo2Ok ? `已進入正常參考區間（95–100%）` : `低於 90% 警戒線（正常 ≥ 95%）`;
+      }
+
+      const d = s.pts.map((p, idx) => `${idx === 0 ? `M` : `L`} ${p[0]} ${p[1]}`).join(` `);
+      const last = s.pts[s.pts.length - 1];
+      const strokeColor = s.spo2Ok ? `var(--tertiary)` : `var(--error)`;
+
+      if (spo2Line) {
+        spo2Line.setAttribute(`d`, d);
+        spo2Line.setAttribute(`stroke`, strokeColor);
+      }
+      if (spo2Dot) {
+        spo2Dot.setAttribute(`cx`, String(last[0]));
+        spo2Dot.setAttribute(`cy`, String(last[1]));
+        spo2Dot.setAttribute(`fill`, strokeColor);
+      }
+      if (spo2PointLabel) {
+        spo2PointLabel.setAttribute(`x`, String(last[0]));
+        spo2PointLabel.setAttribute(`y`, String(s.spo2Ok ? last[1] + 18 : last[1] - 11));
+        spo2PointLabel.setAttribute(`fill`, strokeColor);
+        spo2PointLabel.textContent = `${s.spo2}%`;
+      }
+
+      // Dual tracks
+      const trackAChip = document.getElementById(`track-a-chip`);
+      const trackAState = document.getElementById(`track-a-state`);
+      const trackABar = document.getElementById(`track-a-bar`);
+      const trackANote = document.getElementById(`track-a-note`);
+      if (trackAChip) {
+        trackAChip.textContent = s.trackAChip;
+        trackAChip.setAttribute(`data-status`, s.trackAStatus);
+      }
+      if (trackAState) trackAState.textContent = s.trackAState;
+      if (trackABar) {
+        trackABar.style.width = `${s.trackABar}%`;
+        trackABar.className = `meter-fill${s.trackAStatus === `alert` ? ` is-alert` : s.trackAStatus === `ok` ? ` is-ok` : ``}`;
+      }
+      if (trackANote) trackANote.textContent = s.trackANote;
+
+      const trackBChip = document.getElementById(`track-b-chip`);
+      const trackBState = document.getElementById(`track-b-state`);
+      const trackBBar = document.getElementById(`track-b-bar`);
+      const trackBNote = document.getElementById(`track-b-note`);
+      if (trackBChip) {
+        trackBChip.textContent = s.trackBChip;
+        trackBChip.setAttribute(`data-status`, s.trackBStatus);
+      }
+      if (trackBState) trackBState.textContent = s.trackBState;
+      if (trackBBar) {
+        trackBBar.style.width = `${s.trackBBar}%`;
+        trackBBar.className = `meter-fill${s.trackBStatus === `alert` ? ` is-alert` : s.trackBStatus === `ok` ? ` is-ok` : ``}`;
+      }
+      if (trackBNote) trackBNote.textContent = s.trackBNote;
+
+      // Airway schematic
+      const obs = document.getElementById(`svg-obstruction`);
+      const ett = document.getElementById(`svg-ett`);
+      const air = document.getElementById(`svg-airflow`);
+      const lungL = document.getElementById(`svg-lung-l`);
+      const lungR = document.getElementById(`svg-lung-r`);
+      const summary = document.getElementById(`airway-summary`);
+
+      if (obs) obs.setAttribute(`opacity`, s.showObstruction ? `1` : `0`);
+      if (ett) ett.setAttribute(`opacity`, s.showEtt ? `1` : `0`);
+      if (air) air.setAttribute(`opacity`, s.showAirflow ? `1` : `0`);
+      if (lungL && lungR) {
+        const lungFill = s.spo2Ok ? `var(--chip-ok-bg)` : `var(--chip-alert-bg)`;
+        const lungStroke = s.spo2Ok ? `var(--tertiary)` : `var(--error)`;
+        lungL.setAttribute(`fill`, lungFill);
+        lungL.setAttribute(`stroke`, lungStroke);
+        lungR.setAttribute(`fill`, lungFill);
+        lungR.setAttribute(`stroke`, lungStroke);
+      }
+      if (summary) summary.innerHTML = s.airwaySummary;
+
+      // Progress dots
+      const dots = document.querySelectorAll(`#beat-progress .beat-dot`);
+      dots.forEach((dot, idx) => {
+        dot.classList.remove(`is-done`, `is-current`);
+        if (idx < i) dot.classList.add(`is-done`);
+        if (idx === i) dot.classList.add(`is-current`);
+      });
+    }
+
+    // ═══ ENGINE (kept verbatim in structure) ═════════════════════════════════
+    const stepsEl = document.getElementById(`steps`);
+    if (stepsEl) {
+      STEPS.forEach((s, i) => stepsEl.insertAdjacentHTML(`beforeend`,
+        `<div class="step" data-step="${i}"><article class="step-card" data-status="${s.status}">` +
+        `<div class="step-idx"><span>${s.badge}</span><span class="tabular">${i + 1} / ${STEPS.length}</span></div>` +
+        `<h3>${s.title}</h3><p>${s.body}</p>` +
+        `<blockquote class="step-dialogue">${s.dialogue}</blockquote></article></div>`
+      ));
+    }
+
+    buildGraphic();
+    renderGraphic(0);
+
+    const nodes = document.querySelectorAll(`.scrolly .step`);
+    function activate(i) {
+      nodes.forEach((n) => n.classList.remove(`is-active`));
+      if (nodes[i]) nodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+    activate(0);
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.scrollama) {
+        const sc = window.scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(({ index }) => activate(index));
+        window.addEventListener(`resize`, sc.resize);
+      } else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) activate(+e.target.dataset.step);
+        }), { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+        nodes.forEach((n) => io.observe(n));
+      }
+
+      // One-shot reveal animations
+      const revealEls = document.querySelectorAll(`.reveal`);
+      const revealIo = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => revealIo.observe(el));
+    });
+
+    /* ═══ 2. INTERACTIVE TIMELINE EXPLORER ════════════════════════════════════ */
+    let currentTimelineScenario = `convulsive`;
+    let currentMinutes = 6;
+
+    function setTimelineScenario(scenario) {
+      currentTimelineScenario = scenario;
+      const btns = document.querySelectorAll(`[data-scenario]`);
+      btns.forEach((b) => {
+        b.setAttribute(`aria-pressed`, String(b.dataset.scenario === scenario));
+      });
+      if (scenario === `postictal` && currentMinutes < 3) {
+        syncTimelineFromSlider(4);
+        const sl = document.getElementById(`time-slider`);
+        if (sl) sl.value = `4`;
+      } else {
+        updateTimelineUI();
+      }
+    }
+
+    function syncTimelineFromSlider(val) {
+      const parsed = Math.min(15, Math.max(0.5, parseFloat(val) || 0.5));
+      currentMinutes = parsed;
+      const num = document.getElementById(`time-number`);
+      if (num) num.value = String(parsed);
+      updateTimelineUI();
+    }
+
+    function syncTimelineFromNumber(val) {
+      const parsed = Math.min(15, Math.max(0.5, parseFloat(val) || 0.5));
+      currentMinutes = parsed;
+      const sl = document.getElementById(`time-slider`);
+      if (sl) sl.value = String(parsed);
+      updateTimelineUI();
+    }
+
+    function updateTimelineUI() {
+      const playhead = document.getElementById(`tl-playhead`);
+      const dotRisk = document.getElementById(`tl-dot-risk`);
+      const label = document.getElementById(`tl-label`);
+      const card = document.getElementById(`timeline-result`);
+      const chip = document.getElementById(`tl-status-chip`);
+      const title = document.getElementById(`tl-result-title`);
+      const body = document.getElementById(`tl-result-body`);
+
+      // Map 0..15 min to x = 44..494
+      const x = 44 + (currentMinutes / 15) * 450;
+      // Approximate visual y along risk curve for playhead dot
+      const t = currentMinutes / 15;
+      const y = 150 - 124 * Math.pow(t, 1.35);
+
+      if (playhead) {
+        playhead.setAttribute(`x1`, x.toFixed(1));
+        playhead.setAttribute(`x2`, x.toFixed(1));
+      }
+      if (dotRisk) {
+        dotRisk.setAttribute(`cx`, x.toFixed(1));
+        dotRisk.setAttribute(`cy`, y.toFixed(1));
+      }
+      if (label) {
+        label.setAttribute(`x`, x.toFixed(1));
+        label.textContent = `${currentMinutes.toFixed(1)} 分鐘`;
+      }
+
+      if (!card || !chip || !title || !body) return;
+
+      if (currentTimelineScenario === `convulsive`) {
+        if (currentMinutes < 2.5) {
+          card.setAttribute(`data-status`, `ok`);
+          chip.setAttribute(`data-status`, `info`);
+          chip.textContent = `發作初期觀察（< 5 分鐘）`;
+          title.textContent = `全身抽搐持續 ${currentMinutes.toFixed(1)} 分鐘：多數一般發作會於 1–2 分鐘自停`;
+          body.textContent = `保持鎮定、保護頭部並協助側臥暢通口鼻分泌物，切勿塞入物品或餵水餵藥。請同時計時——若接近或超過 5 分鐘仍未停，或連續發作未醒，需立刻叫救護車。`;
+        } else if (currentMinutes < 5) {
+          card.setAttribute(`data-status`, `warn`);
+          chip.setAttribute(`data-status`, `warn`);
+          chip.textContent = `接近 5 分鐘治療臨界線`;
+          title.textContent = `已持續 ${currentMinutes.toFixed(1)} 分鐘：準備緊急送醫`;
+          body.textContent = `距離國際抗癲癇聯盟（ILAE）建議啟動治療的 5 分鐘僅剩一步。若發作未有停止趨勢或中間完全沒清醒，應立即撥打救護車尋求急救用藥。`;
+        } else {
+          card.setAttribute(`data-status`, `alert`);
+          chip.setAttribute(`data-status`, `alert`);
+          chip.textContent = `符合癲癇重積狀態治療時間點（≥ 5 分鐘）`;
+          title.textContent = `已達 ${currentMinutes.toFixed(1)} 分鐘：大腦「煞車」失靈，須立刻搶救`;
+          body.textContent = `超過 5 分鐘後，發作自行停止的機會明顯下降，神經元受傷、缺氧、酸中毒與吸入性肺炎風險隨之攀升。急診必須盡快給予第一線苯二氮平類藥物，並同步評估呼吸與血氧是否需要插管保護。`;
+        }
+      } else if (currentTimelineScenario === `postictal`) {
+        card.setAttribute(`data-status`, `info`);
+        chip.setAttribute(`data-status`, `info`);
+        chip.textContent = `發作後期（Postictal State）vs. 重積狀態`;
+        title.textContent = `抽搐已停後昏睡 ${currentMinutes.toFixed(1)} 分鐘：「叫不醒」不等於還在發作`;
+        body.textContent = `大腦經歷發作就像跑完馬拉松，發作後期常見迷糊、昏沉且逐漸好轉。但單靠「叫不醒」不能直接放心，仍須由醫師觀察意識是否隨時間恢復，並檢查呼吸、血氧、血糖，必要時確認是否有隱藏放電。`;
+      } else {
+        card.setAttribute(`data-status`, `warn`);
+        chip.setAttribute(`data-status`, `warn`);
+        chip.textContent = `非痙攣性癲癇重積狀態（NCSE）警訊`;
+        title.textContent = `外表停抽後仍無意識達 ${currentMinutes.toFixed(1)} 分鐘：需腦波（EEG）確認`;
+        body.textContent = `部分病人四肢不再抽動，但大腦仍處於持續異常放電狀態。這類非痙攣性重積狀態從外表很難察覺，必須仰賴急診評估與連續腦波（EEG）監測才能確診並調整藥物。`;
+      }
+    }
+
+    /* ═══ 3. INTERACTIVE INTUBATION DECISION SANDBOX ══════════════════════════ */
+    function applyAirwayPreset(preset) {
+      const presetMap = {
+        aren: `preset-aren`,
+        postictal: `preset-postictal`,
+        refractory: `preset-refractory`
+      };
+      Object.keys(presetMap).forEach((key) => {
+        const b = document.getElementById(presetMap[key]);
+        if (b) b.setAttribute(`aria-pressed`, String(key === preset));
+      });
+
+      const state = {
+        aren: { protect: true, hypoxia: true, depress: true, vent: false, aspiration: true, anesthetic: false, unconscious: true },
+        postictal: { protect: false, hypoxia: false, depress: false, vent: false, aspiration: false, anesthetic: false, unconscious: true },
+        refractory: { protect: true, hypoxia: true, depress: true, vent: true, aspiration: false, anesthetic: true, unconscious: true }
+      }[preset];
+
+      if (!state) return;
+      const ids = {
+        protect: `chk-protect`,
+        hypoxia: `chk-hypoxia`,
+        depress: `chk-depress`,
+        vent: `chk-vent`,
+        aspiration: `chk-aspiration`,
+        anesthetic: `chk-anesthetic`,
+        unconscious: `chk-unconscious`
+      };
+      Object.keys(ids).forEach((k) => {
+        const el = document.getElementById(ids[k]);
+        if (el) el.checked = Boolean(state[k]);
+      });
+      evaluateAirway();
+    }
+
+    function evaluateAirway() {
+      const riskIds = [`chk-protect`, `chk-hypoxia`, `chk-depress`, `chk-vent`, `chk-aspiration`, `chk-anesthetic`];
+      let riskCount = 0;
+      riskIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const tile = el.closest(`.check-tile`);
+          if (tile) tile.classList.toggle(`is-checked`, el.checked);
+          if (el.checked) riskCount += 1;
+        }
+      });
+
+      const unc = document.getElementById(`chk-unconscious`);
+      const isUnconscious = Boolean(unc && unc.checked);
+      if (unc) {
+        const tile = unc.closest(`.check-tile`);
+        if (tile) tile.classList.toggle(`is-checked`, unc.checked);
+      }
+
+      const card = document.getElementById(`airway-decision-card`);
+      const chip = document.getElementById(`airway-decision-chip`);
+      const title = document.getElementById(`airway-decision-title`);
+      const body = document.getElementById(`airway-decision-body`);
+      if (!card || !chip || !title || !body) return;
+
+      const anestheticChecked = Boolean(document.getElementById(`chk-anesthetic`)?.checked);
+
+      if (riskCount === 0) {
+        card.setAttribute(`data-status`, `ok`);
+        chip.setAttribute(`data-status`, `ok`);
+        chip.textContent = `目前無插管指徵｜以給藥與密切觀察為主`;
+        if (isUnconscious) {
+          title.textContent = `破除迷思：單純「意識不清／叫不醒」，不會自動等於要插管`;
+          body.textContent = `即使病人目前仍昏迷或發作後叫不醒，只要氣道保護能力足夠、沒有反覆吸入風險、呼吸穩定且血氧正常，就不需要插管，急診團隊會給藥控制並密切觀察意識與呼吸恢復。`;
+        } else {
+          title.textContent = `呼吸道保護與氧合皆穩定，大多數癲癇發作不需插管`;
+          body.textContent = `病人能夠自行維持氣道並穩定換氣時，重點在於適時給予抗癲癇藥物與追蹤生命徵象，無須常規插管。`;
+        }
+      } else if (anestheticChecked) {
+        card.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `難治型重積狀態｜需插管搭配麻醉藥物控制`;
+        title.textContent = `已達 ${riskCount} 項呼吸／治療考量：必須以插管建立人工氣道`;
+        body.textContent = `當第一、二線藥物無法停止發作而須使用麻醉藥物時，這些藥物會抑制自主呼吸。此時插管能確保病人在強力控制大腦放電的同時，由呼吸器穩定供給氧氣。`;
+      } else {
+        card.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `雙軌並行建議｜續給抗癲癇藥 ＋ 準備氣管插管`;
+        title.textContent = `已符合 ${riskCount} 項呼吸道或氧合警訊，需提前替病人守住生命線`;
+        body.textContent = `無論意識是否清醒，只要出現氣道保護不足、氧合不佳、換氣不足或藥物引起的呼吸抑制，醫師就會在繼續給予抗癲癇藥物的同時準備插管，避免缺氧或吸入性肺炎進一步傷害大腦與肺部。`;
+      }
+    }
+
+    // Initialize interactive sections on load
+    updateTimelineUI();
+    evaluateAirway();
+  </script>
+</body>
+</html>
