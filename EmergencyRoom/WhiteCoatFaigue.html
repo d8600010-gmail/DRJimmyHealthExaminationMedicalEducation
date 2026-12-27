@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>白袍不是防彈衣，醫師也不是永動機｜醫療人員心理健康與存在心理學反思</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin priority for Traditional Chinese) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Semantic & Focus */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative, calibrated for Traditional Chinese legibility) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1.05vw, 1.95rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker-code {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead-emphasis {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Title block with vertical cinnabar seal */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Monograph index strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .chapter-link .num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Sections */
+    .monograph-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .monograph-section.first-section {
+      border-top: none;
+      padding-top: var(--space-md);
+    }
+
+    /* Washi cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.25;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Asymmetric split layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons (Kiln: 2px radius, sumi primary, outline secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary.is-active,
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Chapter 01 interactive vignette */
+    .vignette-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dialogue-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .dialogue-box.unmasked {
+      background: var(--surface-container);
+      border-left-color: var(--secondary);
+    }
+
+    .dialogue-line {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .dialogue-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .dialogue-quote {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subtext-reveal {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-md);
+      border-left: var(--rule-linen);
+    }
+
+    .fiction-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    /* Chapter 02 SVG conceptual plate */
+    .plate-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .plate-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .svg-frame {
+      width: 100%;
+      min-height: 220px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eco-svg {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      display: block;
+    }
+
+    .svg-stroke-sumi { stroke: var(--on-surface); fill: none; }
+    .svg-stroke-moss { stroke: var(--secondary); fill: none; }
+    .svg-stroke-cinnabar { stroke: var(--tertiary); fill: none; }
+    .svg-stroke-linen { stroke: var(--outline-variant); fill: none; }
+    .svg-fill-washi { fill: var(--surface-container-low); }
+    .svg-fill-clay { fill: var(--surface-container); }
+    .svg-fill-moss { fill: var(--secondary); }
+    .svg-fill-cinnabar { fill: var(--tertiary); }
+    .svg-text-sumi { fill: var(--on-surface); font-family: var(--font-body); }
+    .svg-text-serif { fill: var(--on-surface); font-family: var(--font-headline); }
+    .svg-text-moss { fill: var(--secondary); font-family: var(--font-body); }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-body); }
+
+    /* Chapter 03 Yalom 4 Existential Pillars */
+    .yalom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .yalom-card {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .yalom-card-head {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .yalom-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .yalom-toggle-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .yalom-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-mini {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-mini:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-mini[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .yalom-lens-copy {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .meaning-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .meaning-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .meaning-chip:hover {
+      border-color: var(--outline);
+    }
+
+    .meaning-chip[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Chapter 04 Action Matrix + Self-Check */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .role-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .role-card.dimmed {
+      opacity: 0.42;
+    }
+
+    .role-card.highlighted {
+      background: var(--surface-container);
+      border-left-color: var(--secondary);
+    }
+
+    .role-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .role-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+    }
+
+    .signal-check-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .signal-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .signal-item {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .signal-item:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .signal-item[aria-checked="true"] {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+
+    .signal-item[aria-checked="true"] .check-box {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .signal-title {
+      font-weight: 500;
+      display: block;
+    }
+
+    .signal-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .signal-response {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .signal-response.urgent-tone {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Chapter 05 Helpline & Closing */
+    .helpline-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .helpline-number {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3rem);
+      line-height: 1;
+      color: var(--tertiary);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .closing-quote {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .closing-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Footer & Tags */
+    .monograph-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-item {
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 399px) {
+      .yalom-mode-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-layout,
+      .signal-check-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-md);
+      }
+      .helpline-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <span class="kicker">
+          <span class="kicker-code">2026.12.24</span>
+          <span>醫療人文與存在心理學反思</span>
+        </span>
+        <h1 class="display">白袍不是防彈衣，醫師也不是永動機</h1>
+        <p class="subhead-moss">我們救得了很多人的生命，卻記得照顧自己的生命嗎？</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">白袍與生命</div>
+    </header>
+
+    <!-- Chapter Navigation Strip -->
+    <nav class="chapter-nav" aria-label="章節導覽">
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-vignette')">
+        <span class="num">01</span><span>凌晨兩點的值班室</span>
+      </button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-context')">
+        <span class="num">02</span><span>當醫師也需要被醫療</span>
+      </button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-yalom')">
+        <span class="num">03</span><span>存在心理學的四個議題</span>
+      </button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-actions')">
+        <span class="num">04</span><span>我們可以怎麼做</span>
+      </button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-closing')">
+        <span class="num">05</span><span>給白袍的最後一段話</span>
+      </button>
+    </nav>
+
+    <!-- Chapter 01 -->
+    <section id="sec-vignette" class="monograph-section first-section reveal">
+      <div>
+        <span class="kicker"><span class="kicker-code">01</span><span>隱藏在專業背後的疲憊</span></span>
+        <h2 class="section-title">專業訓練沒有寫進課表的必修課：把疲憊藏起來</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>「醫師，你最近是不是太累了？」「還好啦，習慣了。」這大概是醫院裡最常見、也最需要被重新理解的一段對話。</p>
+          <p>想像一個虛構的醫療場景。凌晨兩點，值班室的燈還亮著。年輕醫師剛結束一整天的工作，桌上有尚未完成的病歷、待回覆的訊息，以及喝到一半早已冷掉的咖啡。</p>
+          <p>白天，他可以冷靜判斷病人的病情，可以安慰焦慮的家屬，也可以在緊急時刻迅速做出決定。可是，同事問他：「你還好嗎？」他卻笑著回答：「沒事啦，我可以。」</p>
+          <p class="lead-emphasis">彷彿醫師的專業訓練裡，除了診斷、治療、急救，還有一門沒有列入課表的必修課：如何把自己的疲憊藏得看起來很專業。</p>
+          <div class="fiction-note">
+            註記：這是一段為了反思醫療工作環境而創作的虛構故事，並非當事人的經歷或心理狀態。
+          </div>
+        </div>
+
+        <div class="vignette-panel">
+          <div class="btn-row" role="group" aria-label="切換對話視角">
+            <button type="button" id="btn-mask-surface" class="btn btn-secondary" aria-pressed="true" onclick="setVignetteMode('surface')">
+              <i data-lucide="shield" aria-hidden="true"></i>
+              <span>日常聽見的回答</span>
+            </button>
+            <button type="button" id="btn-mask-truth" class="btn btn-secondary" aria-pressed="false" onclick="setVignetteMode('truth')">
+              <i data-lucide="eye" aria-hidden="true"></i>
+              <span>白袍背後的真實處境</span>
+            </button>
+          </div>
+
+          <div id="dialogue-box" class="dialogue-box" aria-live="polite">
+            <div class="dialogue-line">
+              <span class="speaker-tag">凌晨 02:00 · 值班室現場</span>
+              <p id="vignette-scene" class="dialogue-quote">桌上有尚未完成的病歷、待回覆的訊息，與喝到一半早已冷掉的咖啡。</p>
+              <p id="vignette-scene-sub" class="subtext-reveal">切換上方視角，對照「習慣了」背後的壓力與我們少問出口的那句關心。</p>
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">同事：「你最近是不是太累了？」</span>
+              <p id="vignette-reply-1" class="dialogue-quote">「還好啦，習慣了。」</p>
+              <p id="vignette-sub-1" class="subtext-reveal">表面維持著隨時能上場的穩定，把生理與情緒的極限視為常態。</p>
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">同事：「你還好嗎？」</span>
+              <p id="vignette-reply-2" class="dialogue-quote">「沒事啦，我可以。」</p>
+              <p id="vignette-sub-2" class="subtext-reveal">我們習慣問醫師：「病人怎麼了？」卻很少停下來問一句：「照顧病人的人，最近還好嗎？」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02 -->
+    <section id="sec-context" class="monograph-section reveal">
+      <div>
+        <span class="kicker"><span class="kicker-code">02</span><span>從事件看見制度與心理安全</span></span>
+        <h2 class="section-title">當醫師也需要被醫療：把「病人怎麼了」延伸到「照顧者還好嗎」</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>2026 年 12 月 24 日，媒體報導台大醫院一名年輕醫師發生自傷事件，院方表示正全力救治，並基於個人隱私，未對外透露更多情況。</p>
+          <p>事件原因尚待釐清，職場壓力、訓練制度或其他因素是否相關，目前都不能妄下定論。但這件事提醒我們：<strong>醫療人員的心理健康，值得被認真看見。</strong></p>
+          <p>我們習慣問醫師：「病人怎麼了？」或許也應該多問一句：「照顧病人的人，最近還好嗎？」</p>
+          <p>從存在心理學的角度來看，心理學家歐文・亞隆（Irvin D. Yalom）提出四個重要的存在議題，恰好能讓我們重新思考醫療工作者的生命處境。</p>
+        </div>
+
+        <div class="plate-card">
+          <div class="plate-header">
+            <span class="kicker"><span class="kicker-code">FIG. 01</span><span>醫療現場的視角轉換</span></span>
+            <div class="btn-row">
+              <button type="button" id="btn-eco-single" class="tab-mini" aria-pressed="true" onclick="setEcoView('single')">單向負荷</button>
+              <button type="button" id="btn-eco-support" class="tab-mini" aria-pressed="false" onclick="setEcoView('support')">系統承接</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="eco-diagram" class="eco-svg" viewBox="0 0 520 220" role="img" aria-label="醫療工作環境從單向負荷轉向系統承接的關係圖示">
+              <g id="eco-group-single">
+                <rect x="28" y="64" width="128" height="92" rx="2" class="svg-fill-washi svg-stroke-linen" stroke-width="1"/>
+                <text x="92" y="102" text-anchor="middle" font-size="13" font-weight="600" class="svg-text-serif">制度與工作量</text>
+                <text x="92" y="126" text-anchor="middle" font-size="11" class="svg-text-muted">人力、訓練、病歷</text>
+
+                <line x1="156" y1="110" x2="196" y2="110" class="svg-stroke-cinnabar" stroke-width="1.5"/>
+                <polygon points="196,105 206,110 196,115" class="svg-fill-cinnabar"/>
+
+                <rect x="206" y="52" width="112" height="116" rx="2" class="svg-fill-clay svg-stroke-sumi" stroke-width="2"/>
+                <text x="262" y="96" text-anchor="middle" font-size="14" font-weight="600" class="svg-text-serif">醫師個人</text>
+                <text x="262" y="118" text-anchor="middle" font-size="11" class="svg-text-muted">「我不能拒絕」</text>
+                <text x="262" y="138" text-anchor="middle" font-size="11" class="svg-text-muted">「也不能倒下」</text>
+
+                <line x1="318" y1="110" x2="358" y2="110" class="svg-stroke-sumi" stroke-width="1.5"/>
+                <polygon points="358,105 368,110 358,115" class="svg-fill-moss"/>
+
+                <rect x="368" y="64" width="124" height="92" rx="2" class="svg-fill-washi svg-stroke-linen" stroke-width="1"/>
+                <text x="430" y="102" text-anchor="middle" font-size="13" font-weight="600" class="svg-text-serif">病人與家屬</text>
+                <text x="430" y="126" text-anchor="middle" font-size="11" class="svg-text-muted">「病人怎麼了？」</text>
+              </g>
+
+              <g id="eco-group-support" style="display:none;">
+                <rect x="28" y="24" width="464" height="44" rx="2" class="svg-fill-washi svg-stroke-moss" stroke-width="1.5"/>
+                <text x="260" y="50" text-anchor="middle" font-size="12" font-weight="600" class="svg-text-moss">醫療機構：保密支持、同儕制度、非懲罰求助管道與合理負荷</text>
+
+                <line x1="260" y1="68" x2="260" y2="94" class="svg-stroke-moss" stroke-width="1.5"/>
+
+                <rect x="28" y="96" width="136" height="92" rx="2" class="svg-fill-washi svg-stroke-linen" stroke-width="1"/>
+                <text x="96" y="134" text-anchor="middle" font-size="13" font-weight="600" class="svg-text-serif">同事與主管</text>
+                <text x="96" y="158" text-anchor="middle" font-size="11" class="svg-text-moss">「我願意聽你說」</text>
+
+                <line x1="164" y1="142" x2="196" y2="142" class="svg-stroke-moss" stroke-width="1.5"/>
+
+                <rect x="196" y="96" width="128" height="92" rx="2" class="svg-fill-clay svg-stroke-sumi" stroke-width="2"/>
+                <text x="260" y="134" text-anchor="middle" font-size="14" font-weight="600" class="svg-text-serif">穿著白袍的人</text>
+                <text x="260" y="158" text-anchor="middle" font-size="11" class="svg-text-muted">允許疲憊、有權求助</text>
+
+                <line x1="324" y1="142" x2="356" y2="142" class="svg-stroke-moss" stroke-width="1.5"/>
+
+                <rect x="356" y="96" width="136" height="92" rx="2" class="svg-fill-washi svg-stroke-linen" stroke-width="1"/>
+                <text x="424" y="134" text-anchor="middle" font-size="13" font-weight="600" class="svg-text-serif">醫療品質與安全</text>
+                <text x="424" y="158" text-anchor="middle" font-size="11" class="svg-text-muted">共同守護生命</text>
+              </g>
+            </svg>
+          </div>
+          <p id="eco-caption" class="note">單向負荷：當制度問題被簡化為「個人不夠堅強」，醫師往往被迫獨自扛起所有壓力。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Irvin D. Yalom -->
+    <section id="sec-yalom" class="monograph-section reveal">
+      <div>
+        <span class="kicker"><span class="kicker-code">03</span><span>存在心理學的四個存在議題</span></span>
+        <h2 class="section-title">歐文・亞隆（Irvin D. Yalom）的四面鏡子：照見醫療工作者的生命處境</h2>
+      </div>
+
+      <p class="prose-col">存在心理學並非遠離臨床的抽象理論，它直接觸及一個人在高壓與有限生命中如何安頓自己。點選每一張卡片裡的「處境困境」或「存在轉念」，對照醫療人員每天面對的拉扯與出路。</p>
+
+      <div class="yalom-grid">
+        <!-- Pillar 1 -->
+        <article class="yalom-card">
+          <div class="yalom-card-head">
+            <span class="kicker"><span class="kicker-code">ISSUE 01</span><span>死亡與有限性</span></span>
+            <h3>每天面對生命，卻容易忘記自己也有生命</h3>
+          </div>
+          <p>醫療人員每天面對疾病、死亡與不確定性。我們努力延長病人的生命，卻可能不知不覺把自己的生活壓縮到只剩工作。</p>
+          <div class="yalom-toggle-box">
+            <div class="yalom-mode-tabs" role="group" aria-label="死亡與有限性視角切換">
+              <button type="button" class="tab-mini" aria-pressed="true" onclick="setYalomTab(1, 'insight', this)">存在心理學提醒</button>
+              <button type="button" class="tab-mini" aria-pressed="false" onclick="setYalomTab(1, 'daily', this)">生活裡的實踐</button>
+            </div>
+            <p id="yalom-text-1" class="yalom-lens-copy">意識到生命有限，不是為了悲觀，而是提醒自己，生命不應只有責任，還應該有值得珍惜的人事物。</p>
+          </div>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="yalom-card">
+          <div class="yalom-card-head">
+            <span class="kicker"><span class="kicker-code">ISSUE 02</span><span>自由與責任</span></span>
+            <h3>不是每一個責任，都必須一個人扛</h3>
+          </div>
+          <p>醫師有專業責任，但專業責任不代表必須承擔所有事情。當制度、人力與工作量不斷增加，個人容易產生被困住的感覺：「我不能拒絕，也不能倒下。」</p>
+          <div class="yalom-toggle-box">
+            <div class="yalom-mode-tabs" role="group" aria-label="自由與責任視角切換">
+              <button type="button" class="tab-mini" aria-pressed="true" onclick="setYalomTab(2, 'insight', this)">對生命負責</button>
+              <button type="button" class="tab-mini" aria-pressed="false" onclick="setYalomTab(2, 'system', this)">制度與個人</button>
+            </div>
+            <p id="yalom-text-2" class="yalom-lens-copy">承認自己的極限、尋求協助、建立工作界線，不是不負責任，而是對生命負責。</p>
+          </div>
+        </article>
+
+        <!-- Pillar 3 -->
+        <article class="yalom-card">
+          <div class="yalom-card-head">
+            <span class="kicker"><span class="kicker-code">ISSUE 03</span><span>存在性孤獨</span></span>
+            <h3>身邊有很多同事，不代表有人真正理解你</h3>
+          </div>
+          <p>醫院從來不缺人，缺的有時候是能夠放心說出「我真的很累」的空間。一個人可以在晨會、查房、手術室與值班室之間穿梭，卻依然感到孤單。</p>
+          <div class="yalom-toggle-box">
+            <div class="yalom-mode-tabs" role="group" aria-label="回應孤獨的方式比較">
+              <button type="button" class="tab-mini" aria-pressed="true" onclick="setYalomTab(3, 'listen', this)">「我願意聽你說」</button>
+              <button type="button" class="tab-mini" aria-pressed="false" onclick="setYalomTab(3, 'cheer', this)">急著說「你要加油」</button>
+            </div>
+            <p id="yalom-text-3" class="yalom-lens-copy">真正的陪伴，不是急著鼓勵，而是願意停下來聽他說：「最近真的不太好。」一句不帶評價的「我願意聽你說」，比十句正向鼓勵更有力量。</p>
+          </div>
+        </article>
+
+        <!-- Pillar 4 -->
+        <article class="yalom-card">
+          <div class="yalom-card-head">
+            <span class="kicker"><span class="kicker-code">ISSUE 04</span><span>無意義感</span></span>
+            <h3>當工作成績很好，為什麼心裡還是空空的？</h3>
+          </div>
+          <p>升遷、論文、專業認證、病人的感謝，都是值得珍惜的成就。但人的價值，不應該只剩下職稱、績效與完成多少份病歷。<strong>職業可以是生命的重要部分，但不應該成為生命的全部。</strong></p>
+          <div class="yalom-toggle-box">
+            <span class="kicker">除了當醫師，我還想成為怎樣的人？</span>
+            <div class="meaning-chips" role="group" aria-label="醫師之外的人生角色">
+              <button type="button" class="meaning-chip" aria-pressed="false" onclick="toggleMeaningChip(this)">好伴侶</button>
+              <button type="button" class="meaning-chip" aria-pressed="false" onclick="toggleMeaningChip(this)">好父母</button>
+              <button type="button" class="meaning-chip" aria-pressed="false" onclick="toggleMeaningChip(this)">好朋友</button>
+              <button type="button" class="meaning-chip" aria-pressed="false" onclick="toggleMeaningChip(this)">午後喝杯咖啡、看看天空的自己</button>
+            </div>
+            <p id="meaning-note" class="yalom-lens-copy">當工作逐漸吞噬生活，重新看見這些不被績效衡量的角色，能幫人找回呼吸的餘裕。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Actions & Signal Check -->
+    <section id="sec-actions" class="monograph-section reveal">
+      <div>
+        <span class="kicker"><span class="kicker-code">04</span><span>從個人覺察到組織承諾</span></span>
+        <h2 class="section-title">我們可以怎麼做：三層防護與自我訊號辨識</h2>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="依身分篩選行動建議">
+        <button type="button" class="btn btn-secondary" aria-pressed="true" onclick="filterRoles('all', this)">顯示全部對象</button>
+        <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterRoles('worker', this)">對醫療人員</button>
+        <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterRoles('peer', this)">對同事與主管</button>
+        <button type="button" class="btn btn-secondary" aria-pressed="false" onclick="filterRoles('org', this)">對醫療機構</button>
+      </div>
+
+      <div class="role-grid">
+        <article class="role-card" data-role="worker">
+          <span class="kicker"><span class="kicker-code">ROLE 01</span><span>自我照顧與界線</span></span>
+          <h3>對醫療人員</h3>
+          <ul class="role-list">
+            <li>允許自己疲憊，不必永遠扮演堅強的人。</li>
+            <li>留意持續失眠、情緒低落、焦慮或失去生活興趣等變化。</li>
+            <li>必要時尋求心理師、精神科醫師等專業協助。</li>
+            <li>請記住：你的價值不取決於今天完成多少工作。</li>
+          </ul>
+        </article>
+
+        <article class="role-card" data-role="peer">
+          <span class="kicker"><span class="kicker-code">ROLE 02</span><span>日常同儕支持</span></span>
+          <h3>對同事與主管</h3>
+          <ul class="role-list">
+            <li>不要只在工作出錯時才關心同仁。</li>
+            <li>觀察情緒與行為變化，但不急著貼標籤。</li>
+            <li>提供具體協助、保護隱私。</li>
+            <li>創造可以安心表達困難的對話空間。</li>
+          </ul>
+        </article>
+
+        <article class="role-card" data-role="org">
+          <span class="kicker"><span class="kicker-code">ROLE 03</span><span>制度與職場安全</span></span>
+          <h3>對醫療機構</h3>
+          <ul class="role-list">
+            <li>建立保密且容易取得的心理支持服務。</li>
+            <li>建置同儕支持制度與非懲罰性的求助管道。</li>
+            <li>實質檢視工作負荷、人力配置及訓練環境。</li>
+            <li>心理健康不是員工附加福利，而是醫療品質與病人安全的重要一環。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Self-awareness Signal Check -->
+      <div class="plate-card">
+        <div class="plate-header">
+          <div>
+            <span class="kicker"><span class="kicker-code">SELF-CHECK</span><span>辨識自己的疲憊訊號</span></span>
+            <p class="note">勾選近期在自己或身邊同事身上留意到的變化，看看對應的支持提醒。</p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetSignals()">重設勾選</button>
+        </div>
+
+        <div class="signal-check-wrap">
+          <div class="signal-list" role="group" aria-label="身心疲憊警訊檢視">
+            <button type="button" class="signal-item" role="checkbox" aria-checked="false" data-sig="insomnia" onclick="toggleSignal(this)">
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                <span class="signal-title">持續失眠</span>
+                <span class="signal-desc">下班或值班結束後，仍長期難以入睡或無法真正休息</span>
+              </span>
+            </button>
+            <button type="button" class="signal-item" role="checkbox" aria-checked="false" data-sig="mood" onclick="toggleSignal(this)">
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                <span class="signal-title">情緒低落</span>
+                <span class="signal-desc">感到沉重、無力，或覺得心裡空空的</span>
+              </span>
+            </button>
+            <button type="button" class="signal-item" role="checkbox" aria-checked="false" data-sig="anxiety" onclick="toggleSignal(this)">
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                <span class="signal-title">持續焦慮</span>
+                <span class="signal-desc">擔心出錯、感到「不能拒絕，也不能倒下」的緊繃感</span>
+              </span>
+            </button>
+            <button type="button" class="signal-item" role="checkbox" aria-checked="false" data-sig="anhedonia" onclick="toggleSignal(this)">
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                <span class="signal-title">失去生活興趣</span>
+                <span class="signal-desc">除了工作與病歷之外，對原本珍惜的人事物提不起勁</span>
+              </span>
+            </button>
+            <button type="button" class="signal-item" role="checkbox" aria-checked="false" data-sig="masking" onclick="toggleSignal(this)">
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                <span class="signal-title">習慣把疲憊藏起來</span>
+                <span class="signal-desc">別人問起時總是笑著回答「沒事啦，我可以」</span>
+              </span>
+            </button>
+          </div>
+
+          <div id="signal-response" class="signal-response" aria-live="polite">
+            <span id="signal-status-label" class="kicker">尚未勾選訊號 · 給日常的提醒</span>
+            <p id="signal-advice-main" class="lead-emphasis">我們花了很多年學習辨識病人的危險徵兆，現在也請留一點時間，學習辨識自己的疲憊。</p>
+            <p id="signal-advice-detail">如果你或身邊的人正在承受壓力，請記得你不需要等到撐不住才開口。允許自己休息、找信任的同伴聊聊，或尋求心理師、精神科醫師與 1925 安心專線的支持。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Helpline & Closing -->
+    <section id="sec-closing" class="monograph-section reveal">
+      <div>
+        <span class="kicker"><span class="kicker-code">05</span><span>支持專線與致白袍的信</span></span>
+        <h2 class="section-title">最後，想對每一位穿著白袍的人說</h2>
+      </div>
+
+      <!-- 1925 Helpline -->
+      <div class="helpline-card">
+        <div class="helpline-number">1925</div>
+        <div>
+          <span class="kicker">衛生福利部安心專線｜24 小時 · 免付費</span>
+          <p style="margin: var(--space-xs) 0 0;">如果你或身邊的人正承受難以負荷的心理痛苦，可以尋求專業協助。台灣衛福部提供 24 小時、免付費的 <strong>1925 安心專線</strong>，不必等到撐不住才求助。</p>
+        </div>
+      </div>
+
+      <div class="prose-col">
+        <p>我們花了很多年學習如何辨識病人的危險徵兆，卻不一定學會辨識自己的疲憊。我們知道如何告訴病人要休息，卻常常把自己的休息排到永遠的下一班。</p>
+      </div>
+
+      <div class="closing-quote">
+        <span class="kicker">請記得</span>
+        <p class="lead-emphasis" style="margin:0;">你不必先成為一位有用的人，才值得被愛；你也不必先照顧好所有人，才有資格被照顧。</p>
+      </div>
+
+      <div class="prose-col">
+        <p>醫師不是只有白袍裡的專業身分，也是一個有情緒、有需求、有脆弱，也有自己人生的人。</p>
+        <p>真正成熟的醫療制度，不是培養出永遠不會疲憊的醫療人員，而是建立一個讓疲憊的人能夠安心求助、獲得支持，並且重新找回生活的環境。因為我們希望每一位醫療人員，都能在照亮別人生命的同時，也保有照亮自己人生的能力。</p>
+        <p class="closing-question">如果有一天，我們不再只問醫療人員「你還能做多少」，而是願意問「我們還能為你做些什麼」，醫療環境會不會因此變得更好？</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="monograph-footer">
+      <div>
+        <strong>新聞與資源查證：</strong>中央社 2026 年 12 月 24 日報導；衛生福利部 1925 安心專線資訊（24 小時、免付費）。
+      </div>
+      <div class="tag-cloud" aria-label="主題標籤">
+        <span class="tag-item">存在心理學</span>
+        <span class="tag-item">醫療人員心理健康</span>
+        <span class="tag-item">醫師職業倦怠</span>
+        <span class="tag-item">醫療人文</span>
+        <span class="tag-item">心理安全感</span>
+        <span class="tag-item">情緒支持</span>
+        <span class="tag-item">醫療職場文化</span>
+        <span class="tag-item">自我關懷</span>
+        <span class="tag-item">生命意義</span>
+        <span class="tag-item">醫療制度改革</span>
+        <span class="tag-item">住院醫師</span>
+        <span class="tag-item">專業界線</span>
+        <span class="tag-item">友善醫療</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function setVignetteMode(mode) {
+      const btnSurface = document.getElementById('btn-mask-surface');
+      const btnTruth = document.getElementById('btn-mask-truth');
+      const box = document.getElementById('dialogue-box');
+      const sceneEl = document.getElementById('vignette-scene');
+      const sceneSubEl = document.getElementById('vignette-scene-sub');
+      const reply1El = document.getElementById('vignette-reply-1');
+      const sub1El = document.getElementById('vignette-sub-1');
+      const reply2El = document.getElementById('vignette-reply-2');
+      const sub2El = document.getElementById('vignette-sub-2');
+
+      if (!btnSurface || !btnTruth || !box || !sceneEl || !sceneSubEl || !reply1El || !sub1El || !reply2El || !sub2El) {
+        return;
+      }
+
+      if (mode === 'truth') {
+        btnSurface.setAttribute('aria-pressed', 'false');
+        btnTruth.setAttribute('aria-pressed', 'true');
+        box.classList.add('unmasked');
+        sceneEl.textContent = `白天冷靜診斷、安慰家屬、緊急決策；凌晨兩點，值班室的燈還亮著。`;
+        sceneSubEl.textContent = `那門沒有列入課表的必修課：「如何把自己的疲憊藏得看起來很專業。」`;
+        reply1El.textContent = `「其實已經到凌晨兩點了，病歷還沒寫完、訊息還沒回，咖啡也早就冷掉了。」`;
+        sub1El.textContent = `「習慣了」很多時候不是輕鬆，而是把自己的疲憊藏在專業背後。`;
+        reply2El.textContent = `「其實最近真的不太好，我也需要一個能放心說『我真的很累』的空間。」`;
+        sub2El.textContent = `我們習慣問醫師：「病人怎麼了？」或許也該多問一句：「照顧病人的人，最近還好嗎？」`;
+      } else {
+        btnSurface.setAttribute('aria-pressed', 'true');
+        btnTruth.setAttribute('aria-pressed', 'false');
+        box.classList.remove('unmasked');
+        sceneEl.textContent = `桌上有尚未完成的病歷、待回覆的訊息，與喝到一半早已冷掉的咖啡。`;
+        sceneSubEl.textContent = `切換上方視角，對照「習慣了」背後的壓力與我們少問出口的那句關心。`;
+        reply1El.textContent = `「還好啦，習慣了。」`;
+        sub1El.textContent = `表面維持著隨時能上場的穩定，把生理與情緒的極限視為常態。`;
+        reply2El.textContent = `「沒事啦，我可以。」`;
+        sub2El.textContent = `我們習慣問醫師：「病人怎麼了？」卻很少停下來問一句：「照顧病人的人，最近還好嗎？」`;
+      }
+    }
+
+    function setEcoView(view) {
+      const btnSingle = document.getElementById('btn-eco-single');
+      const btnSupport = document.getElementById('btn-eco-support');
+      const groupSingle = document.getElementById('eco-group-single');
+      const groupSupport = document.getElementById('eco-group-support');
+      const caption = document.getElementById('eco-caption');
+
+      if (!btnSingle || !btnSupport || !groupSingle || !groupSupport || !caption) return;
+
+      if (view === 'support') {
+        btnSingle.setAttribute('aria-pressed', 'false');
+        btnSupport.setAttribute('aria-pressed', 'true');
+        groupSingle.style.display = 'none';
+        groupSupport.style.display = 'inline';
+        caption.textContent = `系統承接：當機構提供保密與非懲罰的支持、主管與同儕願意傾聽，照顧好醫療人員的心理健康，正是守護病人安全的一環。`;
+      } else {
+        btnSingle.setAttribute('aria-pressed', 'true');
+        btnSupport.setAttribute('aria-pressed', 'false');
+        groupSingle.style.display = 'inline';
+        groupSupport.style.display = 'none';
+        caption.textContent = `單向負荷：當制度問題被簡化為「個人不夠堅強」，醫師往往被迫獨自扛起所有壓力。`;
+      }
+    }
+
+    const yalomCopy = {
+      1: {
+        insight: `意識到生命有限，不是為了悲觀，而是提醒自己，生命不應只有責任，還應該有值得珍惜的人事物。`,
+        daily: `醫師可以救人，也需要休息、吃飯、陪伴家人，以及好好生活。別讓照顧別人成為壓縮自己生命的唯一方式。`
+      },
+      2: {
+        insight: `承認自己的極限、尋求協助、建立工作界線，不是不負責任，而是對生命負責。`,
+        system: `更重要的是，不能把制度性的問題（人力配置、負荷與訓練環境），簡化成個人不夠堅強。`
+      },
+      3: {
+        listen: `真正的陪伴，不是急著鼓勵，而是願意停下來聽他說：「最近真的不太好。」一句不帶評價的「我願意聽你說」，比十句正向鼓勵更有力量。`,
+        cheer: `當身邊只有「你要加油」的標準答案，原本想求助的人往往會退回沉默，覺得自己的疲憊並不被理解。`
+      }
+    };
+
+    function setYalomTab(pillarIndex, key, clickedBtn) {
+      const target = document.getElementById(`yalom-text-${pillarIndex}`);
+      if (!target || !yalomCopy[pillarIndex] || !yalomCopy[pillarIndex][key]) return;
+      target.textContent = yalomCopy[pillarIndex][key];
+
+      if (clickedBtn && clickedBtn.parentElement) {
+        const siblings = clickedBtn.parentElement.querySelectorAll('.tab-mini');
+        siblings.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn === clickedBtn ? 'true' : 'false');
+        });
+      }
+    }
+
+    function toggleMeaningChip(btn) {
+      if (!btn) return;
+      const isPressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', isPressed ? 'false' : 'true');
+
+      const activeChips = Array.from(document.querySelectorAll('.meaning-chip[aria-pressed="true"]'))
+        .map((el) => el.textContent.trim());
+      const note = document.getElementById('meaning-note');
+      if (!note) return;
+
+      if (activeChips.length === 0) {
+        note.textContent = `當工作逐漸吞噬生活，重新看見這些不被績效衡量的角色，能幫人找回呼吸的餘裕。`;
+      } else {
+        note.textContent = `你選擇記住的樣子：${activeChips.join('、')}。職業可以是生命的重要部分，但不應該成為生命的全部。`;
+      }
+    }
+
+    function filterRoles(role, clickedBtn) {
+      if (clickedBtn && clickedBtn.parentElement) {
+        const btns = clickedBtn.parentElement.querySelectorAll('button');
+        btns.forEach((b) => b.setAttribute('aria-pressed', b === clickedBtn ? 'true' : 'false'));
+      }
+
+      const cards = document.querySelectorAll('.role-card');
+      cards.forEach((card) => {
+        const cardRole = card.getAttribute('data-role');
+        if (role === 'all') {
+          card.classList.remove('dimmed', 'highlighted');
+        } else if (cardRole === role) {
+          card.classList.remove('dimmed');
+          card.classList.add('highlighted');
+        } else {
+          card.classList.remove('highlighted');
+          card.classList.add('dimmed');
+        }
+      });
+    }
+
+    function updateSignalPanel() {
+      const checked = Array.from(document.querySelectorAll('.signal-item[aria-checked="true"]'));
+      const panel = document.getElementById('signal-response');
+      const label = document.getElementById('signal-status-label');
+      const main = document.getElementById('signal-advice-main');
+      const detail = document.getElementById('signal-advice-detail');
+
+      if (!panel || !label || !main || !detail) return;
+
+      const count = checked.length;
+      if (count === 0) {
+        panel.classList.remove('urgent-tone');
+        label.textContent = `尚未勾選訊號 · 給日常的提醒`;
+        main.textContent = `我們花了很多年學習辨識病人的危險徵兆，現在也請留一點時間，學習辨識自己的疲憊。`;
+        detail.textContent = `如果你或身邊的人正在承受壓力，請記得你不需要等到撐不住才開口。允許自己休息、找信任的同伴聊聊，或尋求心理師、精神科醫師與 1925 安心專線的支持。`;
+        return;
+      }
+
+      const titles = checked.map((el) => {
+        const t = el.querySelector('.signal-title');
+        return t ? t.textContent.trim() : '';
+      }).filter(Boolean);
+
+      if (count >= 2) {
+        panel.classList.add('urgent-tone');
+        label.textContent = `已留意到 ${count} 項訊號 · 值得認真停下來照顧自己`;
+        main.textContent = `你已經注意到：${titles.join('、')}。請允許自己疲憊，你的價值不取決於今天完成多少工作。`;
+        detail.textContent = `這些訊號提醒著身心正在承受沉重負荷。必要時請尋求心理師、精神科醫師等專業協助；若有難以負荷的心理痛苦，可隨時撥打衛福部 24 小時免付費「1925 安心專線」，不必等到撐不住才求助。`;
+      } else {
+        panel.classList.remove('urgent-tone');
+        label.textContent = `已留意到 1 項訊號 · 溫柔接住這個警訊`;
+        main.textContent = `留意到「${titles[0]}」，是照顧自己很重要的第一步。`;
+        detail.textContent = `不必急著用「沒事啦，我可以」帶過。試著為自己保留一點喘息的空間、向值得信任的同事或親友傾訴，或在需要時聯絡專業心理支持與 1925 安心專線。`;
+      }
+    }
+
+    function toggleSignal(btn) {
+      if (!btn) return;
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', isChecked ? 'false' : 'true');
+      const box = btn.querySelector('.check-box');
+      if (box) {
+        box.innerHTML = isChecked ? '' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+      updateSignalPanel();
+    }
+
+    function resetSignals() {
+      const items = document.querySelectorAll('.signal-item');
+      items.forEach((btn) => {
+        btn.setAttribute('aria-checked', 'false');
+        const box = btn.querySelector('.check-box');
+        if (box) box.innerHTML = '';
+      });
+      updateSignalPanel();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
