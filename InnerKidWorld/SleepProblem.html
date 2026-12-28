@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>退休變「睡眠達人」？看懂白天嗜睡與睡眠品質警訊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Derived semantic tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+      --chip-ok-bg: #e3f2e8;
+      --chip-alert-bg: #fbeaea;
+      --chip-warn-bg: #fcf3e3;
+      --on-warn-container: #6b4000;
+      --range-band-fill: rgba(46, 125, 79, 0.12);
+
+      /* Fonts (CJK first per design_foundation) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative, tuned for CJK clarity) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Accessible focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page shell with Vitals 6px teal top bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-top: var(--space-md);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .lede {
+      font-size: 1.1em;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .muted-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Vitals Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      line-height: 1.2;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--on-warn-container);
+    }
+
+    /* Quick landmark jump bar */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-top: var(--space-lg);
+    }
+    .section-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 3px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .section-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Status Accent Cards (Vitals treatment #1) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .figure-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .status-card[data-status="ok"] .figure-caption { color: var(--secondary); }
+    .status-card[data-status="alert"] .figure-caption { color: var(--error); }
+
+    /* Surface bands */
+    .band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    /* Story Quote / Dialogue Block */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .dialogue-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .speaker-tag[data-speaker="amei"] { color: var(--error); }
+    .speaker-tag[data-speaker="doctor"] { color: var(--secondary); }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .callout[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--on-surface);
+      border-left-color: var(--error);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: inherit;
+      margin: 0;
+    }
+    .callout[data-status="alert"] .callout-title {
+      color: var(--error);
+    }
+
+    /* Interactive Scenario Simulator */
+    .interactive-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .scenario-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scenario-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .scenario-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .scenario-btn-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .scenario-btn-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .scenario-btn[aria-pressed="true"] .scenario-btn-title {
+      color: var(--on-primary-container);
+    }
+
+    .simulator-readout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .meter-svg-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Sleep Architecture Comparison Toggle */
+    .segmented-controls {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .hypno-wrap {
+      min-height: 220px;
+      width: 100%;
+    }
+
+    /* Comparison Table */
+    .vitals-table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.vitals-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .vitals-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .vitals-table tbody td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .vitals-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 6 Assessment Directions Explorer */
+    .direction-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .direction-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .direction-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 48px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .direction-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .direction-btn[aria-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .direction-index {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin-right: var(--space-sm);
+    }
+
+    .direction-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Red-Flag Checklist (Persisted via notebookAppApi) */
+    .checklist-wrapper {
+      container-type: inline-size;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .checklist-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .flag-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .flag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 52px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .flag-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .flag-item.is-checked {
+      background: var(--chip-alert-bg);
+      border-color: var(--error);
+    }
+    .flag-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--error);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .flag-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .flag-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .flag-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .vitals-textarea, .vitals-select {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .vitals-select {
+      padding-right: var(--space-xl);
+    }
+    .vitals-textarea:focus, .vitals-select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    /* Pathway Steps */
+    .pathway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .step-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Closing contrast cards */
+    .takeaway-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Collapsible References */
+    details.ref-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.ref-drawer summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.ref-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .ref-list {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-pill {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* SVG helpers */
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .svg-value {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      fill: var(--on-surface);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .range-band {
+      fill: var(--range-band-fill);
+      stroke: none;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .simulator-readout,
+      .direction-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header -->
+      <header>
+        <div class="chip-row">
+          <span class="chip" data-status="info">虛構・去識別化醫療衛教情境</span>
+          <span class="chip" data-status="ok">樂齡睡眠與行車安全指南</span>
+        </div>
+        <h1 class="hero-title">退休變「睡眠達人」？他的相機還沒按快門，眼皮先按下了暫停鍵</h1>
+        <p class="lede">
+          阿國退休第一天宣布要把前半輩子欠的風景補回來，作息固定晚上十一點睡、早上六點半起。但在副駕駛座、電視機前甚至站著排隊等夕陽時，他卻在三分鐘內不由自主睡著——唯獨握著方向盤時精神抖擻。這究竟是老了，還是身體正在求救？
+        </p>
+
+        <nav class="section-nav" aria-label="段落導覽">
+          <a href="#sec-masking">主動 vs. 被動情境模擬</a>
+          <a href="#sec-clinic">診間對話與睡眠品質</a>
+          <a href="#sec-directions">6 大醫學評估方向</a>
+          <a href="#sec-checklist">6 大就醫警訊檢核表</a>
+          <a href="#sec-pathway">檢查流程與行車安全</a>
+        </nav>
+      </header>
+
+      <!-- Key Clinical Orientation Figures -->
+      <section aria-label="本篇核心線索一覽">
+        <div class="card-grid">
+          <article class="status-card">
+            <span class="figure-label">自覺規律作息</span>
+            <span class="figure-value">7.5 小時</span>
+            <p class="figure-caption">23:00 入睡至 06:30 起床，只能降低「睡眠不足」的可能，不代表睡得好</p>
+          </article>
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">被動情境入睡速度</span>
+            <span class="figure-value">3 分鐘內</span>
+            <p class="figure-caption">搭車、看電視、站著排隊頻頻點頭，已超出正常老化的生理表現</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <span class="figure-label">臨床評估重點</span>
+            <span class="figure-value">6 個可能方向</span>
+            <p class="figure-caption">需檢視呼吸中止、睡眠品質、藥物、情緒與代謝問題，不能只歸因於年紀</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 1: Story & Active vs Passive Masking -->
+      <section id="sec-masking" class="narrative-section band reveal">
+        <div>
+          <h2 class="section-heading">為什麼開車時清醒，一安靜下來就在三分鐘內「自動關機」？</h2>
+          <p class="prose">
+            阿國剛退休時，朋友笑稱他是「退休界的時速一百公里」。但太太阿玫很快察覺一個奇怪規律：阿國只要握著方向盤就精神抖擻，連路標都能背出來；可是一換她開車，他的頭在三分鐘內就開始像啄木鳥一樣點。
+          </p>
+          <p class="prose">
+            後來看電視三分鐘睡著、朋友聚餐談笑間也睡著，甚至排隊拍夕陽時，相機掛在脖子上、人站著就打起瞌睡。阿玫原本還拍下「史上最安靜的攝影師」開玩笑，直到發現只要進入安靜、被動的情境，他睡著的次數越來越多，笑聲才漸漸變了調。
+          </p>
+        </div>
+
+        <div class="interactive-panel" aria-labelledby="sim-heading">
+          <div>
+            <h3 id="sim-heading" class="subhead">互動模擬：主動刺激如何暫時「蓋過」白天嗜睡？</h3>
+            <p class="muted-note">點選阿國在旅途與日常中的不同情境，觀察外在刺激與嗜睡浮現之間的拉鋸。</p>
+          </div>
+
+          <div class="scenario-buttons" role="group" aria-label="選擇情境">
+            <button type="button" class="scenario-btn" data-scenario="driving-local" aria-pressed="true" onclick="selectScenario('driving-local')">
+              <span class="scenario-btn-title">握方向盤（短途市區路段）</span>
+              <span class="scenario-btn-meta">主動操作・高感官刺激</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="passenger" aria-pressed="false" onclick="selectScenario('passenger')">
+              <span class="scenario-btn-title">換阿玫開車（坐副駕駛座）</span>
+              <span class="scenario-btn-meta">被動乘車・低刺激</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="tv" aria-pressed="false" onclick="selectScenario('tv')">
+              <span class="scenario-btn-title">客廳看電視</span>
+              <span class="scenario-btn-meta">被動靜態・缺乏互動</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="dinner" aria-pressed="false" onclick="selectScenario('dinner')">
+              <span class="scenario-btn-title">朋友聚餐談笑之間</span>
+              <span class="scenario-btn-meta">社交空檔・短暫靜止</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="sunset" aria-pressed="false" onclick="selectScenario('sunset')">
+              <span class="scenario-btn-title">排隊等夕陽（站著掛相機）</span>
+              <span class="scenario-btn-meta">站姿等候・無操作任務</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="highway" aria-pressed="false" onclick="selectScenario('highway')">
+              <span class="scenario-btn-title">單獨開上安靜的高速公路</span>
+              <span class="scenario-btn-meta">單調路段・醫師點名高風險</span>
+            </button>
+          </div>
+
+          <div class="simulator-readout">
+            <div class="meter-svg-wrap">
+              <svg id="arousal-svg" viewBox="0 0 420 175" role="img" aria-label="外在刺激與嗜睡顯現風險對照圖">
+                <!-- Background reference zone -->
+                <rect x="20" y="14" width="380" height="145" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text x="34" y="36" class="svg-label">情境機制讀數（概念對照）</text>
+
+                <!-- Bar 1: Active Stimulation -->
+                <text x="34" y="66" class="svg-label">外在主動刺激（專注力／環境互動）</text>
+                <rect x="34" y="74" width="352" height="16" rx="4" fill="var(--surface-container-low)"></rect>
+                <rect id="bar-stimulus" x="34" y="74" width="300" height="16" rx="4" fill="var(--data-1)"></rect>
+                <text id="val-stimulus" x="386" y="66" text-anchor="end" class="svg-value">高</text>
+
+                <!-- Bar 2: Sleepiness Emergence -->
+                <text x="34" y="118" class="svg-label">潛在嗜睡浮現程度（無預警入睡風險）</text>
+                <rect x="34" y="126" width="352" height="16" rx="4" fill="var(--surface-container-low)"></rect>
+                <!-- Normal low-risk reference band on left -->
+                <rect x="34" y="126" width="90" height="16" rx="4" class="range-band"></rect>
+                <rect id="bar-sleepiness" x="34" y="126" width="80" height="16" rx="4" fill="var(--data-2)"></rect>
+                <text id="val-sleepiness" x="386" y="118" text-anchor="end" class="svg-value">暫時被壓住</text>
+              </svg>
+            </div>
+
+            <div class="status-card" id="scenario-card" data-status="warn">
+              <div class="chip-row">
+                <span class="chip" id="scenario-chip" data-status="warn">容易誤以為沒事</span>
+              </div>
+              <h4 class="subhead" id="scenario-title">握方向盤（短途市區路段）</h4>
+              <p class="prose" id="scenario-desc">
+                開車、說話、拍照屬於主動又有刺激的活動，可以暫時壓住睏意。這也是為什麼阿國看路標很清楚，卻不代表白天沒有嗜睡問題。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Clinic Dialogue & Sleep Duration vs Quality -->
+      <section id="sec-clinic" class="narrative-section reveal">
+        <div>
+          <h2 class="section-heading">診間對話的轉折：「睡了很久，不一定睡得好」</h2>
+          <p class="prose">
+            隔週他們走進診間。阿國一開始還頗有自信地報告自己的作息表，直到阿玫補上夜裡的細節，兩人才同時安靜下來。
+          </p>
+        </div>
+
+        <div class="dialogue-grid">
+          <article class="dialogue-card">
+            <span class="speaker-tag">阿國的自覺</span>
+            <p class="prose">「醫師，我作息超規律！晚上十一點睡，早上六點半起，連鬧鐘都失業了。我一覺到天亮，怎麼會累？」</p>
+          </article>
+          <article class="dialogue-card">
+            <span class="speaker-tag" data-speaker="amei">阿玫的枕邊觀察</span>
+            <p class="prose">「他一躺平三分鐘就著。而且他打呼像在演奏低音大提琴，半夜好像還會停一下！」</p>
+          </article>
+          <article class="dialogue-card">
+            <span class="speaker-tag" data-speaker="doctor">醫師的臨床判斷</span>
+            <p class="prose">「睡了很久，不一定睡得好。作息正常只能降低『睡眠不足』的可能性，不能保證沒有問題。」</p>
+          </article>
+        </div>
+
+        <div class="interactive-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <h3 class="subhead">概念示意：同樣在床上躺 7.5 小時，差別在哪裡？</h3>
+              <p class="muted-note">切換兩種夜間睡眠狀態，對比總時數相同時，夜間被打斷如何影響白天的清醒度。</p>
+            </div>
+            <div class="segmented-controls" role="group" aria-label="睡眠品質狀態切換">
+              <button type="button" class="btn-secondary" id="btn-sleep-good" aria-pressed="false" onclick="setSleepMode('good')">安穩連續睡眠</button>
+              <button type="button" class="btn-secondary" id="btn-sleep-frag" aria-pressed="true" onclick="setSleepMode('fragmented')">被打斷的 7.5 小時</button>
+            </div>
+          </div>
+
+          <div class="hypno-wrap">
+            <svg id="sleep-svg" viewBox="0 0 760 210" role="img" aria-label="夜間七點五小時睡眠連續性概念示意圖">
+              <line x1="60" y1="35" x2="720" y2="35" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="60" y1="95" x2="720" y2="95" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="60" y1="155" x2="720" y2="155" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <text x="50" y="40" text-anchor="end" class="svg-label">清醒／微覺醒</text>
+              <text x="50" y="100" text-anchor="end" class="svg-label">淺層睡眠</text>
+              <text x="50" y="160" text-anchor="end" class="svg-label">深層修復</text>
+
+              <!-- Target healthy continuity band -->
+              <rect x="60" y="85" width="660" height="80" class="range-band"></rect>
+
+              <path id="sleep-curve" d="" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <g id="sleep-markers"></g>
+
+              <text x="60" y="190" class="svg-label">23:00 入睡</text>
+              <text x="390" y="190" text-anchor="middle" id="sleep-mid-note" class="svg-value">概念示意：反覆打鼾與呼吸暫停會把睡眠切成碎片</text>
+              <text x="720" y="190" text-anchor="end" class="svg-label">06:30 起床（總時長 7.5 小時）</text>
+            </svg>
+          </div>
+          <p class="muted-note" id="sleep-mode-caption">
+            當呼吸暫停或夜間障礙反覆打斷睡眠，當事人隔天可能自認「一覺到天亮」，但大腦與身體並未獲得完整修復，白天只要進入低刺激情境就容易昏沉。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Aging vs Pathology + 6 Assessment Directions -->
+      <section id="sec-directions" class="narrative-section band reveal">
+        <div>
+          <h2 class="section-heading">是老了，還是身體在求救？先分辨正常老化與 6 大評估方向</h2>
+          <p class="prose">
+            隨年齡增長，睡眠確實會出現變化，但「年紀大了所以整天想睡」是個危險的誤解。當睡眠時數與作息正常、白天卻依然嗜睡時，醫師會沿著六個臨床方向逐一評估。
+          </p>
+        </div>
+
+        <div class="vitals-table-wrap">
+          <table class="vitals-table">
+            <thead>
+              <tr>
+                <th scope="col">觀察面向</th>
+                <th scope="col">隨年齡增長的常見變化</th>
+                <th scope="col">需要就醫評估的異常訊號</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>夜間睡眠結構</strong></td>
+                <td>睡眠變淺、較容易早醒</td>
+                <td><span class="chip" data-status="alert">大聲打鼾、被目擊呼吸暫停、睡醒仍覺得沒睡飽</span></td>
+              </tr>
+              <tr>
+                <td><strong>白天打盹型態</strong></td>
+                <td>部分長者會多一點安排好的午睡</td>
+                <td><span class="chip" data-status="alert">看電視、搭車等被動情境頻繁不由自主睡著</span></td>
+              </tr>
+              <tr>
+                <td><strong>清醒度與專注力</strong></td>
+                <td>整體日常活動與反應仍可維持</td>
+                <td><span class="chip" data-status="alert">注意力變差、記憶出問題、開車時昏沉</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">作息正常卻仍白天嗜睡：6 個可能評估方向</h3>
+          <p class="muted-note" style="margin-bottom: var(--space-md);">點選任一方向查看臨床評估重點（提醒：這些都是評估方向，不是直接診斷）。</p>
+
+          <div class="direction-layout">
+            <div class="direction-list" role="tablist" aria-label="六大評估方向">
+              <button type="button" class="direction-btn" role="tab" aria-selected="true" data-dir="0" onclick="selectDirection(0)">
+                <span><span class="direction-index">01</span>睡眠呼吸中止症等造成睡眠被打斷的問題</span>
+                <span class="chip" data-status="info">常見評估</span>
+              </button>
+              <button type="button" class="direction-btn" role="tab" aria-selected="false" data-dir="1" onclick="selectDirection(1)">
+                <span><span class="direction-index">02</span>睡眠品質差或生理時鐘紊亂</span>
+                <span class="chip" data-status="info">品質與節律</span>
+              </button>
+              <button type="button" class="direction-btn" role="tab" aria-selected="false" data-dir="2" onclick="selectDirection(2)">
+                <span><span class="direction-index">03</span>藥物的鎮靜作用</span>
+                <span class="chip" data-status="info">用藥檢視</span>
+              </button>
+              <button type="button" class="direction-btn" role="tab" aria-selected="false" data-dir="3" onclick="selectDirection(3)">
+                <span><span class="direction-index">04</span>憂鬱等情緒問題</span>
+                <span class="chip" data-status="info">情緒身心</span>
+              </button>
+              <button type="button" class="direction-btn" role="tab" aria-selected="false" data-dir="4" onclick="selectDirection(4)">
+                <span><span class="direction-index">05</span>甲狀腺低下等代謝或全身疾病</span>
+                <span class="chip" data-status="info">內科共病</span>
+              </button>
+              <button type="button" class="direction-btn" role="tab" aria-selected="false" data-dir="5" onclick="selectDirection(5)">
+                <span><span class="direction-index">06</span>少數情況下的中樞嗜睡症</span>
+                <span class="chip" data-status="warn">少見方向</span>
+              </button>
+            </div>
+
+            <article class="direction-detail" id="direction-detail" role="tabpanel">
+              <div class="chip-row">
+                <span class="chip" id="dir-badge" data-status="info">評估方向 01 / 06（非單一診斷）</span>
+              </div>
+              <h4 class="subhead" id="dir-title">睡眠呼吸中止症等造成睡眠被打斷的問題</h4>
+              <p class="prose" id="dir-body">
+                就像阿國出現「打呼像低音大提琴、半夜呼吸好像會停一下」的枕邊觀察。睡眠中反覆缺氧或微覺醒會把休息切成碎片，即使躺滿七、八小時，白天仍會在被動情境中強烈嗜睡。
+              </p>
+              <div class="callout" style="padding: var(--space-md);">
+                <p class="muted-note" style="color: var(--on-primary-container); font-weight: 700;" id="dir-clinic">
+                  診間會怎麼看：詢問打鼾與呼吸暫停史，必要時以篩檢問卷搭配多頻道睡眠生理檢查或睡眠呼吸中止檢測確認。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Interactive 6 Red-Flag Self/Family Checklist -->
+      <section id="sec-checklist" class="narrative-section reveal">
+        <div>
+          <h2 class="section-heading">哪些警訊該就醫？陪家人走進診間前的 6 項觀察紀錄</h2>
+          <p class="prose">
+            許多人像阿國一樣，自己覺得「一覺到天亮」；反而是身旁的伴侶或家人最先發現異常。勾選近期觀察到的現象，整理一份可帶進診間的溝通備忘（紀錄會自動暫存於此筆記頁面）。
+          </p>
+        </div>
+
+        <div class="checklist-wrapper">
+          <div class="checklist-grid">
+            <div class="flag-list" id="flag-list">
+              <label class="flag-item" data-flag-idx="0">
+                <input type="checkbox" id="flag-0" onchange="toggleFlag(0, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">白天嗜睡、睡醒仍覺得沒睡飽</span>
+                  <span class="flag-desc">睡滿七到八小時後，起床依然提不起勁或白天頻頻犯睏</span>
+                </span>
+              </label>
+              <label class="flag-item" data-flag-idx="1">
+                <input type="checkbox" id="flag-1" onchange="toggleFlag(1, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">大聲打鼾，或被看到睡眠中呼吸暫停</span>
+                  <span class="flag-desc">伴侶或家人聽到鼾聲響亮，或注意到半夜呼吸突然靜止一下</span>
+                </span>
+              </label>
+              <label class="flag-item" data-flag-idx="2">
+                <input type="checkbox" id="flag-2" onchange="toggleFlag(2, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">晨起頭痛</span>
+                  <span class="flag-desc">早上醒來時常感到頭部悶脹或疼痛</span>
+                </span>
+              </label>
+              <label class="flag-item" data-flag-idx="3">
+                <input type="checkbox" id="flag-3" onchange="toggleFlag(3, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">注意力變差、記憶出問題</span>
+                  <span class="flag-desc">白天容易恍神、忘東忘西或反應變慢</span>
+                </span>
+              </label>
+              <label class="flag-item" data-flag-idx="4">
+                <input type="checkbox" id="flag-4" onchange="toggleFlag(4, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">不自主睡著</span>
+                  <span class="flag-desc">看電視、坐副駕、聚餐聊天甚至排隊站著時眼皮不由自主閉上</span>
+                </span>
+              </label>
+              <label class="flag-item" data-flag-idx="5">
+                <input type="checkbox" id="flag-5" onchange="toggleFlag(5, this.checked)">
+                <span class="flag-text">
+                  <span class="flag-title">開車時昏沉</span>
+                  <span class="flag-desc">駕駛途中感到眼皮沉重、走神，尤其在單調或安靜路段</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="interactive-panel">
+              <div class="status-card" id="summary-status-card" data-status="ok">
+                <span class="figure-label">已記錄就醫警訊</span>
+                <span class="figure-value" id="flag-count-value">0 / 6 項</span>
+                <p class="figure-caption" id="flag-guidance">尚未勾選項目。可由本人或家人依據日常與夜間觀察勾選，方便門診溝通。</p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="observer-role">觀察填寫身份</label>
+                <select id="observer-role" class="vitals-select" onchange="updateObserverRole(this.value)">
+                  <option value="family">家人／伴侶陪同觀察（像阿玫一樣）</option>
+                  <option value="self">本人自我檢視（像阿國一樣）</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="clinic-note">給醫師的補充筆記（作息、發作場合或目前用藥）</label>
+                <textarea id="clinic-note" class="vitals-textarea" rows="3" placeholder="例如：23:00–06:30 睡覺，坐副駕三分鐘就點頭，目前有服用血壓或助眠藥物…" oninput="updateClinicNote(this.value)"></textarea>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="btn-primary" onclick="exportVisitNote()">匯出就醫溝通摘要 (.txt)</button>
+                <button type="button" class="btn-ghost" id="reset-btn" onclick="resetChecklist(this)">清除重填</button>
+              </div>
+              <p class="muted-note" id="export-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: How Doctors Evaluate & Safety -->
+      <section id="sec-pathway" class="narrative-section band reveal">
+        <div>
+          <h2 class="section-heading">走進診間後，醫師會怎麼評估與安排治療？</h2>
+          <p class="prose">
+            找到「為什麼白天一直想睡」的原因，比急著開藥或叫人多睡一點更重要。醫師通常會依序透過問診、篩檢工具、客觀睡眠檢查與個別化治療來釐清狀況。
+          </p>
+        </div>
+
+        <div class="pathway-grid">
+          <article class="step-card">
+            <span class="step-badge">步驟 1・問診與用藥</span>
+            <h3 class="subhead">睡眠史與用藥檢視</h3>
+            <p class="prose">詳細詢問作息、白天嗜睡情境、枕邊人的打鼾觀察，並完整檢視是否有造成鎮靜嗜睡的藥物。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">步驟 2・初步篩檢</span>
+            <h3 class="subhead">ESS 與 STOP-Bang 問卷</h3>
+            <p class="prose">可能填寫 Epworth 嗜睡量表（ESS）與 STOP-Bang 問卷。<strong>兩者只能篩檢，不能單獨用來確診。</strong></p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">步驟 3・客觀檢測</span>
+            <h3 class="subhead">睡眠生理檢查</h3>
+            <p class="prose">必要時安排多頻道睡眠生理檢查（PSG）或適當的睡眠呼吸中止檢測，看清夜間真實呼吸與睡眠結構。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">步驟 4・對因治療</span>
+            <h3 class="subhead">陽壓呼吸器與生活調整</h3>
+            <p class="prose">若確診為睡眠呼吸中止症，指引建議多數病人使用陽壓呼吸器（PAP），同時檢討藥物、睡眠習慣與共病。</p>
+          </article>
+        </div>
+
+        <div class="callout" data-status="alert">
+          <h3 class="callout-title">評估完成前的關鍵安全底線：先暫停長途與單調駕駛</h3>
+          <p class="prose">
+            阿國在市區握方向盤時沒有出狀況，是萬幸；但在醫師完成評估前，仍應<strong>盡量避免長途開車，尤其是單獨、單調或疲累的路段</strong>。睡意可能毫無預警出現，安靜的高速公路正好是最容易發作的環境。這不是嚇人，而是為了保護自己，也保護路上的每一個人。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 6: Postscript & References -->
+      <section class="narrative-section reveal">
+        <div>
+          <h2 class="section-heading">別只把「睡著」當笑話，請陪家裡的睡眠達人走進診間</h2>
+          <p class="prose">
+            故事的最後，阿國完成了檢查並配合醫囑調整。更重要的是，他和阿玫不再把白天莫名睡著當作旅途趣事。退休後當然可以放慢腳步，但如果身體總是不由自主按下睡眠鍵，也許不是太享受人生，而是身體在提醒該好好檢查了。
+          </p>
+        </div>
+
+        <div class="takeaway-pair">
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">迷思釐清一</span>
+            <span class="figure-value">「開車時醒著」≠「沒有白天嗜睡」</span>
+            <p class="figure-caption">主動操作帶來的緊張與刺激只是暫時撐住清醒，危險往往潛伏在單調靜止的瞬間。</p>
+          </article>
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">迷思釐清二</span>
+            <span class="figure-value">「我有睡滿八小時」≠「我睡得好」</span>
+            <p class="figure-caption">當呼吸暫停或其他問題反覆切斷睡眠，總時數正常仍可能造成白天強烈疲倦。</p>
+          </article>
+        </div>
+
+        <details class="ref-drawer">
+          <summary>
+            <span>臨床指引與學術參考文獻（5 篇）</span>
+            <span class="chip" data-status="info">展開查閱</span>
+          </summary>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            以下文獻由原衛教筆記作者依記憶整理列出；進行學術引用或臨床查證前，建議依 DOI 編號逐筆核對原文。
+          </p>
+          <ol class="ref-list">
+            <li>Kapur VK, Auckley DH, Chowdhuri S, et al. Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea: An AASM Clinical Practice Guideline. <em>J Clin Sleep Med</em>. 2017;13(3):479–504. DOI: 10.5664/jcsm.6506</li>
+            <li>Patil SP, Ayappa IA, Caples SM, et al. Treatment of Adult Obstructive Sleep Apnea With Positive Airway Pressure: An AASM Clinical Practice Guideline. <em>J Clin Sleep Med</em>. 2019;15(2):335–343. DOI: 10.5664/jcsm.7640</li>
+            <li>Watson NF, Badr MS, Belenky G, et al. Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. <em>J Clin Sleep Med</em>. 2015;11(6):591–592. DOI: 10.5664/jcsm.4758</li>
+            <li>Johns MW. A new method for measuring daytime sleepiness: the Epworth sleepiness scale. <em>Sleep</em>. 1991;14(6):540–545. DOI: 10.1093/sleep/14.6.540</li>
+            <li>Chung F, Abdullah HR, Liao P. STOP-Bang Questionnaire: A Practical Approach to Screen for Obstructive Sleep Apnea. <em>Chest</em>. 2016;149(3):631–638. DOI: 10.1378/chest.15-0903</li>
+          </ol>
+        </details>
+
+        <div class="tag-list" aria-label="主題標籤">
+          <span class="tag-pill">#退休生活</span>
+          <span class="tag-pill">#樂齡健康</span>
+          <span class="tag-pill">#白天嗜睡</span>
+          <span class="tag-pill">#睡眠呼吸中止症</span>
+          <span class="tag-pill">#打鼾</span>
+          <span class="tag-pill">#睡眠品質</span>
+          <span class="tag-pill">#病人安全</span>
+          <span class="tag-pill">#疲勞駕駛</span>
+          <span class="tag-pill">#陪伴就醫</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIOS = {
+      'driving-local': {
+        title: `握方向盤（短途市區路段）`,
+        chip: `暫時被主動刺激壓住`,
+        status: `warn`,
+        stimWidth: 310,
+        stimLabel: `高（路況・操作・記憶路標）`,
+        sleepWidth: 95,
+        sleepColor: `var(--data-3)`,
+        sleepLabel: `暫時被掩蓋`,
+        desc: `開車、說話、拍照屬於主動又有刺激的活動，能暫時壓住睏意。阿國此刻連路標都背得出來，但這不代表他沒有白天嗜睡。`
+      },
+      'passenger': {
+        title: `換阿玫開車（坐副駕駛座）`,
+        chip: `被動情境・3 分鐘內睡著`,
+        status: `alert`,
+        stimWidth: 65,
+        stimLabel: `低（單純搭乘・無操作任務）`,
+        sleepWidth: 300,
+        sleepColor: `var(--error)`,
+        sleepLabel: `迅速浮現（啄木鳥點頭）`,
+        desc: `一旦交出方向盤、變成被動乘車，支撐清醒的外部刺激退場，累積的嗜睡壓力就在三分鐘內浮現，絕不只是「副駕太穩太催眠」。`
+      },
+      'tv': {
+        title: `客廳看電視`,
+        chip: `被動情境・3 分鐘內睡著`,
+        status: `alert`,
+        stimWidth: 75,
+        stimLabel: `低（單向接收・缺乏互動）`,
+        sleepWidth: 290,
+        sleepColor: `var(--error)`,
+        sleepLabel: `迅速浮現`,
+        desc: `看電視或搭車這類靜態被動情境中頻繁不由自主地睡著，不是單純的老化現象，而是醫師評估白天嗜睡時最留意的典型場景。`
+      },
+      'dinner': {
+        title: `朋友聚餐談笑之間`,
+        chip: `高警訊・連社交中都能入睡`,
+        status: `alert`,
+        stimWidth: 140,
+        stimLabel: `中低（話題空檔安靜下來時）`,
+        sleepWidth: 270,
+        sleepColor: `var(--error)`,
+        sleepLabel: `明顯偏高`,
+        desc: `原本有對話刺激撐著，一旦安靜片刻就睡著，顯示睡眠品質欠佳帶來的白天嗜睡已相當明顯。`
+      },
+      'sunset': {
+        title: `排隊等夕陽（站著掛相機）`,
+        chip: `高警訊・站姿仍打瞌睡`,
+        status: `alert`,
+        stimWidth: 85,
+        stimLabel: `低（靜止等候拍攝時刻）`,
+        sleepWidth: 315,
+        sleepColor: `var(--error)`,
+        sleepLabel: `極易不由自主入睡`,
+        desc: `相機還沒按快門、人站著排隊就睡著，說明身體即使在站立狀態下也難敵沉重睡意，已超出日常「小憩」範圍。`
+      },
+      'highway': {
+        title: `單獨開上安靜的高速公路`,
+        chip: `極高風險・評估完成前應避免`,
+        status: `alert`,
+        stimWidth: 55,
+        stimLabel: `極低（單調景觀・無對話互動）`,
+        sleepWidth: 340,
+        sleepColor: `var(--error)`,
+        sleepLabel: `無預警發作風險極高`,
+        desc: `醫師特別提醒：單獨、單調、安靜的高速公路會讓原本靠刺激撐住的清醒度瞬間失守，睡意可能毫無預警出現，評估完成前應避免長途駕駛。`
+      }
+    };
+
+    const DIRECTIONS = [
+      {
+        badge: `評估方向 01 / 06（非單一診斷）`,
+        title: `睡眠呼吸中止症等造成睡眠被打斷的問題`,
+        body: `如同阿玫聽到「打呼像在演奏低音大提琴、半夜好像還會停一下」，夜間呼吸道反覆受阻或睡眠中斷，會讓人以為睡了一整晚，實際上休息品質支離破碎。`,
+        clinic: `診間會怎麼看：詢問枕邊人是否觀察到大聲打鼾與呼吸暫停，並視需要安排 ESS、STOP-Bang 篩檢或睡眠生理檢查。`
+      },
+      {
+        badge: `評估方向 02 / 06（非單一診斷）`,
+        title: `睡眠品質差或生理時鐘紊亂`,
+        body: `看似固定時間上床、躺在床上的總時數也足夠，但若深淺眠比例失衡或內在生理節律紊亂，白天依舊無法保持穩定清醒。`,
+        clinic: `診間會怎麼看：詳細釐清入睡時間、夜醒次數、午睡與作息節律，確認問題出在品質還是時鐘位移。`
+      },
+      {
+        badge: `評估方向 03 / 06（非單一診斷）`,
+        title: `藥物的鎮靜作用`,
+        body: `中高齡族群常見同時服用多種慢性病或輔助用藥，部分藥物的鎮靜或嗜睡副作用，會在白天安靜時刻放大疲倦感。`,
+        clinic: `診間會怎麼看：醫師會檢視目前使用的所有處方藥與成藥，必要時與原開立醫師討論調整時間或品項。`
+      },
+      {
+        badge: `評估方向 04 / 06（非單一診斷）`,
+        title: `憂鬱等情緒問題`,
+        body: `退休後生活重心轉換，若伴隨憂鬱或情緒低落，有時不一定先表現為心情不好，反而以白天嗜睡、提不起勁或注意力下降出現。`,
+        clinic: `診間會怎麼看：在問診中一併關心近期情緒壓力、生活適應與精力變化，避免漏掉身心交互影響。`
+      },
+      {
+        badge: `評估方向 05 / 06（非單一診斷）`,
+        title: `甲狀腺低下等代謝或全身疾病`,
+        body: `某些內分泌與全身代謝問題（例如甲狀腺功能低下）會讓整體代謝變慢，讓人即使睡眠時數正常，白天仍常感到沉重與嗜睡。`,
+        clinic: `診間會怎麼看：經醫師評估後，可能需要搭配抽血或相關內科檢查排除全身性成因。`
+      },
+      {
+        badge: `評估方向 06 / 06（非單一診斷）`,
+        title: `少數情況下的中樞嗜睡症`,
+        body: `在排除夜間呼吸障礙、作息不足、藥物與常見內科問題後，仍有少數案例與大腦維持清醒的中樞調控異常有關。`,
+        clinic: `診間會怎麼看：通常需由睡眠專科醫師進行更完整的多頻道睡眠生理檢查與日間評估才能鑑別。`
+      }
+    ];
+
+    const FLAG_LABELS = [
+      `白天嗜睡、睡醒仍覺得沒睡飽`,
+      `大聲打鼾，或被看到睡眠中呼吸暫停`,
+      `晨起頭痛`,
+      `注意力變差、記憶出問題`,
+      `不自主睡著`,
+      `開車時昏沉`
+    ];
+
+    let appState = {
+      scenario: 'driving-local',
+      sleepMode: 'fragmented',
+      directionIdx: 0,
+      flags: [false, false, false, false, false, false],
+      observerRole: 'family',
+      clinicNote: ''
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op if host rejects
+        }
+      }
+    }
+
+    function selectScenario(key) {
+      const data = SCENARIOS[key];
+      if (!data) return;
+      appState.scenario = key;
+
+      const btns = document.querySelectorAll('.scenario-btn');
+      btns.forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.scenario === key ? 'true' : 'false');
+      });
+
+      const barStim = document.getElementById('bar-stimulus');
+      const valStim = document.getElementById('val-stimulus');
+      const barSleep = document.getElementById('bar-sleepiness');
+      const valSleep = document.getElementById('val-sleepiness');
+      const card = document.getElementById('scenario-card');
+      const chip = document.getElementById('scenario-chip');
+      const title = document.getElementById('scenario-title');
+      const desc = document.getElementById('scenario-desc');
+
+      if (barStim) barStim.setAttribute('width', String(data.stimWidth));
+      if (valStim) valStim.textContent = data.stimLabel;
+      if (barSleep) {
+        barSleep.setAttribute('width', String(data.sleepWidth));
+        barSleep.setAttribute('fill', data.sleepColor);
+      }
+      if (valSleep) valSleep.textContent = data.sleepLabel;
+      if (card) card.setAttribute('data-status', data.status);
+      if (chip) {
+        chip.setAttribute('data-status', data.status);
+        chip.textContent = data.chip;
+      }
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+
+      persistState();
+    }
+
+    function setSleepMode(mode) {
+      appState.sleepMode = mode === 'good' ? 'good' : 'fragmented';
+      const btnGood = document.getElementById('btn-sleep-good');
+      const btnFrag = document.getElementById('btn-sleep-frag');
+      const curve = document.getElementById('sleep-curve');
+      const markers = document.getElementById('sleep-markers');
+      const midNote = document.getElementById('sleep-mid-note');
+      const caption = document.getElementById('sleep-mode-caption');
+
+      if (btnGood) btnGood.setAttribute('aria-pressed', appState.sleepMode === 'good' ? 'true' : 'false');
+      if (btnFrag) btnFrag.setAttribute('aria-pressed', appState.sleepMode === 'fragmented' ? 'true' : 'false');
+
+      if (appState.sleepMode === 'good') {
+        if (curve) {
+          curve.setAttribute('d', `M 60 35 L 85 95 L 130 155 L 220 155 L 265 95 L 330 155 L 420 155 L 465 95 L 540 155 L 610 155 L 665 95 L 720 35`);
+          curve.setAttribute('stroke', `var(--data-2)`);
+        }
+        if (markers) markers.innerHTML = ``;
+        if (midNote) midNote.textContent = `概念示意：連續循環進入深層修復，睡醒精神飽滿`;
+        if (caption) caption.textContent = `在理想的連續睡眠中，七點半小時的時長能讓大腦順利完成深淺眠循環，白天即使安靜坐著也不易不由自主睡著。`;
+      } else {
+        if (curve) {
+          curve.setAttribute('d', `M 60 35 L 85 95 L 115 110 L 130 35 L 155 95 L 185 115 L 200 35 L 230 95 L 260 110 L 275 35 L 305 95 L 335 120 L 350 35 L 385 95 L 415 115 L 430 35 L 465 95 L 495 115 L 510 35 L 545 95 L 575 110 L 590 35 L 630 95 L 665 110 L 685 35 L 720 35`);
+          curve.setAttribute('stroke', `var(--error)`);
+        }
+        if (markers) {
+          const xs = [130, 200, 275, 350, 430, 510, 590, 685];
+          markers.innerHTML = xs.map(function(x) {
+            return `<circle cx="${x}" cy="35" r="4" fill="var(--error)"></circle>`;
+          }).join('');
+        }
+        if (midNote) midNote.textContent = `概念示意：反覆打鼾與呼吸暫停把睡眠切成碎片（紅點為微覺醒）`;
+        if (caption) caption.textContent = `當呼吸暫停或夜間障礙反覆打斷睡眠，當事人隔天可能自認「一覺到天亮」，但大腦與身體並未獲得完整修復，白天只要進入低刺激情境就容易昏沉。`;
+      }
+
+      persistState();
+    }
+
+    function selectDirection(idx) {
+      const item = DIRECTIONS[idx];
+      if (!item) return;
+      appState.directionIdx = idx;
+
+      const btns = document.querySelectorAll('.direction-btn');
+      btns.forEach(function(btn) {
+        btn.setAttribute('aria-selected', Number(btn.dataset.dir) === idx ? 'true' : 'false');
+      });
+
+      const badge = document.getElementById('dir-badge');
+      const title = document.getElementById('dir-title');
+      const body = document.getElementById('dir-body');
+      const clinic = document.getElementById('dir-clinic');
+
+      if (badge) badge.textContent = item.badge;
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+      if (clinic) clinic.textContent = item.clinic;
+
+      persistState();
+    }
+
+    function renderChecklistUI() {
+      let count = 0;
+      appState.flags.forEach(function(checked, idx) {
+        if (checked) count += 1;
+        const input = document.getElementById('flag-' + idx);
+        if (input) input.checked = Boolean(checked);
+        const row = document.querySelector('.flag-item[data-flag-idx="' + idx + '"]');
+        if (row) {
+          if (checked) row.classList.add('is-checked');
+          else row.classList.remove('is-checked');
+        }
+      });
+
+      const countEl = document.getElementById('flag-count-value');
+      const card = document.getElementById('summary-status-card');
+      const guidance = document.getElementById('flag-guidance');
+      const roleSelect = document.getElementById('observer-role');
+      const noteInput = document.getElementById('clinic-note');
+
+      if (roleSelect) roleSelect.value = appState.observerRole || 'family';
+      if (noteInput && noteInput.value !== (appState.clinicNote || '')) {
+        noteInput.value = appState.clinicNote || '';
+      }
+
+      if (countEl) countEl.textContent = count + ' / 6 項';
+
+      const drivingAlert = Boolean(appState.flags[4]) || Boolean(appState.flags[5]);
+      if (count === 0) {
+        if (card) card.setAttribute('data-status', 'ok');
+        if (guidance) guidance.textContent = `尚未勾選項目。可由本人或家人依據日常與夜間觀察勾選，方便門診溝通。`;
+      } else if (drivingAlert) {
+        if (card) card.setAttribute('data-status', 'alert');
+        if (guidance) guidance.textContent = `已記錄 ${count} 項警訊（含不自主睡著或開車昏沉）。建議儘速陪他就醫，並在評估完成前避免長途、單獨或單調路段駕駛。`;
+      } else {
+        if (card) card.setAttribute('data-status', 'warn');
+        if (guidance) guidance.textContent = `已記錄 ${count} 項就醫警訊。建議將這份觀察摘要與目前用藥清單帶往門診，協助醫師評估背後原因。`;
+      }
+    }
+
+    function toggleFlag(idx, isChecked) {
+      if (idx < 0 || idx >= appState.flags.length) return;
+      appState.flags[idx] = Boolean(isChecked);
+      renderChecklistUI();
+      persistState();
+    }
+
+    function updateObserverRole(val) {
+      appState.observerRole = val === 'self' ? 'self' : 'family';
+      persistState();
+    }
+
+    function updateClinicNote(val) {
+      appState.clinicNote = String(val || '');
+      persistState();
+    }
+
+    function exportVisitNote() {
+      const roleText = appState.observerRole === 'self' ? `本人自我檢視` : `家人／伴侶陪同觀察`;
+      const checkedItems = [];
+      appState.flags.forEach(function(checked, idx) {
+        if (checked) checkedItems.push(`- [已觀察到] ` + FLAG_LABELS[idx]);
+      });
+
+      const lines = [
+        `【就醫觀察摘要｜白天嗜睡與睡眠品質衛教紀錄】`,
+        `填寫身份：${roleText}`,
+        ``,
+        `一、勾選之就醫警訊（共 ${checkedItems.length} / 6 項）：`,
+        checkedItems.length > 0 ? checkedItems.join('\n') : `- 目前未勾選特定警訊`,
+        ``,
+        `二、補充觀察（作息、發作場合或目前用藥）：`,
+        appState.clinicNote && appState.clinicNote.trim() ? appState.clinicNote.trim() : `（尚未填寫補充筆記）`,
+        ``,
+        `三、提醒事項：`,
+        `1. 「開車時醒著」不等於「沒有白天嗜睡」；「睡滿八小時」也不代表「睡得好」。`,
+        `2. 若有不自主睡著或開車昏沉，完成醫療評估前請盡量避免長途、單獨或單調路段駕駛。`,
+        `3. 本摘要僅供門診溝通參考，實際診斷與檢查（如 ESS、STOP-Bang、睡眠生理檢查）請依醫師評估。`
+      ];
+
+      const content = lines.join('\n');
+      const feedback = document.getElementById('export-feedback');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'sleep-clinic-checklist.txt'
+        });
+        if (feedback) feedback.textContent = `已匯出就醫溝通摘要（sleep-clinic-checklist.txt）。`;
+      } else {
+        if (feedback) feedback.textContent = `已整理好 ${checkedItems.length} 項警訊摘要，可直接截圖或抄錄帶往診間。`;
+      }
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認清除`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清除重填`;
+      appState.flags = [false, false, false, false, false, false];
+      appState.clinicNote = '';
+      appState.observerRole = 'family';
+      const feedback = document.getElementById('export-feedback');
+      if (feedback) feedback.textContent = `已清除檢核紀錄。`;
+      renderChecklistUI();
+      persistState();
+    }
+
+    function setupRevealObserver() {
+      const nodes = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      nodes.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.scenario && SCENARIOS[saved.scenario]) appState.scenario = saved.scenario;
+            if (saved.sleepMode === 'good' || saved.sleepMode === 'fragmented') appState.sleepMode = saved.sleepMode;
+            if (typeof saved.directionIdx === 'number' && DIRECTIONS[saved.directionIdx]) appState.directionIdx = saved.directionIdx;
+            if (Array.isArray(saved.flags) && saved.flags.length === 6) {
+              appState.flags = saved.flags.map(function(v) { return Boolean(v); });
+            }
+            if (saved.observerRole === 'self' || saved.observerRole === 'family') appState.observerRole = saved.observerRole;
+            if (typeof saved.clinicNote === 'string') appState.clinicNote = saved.clinicNote;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      selectScenario(appState.scenario);
+      setSleepMode(appState.sleepMode);
+      selectDirection(appState.directionIdx);
+      renderChecklistUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
