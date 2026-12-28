@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>股票市場基礎知識</title>
+  <title>常見投資策略：價值、成長、股利</title>
   <style>
     :root {
       --primary: #1a365d;
@@ -14,6 +14,10 @@
       --muted: #718096;
       --border: #e2e8f0;
       --success: #276749;
+      --warning: #c05621;
+      --value: #2b6cb0;
+      --growth: #805ad5;
+      --dividend: #38a169;
     }
 
     * {
@@ -31,7 +35,7 @@
     }
 
     .container {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -43,7 +47,7 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       color: var(--primary);
       margin-bottom: 0.5rem;
     }
@@ -71,9 +75,8 @@
     }
 
     h3 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin: 1.25rem 0 0.6rem;
+      font-size: 1.12rem;
+      margin: 1.1rem 0 0.5rem;
     }
 
     p {
@@ -81,23 +84,23 @@
     }
 
     ul, ol {
-      margin: 0.6rem 0 1rem 1.4rem;
+      margin: 0.5rem 0 1rem 1.4rem;
     }
 
     li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 1rem 0;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
 
     th, td {
       border: 1px solid var(--border);
-      padding: 0.7rem 0.9rem;
+      padding: 0.7rem 0.8rem;
       text-align: left;
     }
 
@@ -111,17 +114,35 @@
       background: #f8fafc;
     }
 
+    .strategy-value {
+      border-top: 4px solid var(--value);
+    }
+
+    .strategy-growth {
+      border-top: 4px solid var(--growth);
+    }
+
+    .strategy-dividend {
+      border-top: 4px solid var(--dividend);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.4rem;
+      color: white;
+    }
+
+    .tag-value { background: var(--value); }
+    .tag-growth { background: var(--growth); }
+    .tag-dividend { background: var(--dividend); }
+
     .highlight {
       background: #ebf8ff;
       border-left: 4px solid var(--accent);
-      padding: 0.9rem 1rem;
-      margin: 1rem 0;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .risk-box {
-      background: #fff5f5;
-      border-left: 4px solid #c53030;
       padding: 0.9rem 1rem;
       margin: 1rem 0;
       border-radius: 0 8px 8px 0;
@@ -134,6 +155,37 @@
       margin: 1rem 0;
       border-radius: 0 8px 8px 0;
     }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .pros, .cons {
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .pros {
+      background: #f0fff4;
+      border: 1px solid #c6f6d5;
+    }
+
+    .cons {
+      background: #fff5f5;
+      border: 1px solid #fed7d7;
+    }
+
+    .pros h4, .cons h4 {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .pros h4 { color: var(--success); }
+    .cons h4 { color: #c53030; }
 
     strong {
       color: var(--primary);
@@ -148,190 +200,221 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 600px) {
-      h1 { font-size: 1.6rem; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.55rem; }
       section { padding: 1.25rem 1rem; }
-      table { font-size: 0.88rem; }
-      th, td { padding: 0.55rem 0.6rem; }
+      .pros-cons { grid-template-columns: 1fr; }
+      table { font-size: 0.85rem; }
+      th, td { padding: 0.5rem 0.55rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>股票市場基礎知識</h1>
-      <p class="subtitle">適合初學者的完整入門整理</p>
+      <h1>常見投資策略</h1>
+      <p class="subtitle">價值投資 · 成長投資 · 股利投資</p>
     </header>
 
-    <section>
-      <h2>一、什麼是股票？</h2>
-      <p>股票是公司發行的<strong>所有權憑證</strong>。</p>
-      <p>你買進某家公司的股票，就等於成為該公司的「小股東」，擁有該公司的一部分所有權。</p>
+    <!-- 價值投資 -->
+    <section class="strategy-value">
+      <h2>
+        <span class="tag tag-value">價值</span>
+        一、價值投資（Value Investing）
+      </h2>
+      <p><strong>核心概念</strong>：用「便宜的價格」買進「真正有價值」的公司。</p>
+
+      <h3>主要做法</h3>
       <ul>
-        <li><strong>股票的價值來源</strong>：公司未來能賺多少錢、成長潛力、資產價值，以及市場對它的期待。</li>
-        <li><strong>股價波動原因</strong>：業績、消息、利率、景氣、投資人情緒等。</li>
+        <li>尋找被市場低估的股票（股價低於公司真實價值）</li>
+        <li>關注低本益比、低股價淨值比（P/B）、高自由現金流</li>
+        <li>重視安全邊際（Margin of Safety）——買得夠便宜，才有容錯空間</li>
+        <li>長期持有，等待市場重新認識它的價值</li>
       </ul>
+
+      <p><strong>代表人物</strong>：華倫・巴菲特（Warren Buffett）、班傑明・葛拉漢（Benjamin Graham）</p>
+
+      <h3>適合對象</h3>
+      <ul>
+        <li>有耐心、能長期持有的人</li>
+        <li>喜歡研究財務報表、產業與公司本質的人</li>
+      </ul>
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>優點</h4>
+          <ul>
+            <li>下跌時較有保護（因為買得便宜）</li>
+            <li>長期勝率相對較高</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>缺點</h4>
+          <ul>
+            <li>可能長時間被市場忽略（「價值陷阱」）</li>
+            <li>需要較強的財務分析能力</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>二、股票市場是什麼？</h2>
-      <p>股票市場是<strong>買賣股票的地方</strong>，主要分成兩種：</p>
+    <!-- 成長投資 -->
+    <section class="strategy-growth">
+      <h2>
+        <span class="tag tag-growth">成長</span>
+        二、成長投資（Growth Investing）
+      </h2>
+      <p><strong>核心概念</strong>：買進「未來能快速成長」的公司，即使現在股價看起來不便宜。</p>
+
+      <h3>主要做法</h3>
+      <ul>
+        <li>尋找營收與獲利高速成長的公司（常見年成長率 15%～30% 以上）</li>
+        <li>重視產業趨勢、競爭優勢、市場規模</li>
+        <li>接受較高的本益比，因為看好未來獲利大幅提升</li>
+        <li>通常持有時間較價值投資短一些，但仍以中長期為主</li>
+      </ul>
+
+      <p><strong>常見產業</strong>：科技、生技、半導體、雲端、電動車、AI 相關等</p>
+
+      <h3>適合對象</h3>
+      <ul>
+        <li>能承受較大波動的人</li>
+        <li>對產業趨勢與新技術有興趣的人</li>
+      </ul>
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>優點</h4>
+          <ul>
+            <li>成功時報酬可能非常驚人</li>
+            <li>能搭上時代浪潮</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>缺點</h4>
+          <ul>
+            <li>股價波動大，容易大起大落</li>
+            <li>成長放緩時股價常大幅修正</li>
+            <li>容易買在高點</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 股利投資 -->
+    <section class="strategy-dividend">
+      <h2>
+        <span class="tag tag-dividend">股利</span>
+        三、股利投資（Dividend Investing）
+      </h2>
+      <p><strong>核心概念</strong>：以「穩定領股利」為主要目標，把股票當「會生利息的資產」。</p>
+
+      <h3>主要做法</h3>
+      <ul>
+        <li>選擇長期穩定發放現金股利的公司</li>
+        <li>關注股利率（殖利率）、股利發放率、股利成長性</li>
+        <li>偏好現金流穩定、負債不高的成熟企業（金融、電信、公用事業、消費品等）</li>
+        <li>常見做法：長期持有並再投資股利（複利效果）</li>
+      </ul>
+
+      <h3>兩種子類型</h3>
       <ol>
-        <li>
-          <strong>一級市場（發行市場）</strong><br>
-          公司第一次把股票賣給投資人（例如 IPO 上市），公司拿到資金。
-        </li>
-        <li>
-          <strong>二級市場（交易市場）</strong><br>
-          投資人彼此買賣已經發行的股票（台股的證交所、櫃買中心就是二級市場）。
-        </li>
+        <li><strong>高股利率策略</strong>：追求當下較高的現金收益率</li>
+        <li><strong>股利成長策略</strong>：選擇股利能持續成長的公司（即使目前股利率不是最高）</li>
       </ol>
+
+      <h3>適合對象</h3>
+      <ul>
+        <li>想要被動現金流的人（退休族、喜歡穩定現金的人）</li>
+        <li>風險承受度較低的人</li>
+      </ul>
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>優點</h4>
+          <ul>
+            <li>現金流相對穩定，心理壓力較小</li>
+            <li>即使股價下跌，仍能持續領股利</li>
+            <li>適合長期複利</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>缺點</h4>
+          <ul>
+            <li>資本利得（價差）通常不如成長股亮眼</li>
+            <li>高股利率有時代表公司成長已趨緩，或面臨經營壓力</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
+    <!-- 比較表 -->
     <section>
-      <h2>三、常見基本名詞</h2>
+      <h2>三種策略簡單比較</h2>
       <table>
         <thead>
           <tr>
-            <th>名詞</th>
-            <th>說明</th>
+            <th>項目</th>
+            <th>價值投資</th>
+            <th>成長投資</th>
+            <th>股利投資</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>股價</strong></td>
-            <td>一股股票的價格</td>
+            <td><strong>主要目標</strong></td>
+            <td>低買高賣、安全邊際</td>
+            <td>搭上成長列車、高報酬</td>
+            <td>穩定現金流</td>
           </tr>
           <tr>
-            <td><strong>市值</strong></td>
-            <td>股價 × 總股數（公司整體價值）</td>
+            <td><strong>持股時間</strong></td>
+            <td>長期</td>
+            <td>中長期</td>
+            <td>長期</td>
           </tr>
           <tr>
-            <td><strong>本益比（P/E）</strong></td>
-            <td>股價 ÷ 每股盈餘，衡量股價是否昂貴</td>
+            <td><strong>波動程度</strong></td>
+            <td>中等</td>
+            <td>較高</td>
+            <td>較低</td>
           </tr>
           <tr>
-            <td><strong>股利率</strong></td>
-            <td>現金股利 ÷ 股價，衡量現金回報</td>
+            <td><strong>分析重點</strong></td>
+            <td>財務、估值</td>
+            <td>產業趨勢、成長動能</td>
+            <td>股利穩定度與現金流</td>
           </tr>
           <tr>
-            <td><strong>成交量</strong></td>
-            <td>當天買賣的股票數量，反映熱度</td>
-          </tr>
-          <tr>
-            <td><strong>漲跌停</strong></td>
-            <td>台股單日最大漲跌幅限制（目前多數為 ±10%）</td>
-          </tr>
-          <tr>
-            <td><strong>除權息</strong></td>
-            <td>公司發放股利或配股後，股價會向下調整的機制</td>
-          </tr>
-          <tr>
-            <td><strong>融資／融券</strong></td>
-            <td>借錢買股票（融資）、借股票賣出（融券）</td>
+            <td><strong>適合心態</strong></td>
+            <td>耐心、逆向</td>
+            <td>能承受波動、前瞻</td>
+            <td>求穩、重視現金</td>
           </tr>
         </tbody>
       </table>
     </section>
 
+    <!-- 實務建議 -->
     <section>
-      <h2>四、股票怎麼賺錢？</h2>
-      <p>主要有兩種方式：</p>
+      <h2>實務建議</h2>
       <ol>
+        <li><strong>可以混合使用</strong>：很多投資人會同時持有價值股 + 成長股 + 高股息股，分散風格風險。</li>
+        <li><strong>先認識自己</strong>：風險承受度、時間長短、是否需要現金流，會決定最適合的策略。</li>
+        <li><strong>沒有絕對最好的策略</strong>：長期成功的關鍵通常是「紀律」與「持續學習」，而不是單一方法。</li>
         <li>
-          <strong>資本利得（價差）</strong><br>
-          低買高賣，賺取股價上漲的差額。
-        </li>
-        <li>
-          <strong>股利收益</strong>
+          <strong>台股實例參考</strong>（僅供理解，非推薦）：
           <ul>
-            <li><strong>現金股利</strong>：公司把獲利以現金發放給股東</li>
-            <li><strong>股票股利（配股）</strong>：用股票形式發放</li>
+            <li>價值風格：部分傳產、金融、被低估的電子股</li>
+            <li>成長風格：半導體、AI、高成長科技股</li>
+            <li>股利風格：高股息 ETF、大型金融、電信、穩定配息的傳產</li>
           </ul>
         </li>
       </ol>
-      <div class="highlight">
-        長期投資通常同時追求「價差＋股利」。
-      </div>
-    </section>
-
-    <section>
-      <h2>五、兩大分析方法</h2>
-
-      <h3>1. 基本面分析（Fundamental Analysis）</h3>
-      <p>研究「公司本身值不值得投資」：</p>
-      <ul>
-        <li>營收、獲利是否成長</li>
-        <li>毛利率、營業利益率</li>
-        <li>負債比率</li>
-        <li>產業前景</li>
-        <li>本益比、股利率是否合理</li>
-        <li>公司治理與經營團隊</li>
-      </ul>
-      <p>適合<strong>中長期投資</strong>。</p>
-
-      <h3>2. 技術面分析（Technical Analysis）</h3>
-      <p>研究「股價走勢與市場情緒」：</p>
-      <ul>
-        <li>K線圖</li>
-        <li>移動平均線（MA）</li>
-        <li>成交量</li>
-        <li>支撐與壓力</li>
-        <li>各種技術指標（KD、MACD、RSI 等）</li>
-      </ul>
-      <p>適合<strong>短中期進出</strong>。</p>
 
       <div class="tip-box">
-        多數人會兩者搭配使用。
+        建議先從認識自己的風險承受度與投資目標開始，再選擇或搭配適合的策略。
       </div>
-    </section>
-
-    <section>
-      <h2>六、台股基本運作方式（以台灣為例）</h2>
-      <ul>
-        <li><strong>交易時間</strong>：週一至週五 09:00–13:30（一般交易）</li>
-        <li><strong>最小交易單位</strong>：1張 = 1,000股（也可買零股）</li>
-        <li><strong>交易方式</strong>：透過證券戶下單（券商 APP 或營業員）</li>
-        <li><strong>結算</strong>：目前為 T+2（成交後第二個營業日交割）</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>七、重要風險觀念</h2>
-      <div class="risk-box">
-        <ol>
-          <li><strong>股價可能大跌</strong>，甚至長期套牢。</li>
-          <li><strong>市場有系統性風險</strong>（景氣、利率、地緣政治）。</li>
-          <li><strong>個股有經營風險</strong>（公司獲利衰退、財務問題）。</li>
-          <li><strong>情緒風險</strong>：追高殺低是多數人虧錢的主因。</li>
-          <li><strong>槓桿風險</strong>：融資融券會放大虧損。</li>
-        </ol>
-      </div>
-      <p><strong>核心原則</strong>：只投資自己理解的公司，並控制部位大小。</p>
-    </section>
-
-    <section>
-      <h2>八、新手常見建議</h2>
-      <ul>
-        <li>先建立「緊急預備金」，再用閒錢投資。</li>
-        <li>分散投資，不要把錢押在單一股票。</li>
-        <li>長期持有優質公司，通常勝率較高。</li>
-        <li>定期檢視持股，但避免頻繁進出。</li>
-        <li>持續學習財務報表與產業知識。</li>
-        <li>不要聽信「明牌」或保證獲利的說法。</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>九、簡單投資流程</h2>
-      <ol>
-        <li>開立證券帳戶（身分證＋銀行帳戶）</li>
-        <li>匯入資金</li>
-        <li>研究公司／產業</li>
-        <li>下單買進</li>
-        <li>長期追蹤或依計畫賣出</li>
-        <li>記錄與檢討</li>
-      </ol>
     </section>
 
     <footer>
