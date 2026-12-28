@@ -1,0 +1,1914 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>明明兩個月後已經掛號了，為什麼還要提前回診？｜吉米廠醫說故事・衛教篇</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-num: 'Figtree', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --positive-tint: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --warning-tint: color-mix(in srgb, var(--data-3) 12%, var(--background));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top bar per Vitals */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .wrap * { min-width: 0; }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--card-border);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .chip[data-status="warn"] {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    .hero-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .status-card-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .status-card-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .status-card-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section typography */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--card-border);
+    }
+
+    .section-band {
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--card-border);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      max-width: 65ch;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-xl);
+      align-items: start;
+      padding: var(--space-xl) 0;
+    }
+
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+
+    .steps {
+      padding: 18vh 0 28vh;
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+
+    @media (max-width: 820px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 44vh;
+        padding: var(--space-sm) 0;
+        background: var(--background);
+        z-index: 5;
+        border-bottom: var(--card-border);
+      }
+      .steps { padding: 6vh 0 10vh; }
+      .step { min-height: 52vh; }
+    }
+
+    /* Scrollytelling Graphic Card */
+    .graphic-panel {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .graphic-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    .graphic-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 280px;
+      display: block;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .graphic-readout {
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+
+    .graphic-readout[data-status="warn"] { border-left-color: var(--data-3); }
+    .graphic-readout[data-status="alert"] { border-left-color: var(--error); }
+    .graphic-readout[data-status="ok"] { border-left-color: var(--tertiary); }
+
+    .readout-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .readout-text {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Step cards */
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.52;
+      transform: translateY(6px);
+      transition:
+        opacity var(--dur-long) var(--ease-out),
+        transform var(--dur-long) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        border-left-color var(--dur-short) var(--ease-out);
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--background);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .step-idx {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .step-card p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      line-height: 1.72;
+    }
+
+    .step-card p:last-child { margin-bottom: 0; }
+
+    .dialogue-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .dialogue-speaker {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Differential Explorer */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .cause-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cause-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        border-left-color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .cause-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .cause-btn[aria-selected="true"] {
+      background: var(--background);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .cause-btn-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.06rem;
+    }
+
+    .cause-btn-sub {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    .cause-detail-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .cause-detail-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    .detail-item-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .callout-note {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      line-height: 1.65;
+    }
+
+    .callout-note strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-headline);
+    }
+
+    /* Why Chemo Patients Need Extra Vigilance */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Interactive Red-Flag Triage Checklist */
+    .triage-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .symptom-checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .symptom-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .symptom-option:hover {
+      background: var(--surface-container-low);
+    }
+
+    .symptom-option input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .symptom-option-text {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .symptom-option-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .symptom-option-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .triage-result-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .triage-result-panel[data-status="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .triage-result-panel[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .triage-result-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .triage-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+
+    td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive Reflection & Poll */
+    .reflection-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 78ch;
+    }
+
+    .poll-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .poll-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .poll-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .poll-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .form-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .form-field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .form-field textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .form-field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .save-status-msg {
+      font-size: 0.92rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Collapsible Social Post Drawer */
+    details.social-drawer {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.social-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+    }
+
+    .social-post-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .social-post-pre {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hashtag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .hashtag-pill {
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+    }
+
+    /* References */
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ref-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .ref-org {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .ref-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .ref-note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* SVG animated transitions */
+    .svg-node {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .explorer-layout,
+      .triage-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .section-block, .section-band { padding: var(--space-xl) 0; }
+      .cause-detail-panel, .triage-result-panel, .reflection-card { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-meta-row">
+          <span class="kicker">吉米廠醫說故事・公共衛生教育篇</span>
+          <span class="chip" data-status="info">情境去識別化故事（阿美為化名）</span>
+          <span class="chip">實證醫學臨床導讀</span>
+        </div>
+        <h1 class="title">明明兩個月後已經掛號了，為什麼還要提前回診？</h1>
+        <p class="lede">
+          門診預約，是依據當時的身體狀況安排的；但當化療期間出現新的異常症狀時，掛號日期並不是身體的「等待期限」。跟著阿美的故事，一起看懂症狀背後的醫療評估與安全回診原則。
+        </p>
+
+        <div class="hero-summary-grid">
+          <div class="status-card" data-status="info">
+            <span class="status-card-label">故事主角與情境</span>
+            <span class="status-card-value">肺癌化療期間調整新方案</span>
+            <span class="status-card-caption">出現血尿與排尿疼痛後前往急診求援</span>
+          </div>
+          <div class="status-card" data-status="alert">
+            <span class="status-card-label">常見認知落差</span>
+            <span class="status-card-value">兩個月後已有掛號，再等就好？</span>
+            <span class="status-card-caption">急診初步處置無法取代腫瘤專科後續評估</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="status-card-label">核心衛教觀念</span>
+            <span class="status-card-value">醫療計畫隨病況動態調整</span>
+            <span class="status-card-caption">出現新症狀應主動聯絡原治療團隊確認追蹤時機</span>
+          </div>
+        </div>
+
+        <span class="scroll-cue">
+          <i data-lucide="arrow-down" width="16" height="16" aria-hidden="true"></i>
+          向下捲動，看阿美的照護時間軸如何隨病況改變
+        </span>
+      </header>
+
+      <!-- Section 1: Sticky Scrollytelling Story -->
+      <section class="scrolly" aria-label="故事時間軸與醫療計畫演變">
+        <figure class="scrolly-graphic">
+          <div class="graphic-panel">
+            <div class="graphic-top">
+              <h2 class="graphic-title">化療照護時間軸與回診決策圖解</h2>
+              <span class="chip" id="graphic-badge" data-status="info">步驟 1 / 5・定期排程</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="care-timeline-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="化療追蹤與症狀出現後回診調整示意圖">
+                <!-- Target dynamic care band (Vitals treatment 5) -->
+                <rect id="svg-range-band" x="24" y="54" width="512" height="108" rx="10" fill="var(--tertiary)" fill-opacity="0" />
+                <text id="svg-range-label" x="38" y="76" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--secondary)" opacity="0">安全照護原則：依即時身體狀況動態調整追蹤時間</text>
+
+                <!-- Horizontal grid & baseline -->
+                <line x1="36" y1="195" x2="524" y2="195" stroke="var(--outline-variant)" stroke-width="2" />
+                <line x1="36" y1="125" x2="524" y2="125" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+                <!-- Axis labels -->
+                <text x="56" y="226" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">第 0 天</text>
+                <text x="56" y="244" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">調整化療方案</text>
+
+                <text x="195" y="226" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">近期某日</text>
+                <text x="195" y="244" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">新症狀・急診</text>
+
+                <text x="335" y="226" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">短期內</text>
+                <text x="335" y="244" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">腫瘤科追蹤</text>
+
+                <text x="492" y="226" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">2 個月後</text>
+                <text x="492" y="244" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">原定掛號日</text>
+
+                <!-- Static original plan line (Day 0 -> 2 months) -->
+                <path id="svg-static-line" d="M 56 195 L 492 195" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Gap warning bridge (Beat 3) -->
+                <g id="svg-gap-group" opacity="0">
+                  <path d="M 195 195 Q 343 266 492 195" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 5" />
+                  <rect x="262" y="252" width="164" height="28" rx="14" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1" />
+                  <text x="344" y="270" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--error)" text-anchor="middle">不可把掛號日當等待期限</text>
+                </g>
+
+                <!-- Adaptive recalibrated path (Beat 4-5) -->
+                <g id="svg-adaptive-group" opacity="0">
+                  <path d="M 56 195 L 195 140 L 335 106" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="236" y="72" width="198" height="26" rx="13" fill="var(--positive-tint)" stroke="var(--tertiary)" stroke-width="1" />
+                  <text x="335" y="89" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--secondary)" text-anchor="middle">主動聯繫團隊・動態調整回診</text>
+                </g>
+
+                <!-- Node 1: Day 0 Chemo Switch -->
+                <g id="svg-node-start">
+                  <circle cx="56" cy="195" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="3" />
+                </g>
+
+                <!-- Node 2: New symptoms & ER -->
+                <g id="svg-node-symptom" opacity="0">
+                  <circle cx="195" cy="140" r="10" fill="var(--data-3)" stroke="var(--background)" stroke-width="3" />
+                  <rect x="116" y="90" width="158" height="36" rx="8" fill="var(--warning-tint)" stroke="var(--data-3)" stroke-width="1" />
+                  <text x="195" y="106" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-surface)" text-anchor="middle">血尿・排尿疼痛</text>
+                  <text x="195" y="121" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)" text-anchor="middle">急診初步評估處置</text>
+                </g>
+
+                <!-- Node 3: Early Oncology Follow-up -->
+                <g id="svg-node-followup" opacity="0">
+                  <circle cx="335" cy="106" r="10" fill="var(--tertiary)" stroke="var(--background)" stroke-width="3" />
+                </g>
+
+                <!-- Node 4: Original 2-month appointment -->
+                <g id="svg-node-original">
+                  <circle id="svg-circle-original" cx="492" cy="195" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="3" />
+                  <rect id="svg-tag-original" x="424" y="146" width="126" height="30" rx="8" fill="var(--primary-container)" />
+                  <text id="svg-tag-original-txt" x="487" y="165" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--on-primary-container)" text-anchor="middle">原定兩個月後門診</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="graphic-readout" id="graphic-readout" data-status="info">
+              <span class="readout-label" id="readout-label">目前照護狀態</span>
+              <p class="readout-text" id="readout-text"></p>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </section>
+    </div>
+
+    <!-- Section 2: Differential Causes Explorer -->
+    <section class="section-band" id="causes-section">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">醫師的專業衛教解析・A</span>
+          <h2>化療期間出現血尿與排尿疼痛，背後可能有哪些原因？</h2>
+          <p>
+            臨床上遇到「血尿加上排尿疼痛」，很多人的第一反應是泌尿道感染，也有人會直覺認定是新換的化療藥在作怪。事實上，<strong>並非所有血尿都是泌尿道感染，也並非所有不適都一定由化療造成</strong>，必須由醫療團隊依實際用藥與檢驗綜合判斷。點擊下方四種常見鑑別方向，了解醫師如何評估：
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="cause-list" role="tablist" aria-label="化療期間血尿與排尿疼痛的可能原因">
+            <button type="button" class="cause-btn" role="tab" id="tab-cause-0" aria-selected="true" onclick="selectCause(0)">
+              <span class="cause-btn-head">
+                <span>1. 泌尿道感染（UTI）</span>
+                <span class="chip" data-status="alert">需警覺快速惡化</span>
+              </span>
+              <span class="cause-btn-sub">免疫功能受影響時，細菌更易入侵且症狀可能不典型</span>
+            </button>
+
+            <button type="button" class="cause-btn" role="tab" id="tab-cause-1" aria-selected="false" onclick="selectCause(1)">
+              <span class="cause-btn-head">
+                <span>2. 化療相關膀胱刺激或出血性膀胱炎</span>
+                <span class="chip" data-status="warn">與部分藥物代謝有關</span>
+              </span>
+              <span class="cause-btn-sub">特定藥物或代謝物經尿液排出時刺激膀胱黏膜</span>
+            </button>
+
+            <button type="button" class="cause-btn" role="tab" id="tab-cause-2" aria-selected="false" onclick="selectCause(2)">
+              <span class="cause-btn-head">
+                <span>3. 血小板低下或凝血功能異常</span>
+                <span class="chip" data-status="info">需血液檢驗確認</span>
+              </span>
+              <span class="cause-btn-sub">骨髓造血暫時受抑制時，黏膜輕微受損即可能滲血</span>
+            </button>
+
+            <button type="button" class="cause-btn" role="tab" id="tab-cause-3" aria-selected="false" onclick="selectCause(3)">
+              <span class="cause-btn-head">
+                <span>4. 其他泌尿系統疾病</span>
+                <span class="chip" data-status="info">需排除非化療因素</span>
+              </span>
+              <span class="cause-btn-sub">結石、原有泌尿道構造問題或其他同時發生的狀況</span>
+            </button>
+          </div>
+
+          <div class="cause-detail-panel" id="cause-detail-panel" role="tabpanel" aria-labelledby="tab-cause-0">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="callout-note">
+          <strong>重要臨床原則：為什麼急診開藥後，仍需要原腫瘤團隊追蹤？</strong>
+          在尚未取得完整檢驗與專科追蹤前，醫療上無法僅憑單一症狀就直接判定阿美的情況屬於化療副作用或泌尿道感染。急診處置主要在處理當下的急性不適並穩定狀況，但急診的初步治療並不能取代後續的專科評估，也不能被解讀為已排除所有潛在風險。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Why Chemo Patients Need Special Attention -->
+    <section class="section-block">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">醫師的專業衛教解析・B</span>
+          <h2>為什麼正在化療的人，出現新症狀要特別謹慎？</h2>
+          <p>
+            根據美國國家癌症研究所（NCI）、美國癌症學會（ACS）及美國疾病管制與預防中心（CDC）的實證衛教指引，癌症治療期間的身體處於特殊脆弱期，以下四個生理原因讓「先等等看」變得更有風險：
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>免疫防線暫時下降</h3>
+            <p>化學治療在攻擊癌細胞的同時，也可能暫時抑制白血球（特別是嗜中性白血球）的製造，削弱身體抵抗細菌與病毒的能力。</p>
+          </article>
+          <article class="info-card">
+            <h3>感染可能快速惡化</h3>
+            <p>當免疫力較弱時，原本侷限在泌尿道的輕微感染，可能在短時間內向上蔓延或進入血液循環，引發更嚴重的全身性反應。</p>
+          </article>
+          <article class="info-card">
+            <h3>嚴重感染未必有典型症狀</h3>
+            <p>部分化療病人因為發炎反應被抑制，即使發生嚴重感染，也不一定會出現典型的高燒或劇烈疼痛，有時「發燒本身」甚至是唯一的警訊。</p>
+          </article>
+          <article class="info-card">
+            <h3>牽動後續療程安全性</h3>
+            <p>新出現的血尿、感染或器官功能變化，會直接影響下一次化療藥物是否能安全施打、是否需要調整劑量或延後療程。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Red-Flag Triage Checklist -->
+    <section class="section-band" id="triage-section">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">實用的健康提醒與就醫警訊・C</span>
+          <h2>什麼情況需要立即就醫，不能等原定門診？</h2>
+          <p>
+            依照 IDSA、ESMO 及 CDC 臨床指引，癌症治療期間若出現以下警示訊號，請勿等到原定預約門診日期。您可以勾選目前觀察到的狀況，檢視對應的建議行動方向：
+          </p>
+        </div>
+
+        <div class="triage-layout">
+          <div class="symptom-checklist" role="group" aria-label="化療期間新症狀自我檢核">
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-fever" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">發燒達攝氏 38°C（或符合治療團隊提供的發燒警戒標準）</span>
+                <span class="symptom-option-desc">在化療期間，發燒是最關鍵的感染警訊，切勿自行先吃退燒藥壓抑症狀而延誤就醫。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-chills" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">畏寒、寒顫或突然感到明顯虛弱</span>
+                <span class="symptom-option-desc">即使體溫尚未明顯升高，發抖與極度疲倦也可能是感染進展的早期表現。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-hematuria" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">持續或加劇的血尿、出現血塊或排尿困難</span>
+                <span class="symptom-option-desc">血塊可能阻塞尿道造成急性尿滯留，或代表出血狀況尚未穩定。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-flank" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">腰痛、單側或雙側側腹疼痛</span>
+                <span class="symptom-option-desc">可能提示上泌尿道或腎臟受到波及，需要立即評估。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-urine-low" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">尿量明顯減少，或完全解不出尿</span>
+                <span class="symptom-option-desc">需留意脫水、腎功能變化或泌尿道阻塞的可能。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-neuro" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">意識改變、嗜睡、混亂或其他疑似嚴重感染徵兆</span>
+                <span class="symptom-option-desc">屬於高度緊急訊號，應立即前往急診處理。</span>
+              </span>
+            </label>
+
+            <label class="symptom-option">
+              <input type="checkbox" id="flag-mild" onchange="updateTriage()">
+              <span class="symptom-option-text">
+                <span class="symptom-option-title">新出現的輕微排尿不適或零星異常（無上述緊急警訊）</span>
+                <span class="symptom-option-desc">雖未達急診危急標準，仍屬於「與上次看診時不同的新變化」。</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="triage-result-panel" id="triage-result-panel" data-status="info" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Why Early Follow-up Matters -->
+    <section class="section-block">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">醫師的專業衛教解析・D</span>
+          <h2>已經預約門診了，為什麼還需要與團隊確認提前追蹤？</h2>
+          <p>
+            這並不是叫所有病人都盲目搶掛號，而是因為「追蹤的節奏」必須跟著身體現況走。來看看原本排程與動態調整之間的差異：
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">評估面向</th>
+                <th scope="col">原本排好的門診預約（如兩個月後）</th>
+                <th scope="col">出現新症狀後的動態醫療計畫</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>安排依據</strong></td>
+                <td>依據上次門診時「當下穩定」的病情與檢驗結果設定。</td>
+                <td>依據「此刻新發生的症狀」與身體變化重新校準。</td>
+              </tr>
+              <tr>
+                <td><strong>急診處置的角色</strong></td>
+                <td>急診主要協助處理急性不適，無法完整掌握長期癌症療程脈絡。</td>
+                <td>急診穩定後，由原腫瘤科團隊接手整合急診檢驗報告與後續評估。</td>
+              </tr>
+              <tr>
+                <td><strong>對療程的影響</strong></td>
+                <td>若一直等到原定日期，可能錯過黃金追蹤時機，或影響安全用藥判斷。</td>
+                <td>醫師可及時檢視用藥反應、調整支持性治療或重新安排化療期程。</td>
+              </tr>
+              <tr>
+                <td><strong>建議的實際做法</strong></td>
+                <td>誤以為「有掛號就一定要撐到那天」，忍耐不適硬撐等待。</td>
+                <td><strong>先主動聯絡原治療團隊（個管師／護理站）</strong>，確認是否需要提前回診或調整追蹤方式。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Warm Conclusion + Interactive Poll (Persisted) -->
+    <section class="section-band">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">給正在治療路上的你與照顧者</span>
+          <h2>醫療計畫不是不能修改的時間表，而是陪你應變的照護安排</h2>
+          <p>
+            很多病人像阿美一樣，心裡很體貼醫師、怕麻煩醫院，或是看到預約單已經印好了，就擔心提前聯絡是不是「小題大作」。其實，在癌症治療的過程裡，主動向醫療團隊回報身體的新變化，並不是添麻煩，而是一種非常成熟且負責任的自我照顧。醫療團隊的存在，正是為了陪著你一起因應每一次的變化。
+          </p>
+        </div>
+
+        <div class="reflection-card">
+          <div>
+            <span class="chip" data-status="ok">讀者互動思考</span>
+            <h3 style="margin: var(--space-sm) 0 var(--space-xs); font-family: var(--font-headline); font-size: var(--subhead-size);">
+              如果你已經預約兩個月後回診，但今天突然出現新的身體不適，你會選擇等到原定日期，還是先聯絡醫療團隊呢？
+            </h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              歡迎點選你的想法並留下簡短心得（系統會為你保存本次的自我提醒；為保護隱私，請勿填寫真實姓名、病歷號或個人敏感醫療資訊）。
+            </p>
+          </div>
+
+          <div class="poll-options" role="group" aria-label="回診選擇互動投票">
+            <button type="button" class="poll-btn" id="poll-opt-0" aria-pressed="false" onclick="selectPoll(0)">
+              <span>會先聯絡原醫療團隊（個管師或門診），確認是否需提前評估</span>
+              <span class="chip" data-status="ok" id="poll-tag-0" style="display: none;">已選擇</span>
+            </button>
+            <button type="button" class="poll-btn" id="poll-opt-1" aria-pressed="false" onclick="selectPoll(1)">
+              <span>原本可能會怕麻煩醫師而想再等看看，現在更了解為何需要提前確認</span>
+              <span class="chip" data-status="info" id="poll-tag-1" style="display: none;">已選擇</span>
+            </button>
+            <button type="button" class="poll-btn" id="poll-opt-2" aria-pressed="false" onclick="selectPoll(2)">
+              <span>若出現發燒、畏寒或持續血尿等警訊，會立刻尋求急診並聯繫團隊</span>
+              <span class="chip" data-status="alert" id="poll-tag-2" style="display: none;">已選擇</span>
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label for="reflection-note">寫給自己或家人的就醫備忘（選填・僅供本機頁面保存）</label>
+            <textarea id="reflection-note" placeholder="例如：把醫院腫瘤科個管師聯絡電話存在手機裡，有新症狀先打電話問，不硬等到兩個月後。"></textarea>
+          </div>
+
+          <div class="triage-actions-row">
+            <button type="button" class="btn-primary" onclick="saveReflection()">儲存我的想法</button>
+            <button type="button" class="btn-secondary" id="reset-reflection-btn" onclick="resetReflection(this)">清除紀錄</button>
+            <span class="save-status-msg" id="save-status-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Collapsible Social Post Full Text + 20 Hashtags -->
+    <section class="section-block">
+      <div class="wrap">
+        <details class="social-drawer">
+          <summary>展開查看 Facebook 粉絲專頁完整衛教貼文與 20 組繁體中文 Hashtags（可一鍵複製）</summary>
+          <div class="social-post-box">
+            <div class="triage-actions-row">
+              <button type="button" class="btn-primary" onclick="copyFacebookPost(this)">複製完整貼文與 Hashtags</button>
+              <span class="save-status-msg" id="copy-status-msg" aria-live="polite"></span>
+            </div>
+            <pre class="social-post-pre" id="facebook-post-text"></pre>
+            <div class="hashtag-cloud" id="hashtag-cloud" aria-label="20 個相關主題標籤"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 8: Verified Evidence References -->
+    <section class="section-block">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="kicker">實證醫學參考文獻</span>
+          <h2>本文醫學論述之可靠臨床指引來源</h2>
+          <p>
+            本篇衛教內容依據國際權威癌症與感染醫學機構公開指引編寫，區分已確立的臨床安全原則與個別診斷評估；實際診療仍應以主治醫師現場判斷為準。
+          </p>
+        </div>
+
+        <ul class="ref-list">
+          <li class="ref-item">
+            <span class="ref-org">National Cancer Institute（NCI）｜cancer.gov</span>
+            <span class="ref-title">Urinary and Bladder Problems — Side Effects of Cancer Treatment（2024）</span>
+            <span class="ref-note">說明化學治療與部分癌症療程可能引發膀胱刺激、血尿、排尿疼痛或出血性膀胱炎，以及何時應主動聯繫醫療團隊進行尿液與臨床檢查。</span>
+          </li>
+          <li class="ref-item">
+            <span class="ref-org">American Cancer Society（ACS）｜cancer.org</span>
+            <span class="ref-title">Infections in People with Cancer &amp; Watching for Signs of Infection（2024）</span>
+            <span class="ref-note">說明化療造成免疫防線下降時，感染可能進展迅速且症狀未必典型，強調不可等到下一次預定門診才回報新症狀。</span>
+          </li>
+          <li class="ref-item">
+            <span class="ref-org">Centers for Disease Control and Prevention（CDC）｜cdc.gov</span>
+            <span class="ref-title">Preventing Infections in Cancer Patients: Know the Signs and Symptoms of an Infection（2024）</span>
+            <span class="ref-note">列出癌症治療期間須立即就醫之重要感染警訊，包含發燒達攝氏 38°C、畏寒、寒顫、排尿疼痛、側腹痛與意識改變等。</span>
+          </li>
+          <li class="ref-item">
+            <span class="ref-org">Infectious Diseases Society of America（IDSA）｜idsociety.org</span>
+            <span class="ref-title">Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer（Freifeld et al., Clinical Infectious Diseases, 2011）</span>
+            <span class="ref-note">確立癌症化療患者出現發燒警戒標準（≥ 38.0°C–38.3°C）或疑似感染症狀時，需進行緊急評估以降低併發症風險的臨床架構。</span>
+          </li>
+          <li class="ref-item">
+            <span class="ref-org">European Society for Medical Oncology（ESMO）｜esmo.org</span>
+            <span class="ref-title">Management of Febrile Neutropenia: ESMO Clinical Practice Guidelines（Klastersky et al., Annals of Oncology, 2016）</span>
+            <span class="ref-note">支持化療期間出現新發症狀與感染風險時，應即時由專業腫瘤照護體系評估風險並調整後續治療排程之原則。</span>
+          </li>
+        </ul>
+
+        <footer class="page-footer">
+          註：本故事主角「阿美」為化名，情節經去識別化改編處理，僅作公共衛生教育與醫病溝通示範用途，不代表特定真實個案之完整病歷或診斷結果。若有身體不適，請務必聯絡您的主治醫療團隊或前往醫療機構由醫師親自評估。
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ═══ [1] Scrollytelling Beats ═══
+    const STEPS = [
+      {
+        badge: `步驟 1 / 5・療程新調整`,
+        status: `info`,
+        readoutLabel: `原定追蹤基準`,
+        readoutText: `療程剛調整時，門診通常依據當下穩定的狀況，預先排定下一次兩個月後的追蹤日期。`,
+        title: `剛調整新的肺癌化療方案`,
+        body: `
+          <p>阿美（化名）正在接受肺癌化學治療。前陣子回診時，腫瘤科醫師評估她的病況與各項數值後，將治療調整為新的化療方案，並幫她預約好兩個月後的例行追蹤門診。</p>
+          <p>離院前，阿美仔細把掛號單收進皮夾裡，心想著：「太好了，接下來兩個月照著計畫走，時間到再回來找醫師就好。」</p>
+        `
+      },
+      {
+        badge: `步驟 2 / 5・出現新症狀`,
+        status: `warn`,
+        readoutLabel: `臨床訊號改變`,
+        readoutText: `更換方案後新出現「血尿」與「排尿疼痛」，代表身體出現了上一次門診時並不存在的變化。`,
+        title: `上廁所時的警訊：血尿與排尿疼痛`,
+        body: `
+          <p>沒想到更換治療方案後不久，阿美開始覺得排尿時一陣刺痛，低頭一看，尿液裡還帶著明顯的血色。</p>
+          <p>她心裡一下子湧上好多疑問：是喝水太少引發泌尿道感染了嗎？還是新的化療藥物引起的副作用？越想越不放心，阿美決定先到急診尋求協助。</p>
+        `
+      },
+      {
+        badge: `步驟 3 / 5・急診後的困惑`,
+        status: `alert`,
+        readoutLabel: `常見認知落差`,
+        readoutText: `急診初步處置能緩解當下危機，但距離兩個月後的原定門診仍有漫長空窗，不能把預約日當成等待期限。`,
+        title: `急診穩定後，那個讓醫師微笑又心疼的問題`,
+        body: `
+          <p>急診醫師經過詳細評估與適當處置後，開立了藥物緩解她當下的不適，並叮囑她近期務必回到原本的腫瘤科門診讓主治團隊追蹤。</p>
+          <p>阿美拿著藥袋，眉頭微微皺了起來，一臉疑惑地問醫師：</p>
+          <div class="dialogue-box">
+            <span class="dialogue-speaker">阿美（化名）</span>
+            「醫師，可是我兩個月後就已經掛好門診了，還需要再提早掛號嗎？」
+          </div>
+          <p>在日常生活的經驗裡，我們常覺得「既然已經有預約了，乖乖等那天就好」。但在癌症治療裡，這張預約單的意義卻完全不同。</p>
+        `
+      },
+      {
+        badge: `步驟 4 / 5・醫病溫暖對話`,
+        status: `ok`,
+        readoutLabel: `醫療計畫校準`,
+        readoutText: `掛號時間是根據「過去的穩定狀況」安排的；出現新症狀時，應由腫瘤團隊重新決定何時需要再見面。`,
+        title: `掛號日期，不是身體出狀況時的「等待期限」`,
+        body: `
+          <p>聽見阿美的擔心，醫師放慢語速，語氣溫和卻堅定地向她解釋：</p>
+          <div class="dialogue-box">
+            <span class="dialogue-speaker">急診醫師</span>
+            「阿美，原本兩個月後的回診時間，是醫師依照妳當時穩定的身體狀況安排的。但現在出現了新的症狀，尤其妳正在接受化學治療，我們就需要重新評估。原本排好的時間，不一定還適合現在的情況。」
+          </div>
+          <p>醫師接著輕輕補上一句提醒：「如果身體狀況改變，回診時間也可能需要跟著調整。不是有掛號就一定要等到那一天，而是要依照現在的身體狀況，決定什麼時候需要再看醫師。」</p>
+        `
+      },
+      {
+        badge: `步驟 5 / 5・核心觀念定錨`,
+        status: `ok`,
+        readoutLabel: `安全照護原則`,
+        readoutText: `主動聯繫原治療團隊、銜接急診與門診資訊，才能確保後續化療與整體健康的安全。`,
+        title: `讓醫療計畫跟著妳的身體一起調整`,
+        body: `
+          <p>阿美聽完後終於鬆了一口氣，點點頭說：「原來不是一定要硬等到那一天，我還以為提早聯絡醫院會打擾到醫師。」</p>
+          <p>記住這個最重要的原則：<strong>門診預約是依據當時的病情安排，但身體狀況改變時，醫療計畫也需要跟著調整。</strong>接下來，讓我們用實證醫學的角度，一起看懂醫師真正擔心的是什麼。</p>
+        `
+      }
+    ];
+
+    // ═══ [2] Differential Causes Data ═══
+    const CAUSES = [
+      {
+        title: `1. 泌尿道感染（Urinary Tract Infection）`,
+        status: `alert`,
+        badge: `化療期間需高度警戒`,
+        mechanism: `化學治療可能影響免疫防禦力，讓細菌更容易沿尿道進入膀胱甚至上行至腎臟。一般人發生泌尿道感染通常會發燒或明顯頻尿，但化療病人的發炎反應可能較不明顯，或惡化速度較快。`,
+        eval: `醫師會檢視尿液常規檢查、尿液培養，並搭配白血球與發炎指標，評估是否需要使用或調整抗生素療程。`,
+        note: `即使急診已開立初步藥物，仍需追蹤培養結果是否對症，並確認感染完全緩解後再安排後續化療。`
+      },
+      {
+        title: `2. 化療相關膀胱刺激或出血性膀胱炎`,
+        status: `warn`,
+        badge: `需核對實際用藥方案`,
+        mechanism: `部分抗癌藥物或其在體內產生的代謝物，經由腎臟排入膀胱停留時，可能刺激或傷害膀胱內壁黏膜，引起化學性發炎、排尿灼熱感與血尿。`,
+        eval: `原腫瘤科團隊最清楚病人這次新調整的具體化療配方與劑量，能判斷症狀與該藥物的關聯性。`,
+        note: `若確認與藥物膀胱刺激相關，腫瘤科醫師可能會評估加強水分補充、給予保護黏膜的支持性處置，或調整後續療程設計。`
+      },
+      {
+        title: `3. 血小板低下或凝血異常`,
+        status: `info`,
+        badge: `骨髓抑制常見關聯`,
+        mechanism: `許多化療藥物會暫時影響骨髓製造血小板的功能。當血小板數值偏低或凝血機能改變時，泌尿道黏膜即使只是輕微摩擦或發炎，也更容易出現肉眼可見的血尿。`,
+        eval: `需透過抽血檢查血球計數（包含血小板、白血球、血紅素）與凝血功能來客觀確認，無法僅靠肉眼觀察症狀推論。`,
+        note: `若合併血小板明顯低下，除了處理排尿出血，更關係到整體出血風險與下次化療能否如期安全進行。`
+      },
+      {
+        title: `4. 其他泌尿系統疾病`,
+        status: `info`,
+        badge: `非化療因素同樣可能發生`,
+        mechanism: `接受癌症治療期間，身體仍可能同時發生與化療無直接關係的狀況，例如泌尿道結石刮傷黏膜、攝護腺或膀胱原有結構問題等。`,
+        eval: `醫師會結合過去病史、身體理學檢查，必要時安排泌尿道影像檢查或照會泌尿專科共同釐清。`,
+        note: `正因原因多元，才更需要避免自行猜測「一定是哪一種」，而由原治療團隊整合急診紀錄做完整把關。`
+      }
+    ];
+
+    // ═══ [3] Scrollytelling Graphic Render ═══
+    function buildGraphic() {
+      // SVG structure is already mounted in the DOM; nothing extra to construct.
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+
+      const badgeEl = document.getElementById('graphic-badge');
+      const readoutEl = document.getElementById('graphic-readout');
+      const readoutLabel = document.getElementById('readout-label');
+      const readoutText = document.getElementById('readout-text');
+
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.setAttribute('data-status', s.status);
+      }
+      if (readoutEl) readoutEl.setAttribute('data-status', s.status);
+      if (readoutLabel) readoutLabel.textContent = s.readoutLabel;
+      if (readoutText) readoutText.textContent = s.readoutText;
+
+      const nodeSymptom = document.getElementById('svg-node-symptom');
+      const gapGroup = document.getElementById('svg-gap-group');
+      const adaptiveGroup = document.getElementById('svg-adaptive-group');
+      const nodeFollowup = document.getElementById('svg-node-followup');
+      const rangeBand = document.getElementById('svg-range-band');
+      const rangeLabel = document.getElementById('svg-range-label');
+      const staticLine = document.getElementById('svg-static-line');
+      const circleOrig = document.getElementById('svg-circle-original');
+      const tagOrig = document.getElementById('svg-tag-original');
+      const tagOrigTxt = document.getElementById('svg-tag-original-txt');
+
+      if (nodeSymptom) nodeSymptom.setAttribute('opacity', i >= 1 ? '1' : '0');
+      if (gapGroup) gapGroup.setAttribute('opacity', i === 2 ? '1' : '0');
+      if (adaptiveGroup) adaptiveGroup.setAttribute('opacity', i >= 3 ? '1' : '0');
+      if (nodeFollowup) nodeFollowup.setAttribute('opacity', i >= 3 ? '1' : '0');
+      if (rangeBand) rangeBand.setAttribute('fill-opacity', i === 4 ? '0.12' : '0');
+      if (rangeLabel) rangeLabel.setAttribute('opacity', i === 4 ? '1' : '0');
+
+      if (staticLine) {
+        if (i >= 3) {
+          staticLine.setAttribute('stroke', 'var(--data-context)');
+          staticLine.setAttribute('stroke-dasharray', '6 5');
+        } else {
+          staticLine.setAttribute('stroke', 'var(--primary)');
+          staticLine.removeAttribute('stroke-dasharray');
+        }
+      }
+
+      if (circleOrig && tagOrig && tagOrigTxt) {
+        if (i >= 3) {
+          circleOrig.setAttribute('fill', 'var(--data-context)');
+          tagOrig.setAttribute('fill', 'var(--surface-container-low)');
+          tagOrigTxt.setAttribute('fill', 'var(--on-surface-variant)');
+        } else {
+          circleOrig.setAttribute('fill', 'var(--primary)');
+          tagOrig.setAttribute('fill', 'var(--primary-container)');
+          tagOrigTxt.setAttribute('fill', 'var(--on-primary-container)');
+        }
+      }
+    }
+
+    // ═══ Differential Cause Explorer Handler ═══
+    function selectCause(idx) {
+      const c = CAUSES[idx];
+      if (!c) return;
+
+      for (let k = 0; k < CAUSES.length; k++) {
+        const btn = document.getElementById(`tab-cause-${k}`);
+        if (btn) btn.setAttribute('aria-selected', k === idx ? 'true' : 'false');
+      }
+
+      const panel = document.getElementById('cause-detail-panel');
+      if (!panel) return;
+      panel.setAttribute('aria-labelledby', `tab-cause-${idx}`);
+      panel.innerHTML = `
+        <div>
+          <span class="chip" data-status="${c.status}">${c.badge}</span>
+          <h3 style="margin-top: var(--space-sm);">${c.title}</h3>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-item-title">可能的臨床機制</div>
+            <p style="margin: 0; line-height: 1.68;">${c.mechanism}</p>
+          </div>
+          <div>
+            <div class="detail-item-title">醫療團隊如何判斷</div>
+            <p style="margin: 0; line-height: 1.68;">${c.eval}</p>
+          </div>
+          <div>
+            <div class="detail-item-title">為什麼仍需原治療團隊追蹤</div>
+            <p style="margin: 0; line-height: 1.68;">${c.note}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ═══ Interactive Red-Flag Triage Checklist ═══
+    function updateTriage() {
+      const redFlagIds = [
+        'flag-fever',
+        'flag-chills',
+        'flag-hematuria',
+        'flag-flank',
+        'flag-urine-low',
+        'flag-neuro'
+      ];
+      let redCount = 0;
+      redFlagIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.checked) redCount++;
+      });
+      const mildEl = document.getElementById('flag-mild');
+      const hasMild = !!(mildEl && mildEl.checked);
+
+      const panel = document.getElementById('triage-result-panel');
+      if (!panel) return;
+
+      if (redCount > 0) {
+        panel.setAttribute('data-status', 'alert');
+        panel.innerHTML = `
+          <span class="chip" data-status="alert">高度警訊：請立即就醫評估（已勾選 ${redCount} 項）</span>
+          <h3 class="triage-result-title">請勿等待原定門診日期，立即聯絡治療團隊或前往急診</h3>
+          <p style="margin: 0; line-height: 1.68;">
+            您勾選了化療期間的重要警示症狀。由於免疫功能可能較低且感染變化快速，請立即撥打原治療醫院提供的緊急聯絡電話，或直接前往急診就醫，並主動告知醫護人員「目前正在接受肺癌化學治療」與最近一次化療時間。
+          </p>
+          <div class="status-card" data-status="alert">
+            <span class="status-card-label">就醫後關鍵提醒</span>
+            <span class="status-card-caption">急診處置穩定後，請務必再聯絡原腫瘤科團隊確認後續追蹤時間與療程安排。</span>
+          </div>
+        `;
+      } else if (hasMild) {
+        panel.setAttribute('data-status', 'info');
+        panel.innerHTML = `
+          <span class="chip" data-status="info">新症狀變化：建議主動聯繫確認</span>
+          <h3 class="triage-result-title">先聯絡原治療團隊（個管師或門診），確認是否提前回診</h3>
+          <p style="margin: 0; line-height: 1.68;">
+            雖然目前沒有緊急急診警訊，但既然出現了與上次看診時不同的新不適，就代表需要重新評估追蹤節奏。這不代表每位病人都必須馬上自己重掛號，建議先致電原治療團隊說明症狀與用藥時間，由專業團隊建議最適合的處置與回診方式。
+          </p>
+          <div class="status-card" data-status="info">
+            <span class="status-card-label">持續觀察</span>
+            <span class="status-card-caption">若觀察期間出現發燒 ≥ 38°C、畏寒或血尿加劇，請立刻改為急診評估。</span>
+          </div>
+        `;
+      } else {
+        panel.setAttribute('data-status', 'ok');
+        panel.innerHTML = `
+          <span class="chip" data-status="ok">互動檢核指南・尚未勾選症狀</span>
+          <h3 class="triage-result-title">勾選左側症狀，立即檢視化療期間的對應行動原則</h3>
+          <p style="margin: 0; line-height: 1.68;">
+            在癌症治療期間，記住醫療團隊提供的「發燒警戒標準」與緊急聯絡電話，是最實用的自我保護準備。若目前身體穩定，照原定計畫定期追蹤即可；一旦出現新變化，隨時調整就是最好的照顧。
+          </p>
+          <div class="status-card" data-status="ok">
+            <span class="status-card-label">專業聲明</span>
+            <span class="status-card-caption">本檢核表僅供健康識能衛教參考，無法取代現場醫師之專業診斷。</span>
+          </div>
+        `;
+      }
+    }
+
+    // ═══ State Persistence & Interactive Poll ═══
+    let currentPollChoice = null;
+
+    function selectPoll(idx) {
+      currentPollChoice = idx;
+      for (let k = 0; k < 3; k++) {
+        const btn = document.getElementById(`poll-opt-${k}`);
+        const tag = document.getElementById(`poll-tag-${k}`);
+        const active = k === idx;
+        if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (tag) tag.style.display = active ? 'inline-flex' : 'none';
+      }
+      persistState();
+    }
+
+    async function persistState() {
+      const noteEl = document.getElementById('reflection-note');
+      const payload = {
+        pollChoice: currentPollChoice,
+        reflectionNote: noteEl ? noteEl.value.trim() : ``
+      };
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {
+          // Graceful fallback if host rejects state
+        }
+      }
+    }
+
+    async function saveReflection() {
+      await persistState();
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl) {
+        msgEl.textContent = `已為您儲存本次的想法與就醫備忘。`;
+      }
+    }
+
+    async function resetReflection(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認清除`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `清除紀錄`;
+      }
+      currentPollChoice = null;
+      for (let k = 0; k < 3; k++) {
+        const b = document.getElementById(`poll-opt-${k}`);
+        const t = document.getElementById(`poll-tag-${k}`);
+        if (b) b.setAttribute('aria-pressed', 'false');
+        if (t) t.style.display = 'none';
+      }
+      const noteEl = document.getElementById('reflection-note');
+      if (noteEl) noteEl.value = ``;
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl) msgEl.textContent = `已清除本機紀錄。`;
+      await persistState();
+    }
+
+    // ═══ Facebook Post Copy Drawer Content ═══
+    const HASHTAGS = [
+      `#肺癌`, `#癌症治療`, `#化學治療`, `#血尿`, `#泌尿道感染`,
+      `#癌症照護`, `#病人安全`, `#就醫警訊`, `#門診追蹤`, `#醫病溝通`,
+      `#健康識能`, `#公共衛生教育`, `#化療副作用`, `#腫瘤科門診`, `#急診醫學`,
+      `#發燒警訊`, `#自我照顧`, `#動態醫療計畫`, `#抗癌路上不孤單`, `#吉米廠醫說故事`
+    ];
+
+    const FB_ARTICLE_TEXT = `明明兩個月後已經掛號了，為什麼還要提前回診？🏥
+
+（註：本文主角阿美為化名，故事經去識別化處理，為公共衛生教育情境改編。）
+
+阿美是一位正在接受肺癌化學治療的姊姊。前陣子回診時，醫師依照她當時穩定的病況，幫她調整為新的化療方案，也預約好了兩個月後的門診追蹤。
+
+沒想到剛換新療程不久，阿美上廁所時突然出現「血尿」和「排尿疼痛」。她心想：會不會是泌尿道感染？還是新的化療藥在作怪？越想越不安，她決定先到急診求助。
+
+急診醫師評估並給予適當的初步處置與藥物後，溫柔地提醒她：「阿美，近期還是要回原本的腫瘤科門診追蹤喔。」
+
+阿美拿著藥袋，皺著眉頭問了一個好多病人都曾困惑過的問題：
+「醫師，可是我兩個月後就已經掛好門診了，還需要再提早掛號嗎？」
+
+急診醫師笑著耐心向她解釋：
+「阿美，原本的回診時間，是依照妳當時的身體狀況安排的。但現在出現新的症狀，尤其妳正在接受化學治療，我們就需要重新評估。原本排好的時間，不一定還適合現在的情況。」
+
+醫師接著提醒她一句很重要的話：
+「如果身體狀況改變，回診時間也可能需要調整。不是有掛號就一定要等到那一天，而是要依照現在的身體狀況，決定什麼時候需要再看醫師。」
+
+🩺 掛號日期，不是身體出狀況時的「等待期限」
+
+從醫學角度來看，化療期間出現血尿與排尿疼痛，背後可能有幾種常見原因：
+1. 泌尿道感染
+2. 化療相關的膀胱刺激或出血性膀胱炎
+3. 血小板低下或凝血功能異常
+4. 其他泌尿系統疾病（如結石或原有構造問題）
+
+必須特別提醒：並非所有血尿都是泌尿道感染，也並非所有症狀都一定由化療造成。確切原因需要由醫師結合實際用藥、症狀變化、身體檢查及檢驗結果來綜合判斷；急診的初步處置能穩定當下，但不一定能取代原腫瘤科的後續專科評估。
+
+⚠️ 為什麼化療病人出現新症狀要特別小心？
+因為化療可能使免疫功能暫時下降，一旦發生感染，惡化速度可能比一般人更快；甚至部分病人即使發生嚴重感染，也不一定會出現典型症狀。此外，新症狀也會影響下一次化療的安全性與療程安排。
+
+🚨 出現這些警訊，請立即聯絡治療團隊或前往急診（不要等原定門診）：
+• 發燒達攝氏 38°C（或符合治療團隊提供的發燒警戒標準）
+• 畏寒、寒顫或突然明顯虛弱
+• 持續或加劇的血尿、出現血塊或排尿困難
+• 腰痛或側腹痛
+• 尿量明顯減少
+• 意識改變或其他可能代表嚴重感染的症狀
+
+💡 已經預約門診了，該怎麼做最好？
+這並不是要求所有病人都盲目重新搶掛號，而是建議先主動聯絡原治療團隊（例如個管師或門診護理站），說明目前出現的新症狀與急診處理情形，讓醫療團隊為您重新檢視檢驗報告、用藥與後續療程，確認最適合的追蹤方式與時間。
+
+❤️ 醫療計畫不是一張不能修改的時間表，而是需要隨著身體狀況不斷調整的照護安排。
+請不要因為提前聯繫醫院，就覺得自己「小題大作」。在抗癌的路上，敏銳察覺身體發出的警訊並主動尋求協助，正是保護自己最溫柔也最堅定的方式。醫療團隊，永遠是陪著您一起因應變化的夥伴。
+
+💬 互動時間：
+如果你已經預約兩個月後回診，但今天突然出現新的身體不適，你會選擇等到原定日期，還是先聯絡醫療團隊呢？歡迎在留言區分享你的想法（為保護隱私，請勿公開個人敏感醫療資訊喔）！`;
+
+    function buildSocialPostSection() {
+      const preEl = document.getElementById('facebook-post-text');
+      const cloudEl = document.getElementById('hashtag-cloud');
+      if (preEl) {
+        preEl.textContent = `${FB_ARTICLE_TEXT}\n\n${HASHTAGS.join(' ')}`;
+      }
+      if (cloudEl) {
+        cloudEl.innerHTML = HASHTAGS.map((tag) => `<span class="hashtag-pill">${tag}</span>`).join('');
+      }
+    }
+
+    function copyFacebookPost(btn) {
+      const fullText = `${FB_ARTICLE_TEXT}\n\n${HASHTAGS.join(' ')}`;
+      const msgEl = document.getElementById('copy-status-msg');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(fullText).then(() => {
+          if (msgEl) msgEl.textContent = `已複製完整貼文與 20 個 Hashtags！`;
+        }).catch(() => {
+          if (msgEl) msgEl.textContent = `瀏覽器限制自動複製，請直接全選下方文字框複製。`;
+        });
+      } else {
+        if (msgEl) msgEl.textContent = `請直接選取下方文字框內容進行複製。`;
+      }
+    }
+
+    // ═══ ENGINE — Scrollama with IntersectionObserver Fallback ═══
+    const stepsEl = document.getElementById('steps');
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}"><div class="step-card">` +
+          `<div class="step-idx">故事章節 ${i + 1} / ${STEPS.length}</div>` +
+          `<h3>${s.title}</h3>${s.body}</div></div>`);
+      });
+    }
+
+    buildGraphic();
+    renderGraphic(0);
+    selectCause(0);
+    updateTriage();
+    buildSocialPostSection();
+
+    const nodes = document.querySelectorAll('.scrolly .step');
+    function activate(i) {
+      if (!nodes.length || !nodes[i]) return;
+      nodes.forEach((n) => n.classList.remove('is-active'));
+      nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    if (nodes.length) activate(0);
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: '.scrolly .step', offset: 0.55 }).onStepEnter(({ index }) => activate(index));
+      window.addEventListener('resize', sc.resize);
+    } else if (nodes.length) {
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (e.isIntersecting) activate(+e.target.dataset.step);
+        });
+      }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+      nodes.forEach((n) => io.observe(n));
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    // Load persisted state & notify host ready
+    (async function initAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const state = await window.notebookAppApi.getAppState();
+          if (state) {
+            if (typeof state.pollChoice === 'number' && state.pollChoice >= 0 && state.pollChoice <= 2) {
+              selectPoll(state.pollChoice);
+            }
+            const noteEl = document.getElementById('reflection-note');
+            if (noteEl && typeof state.reflectionNote === 'string') {
+              noteEl.value = state.reflectionNote;
+            }
+          }
+        } catch (err) {
+          // Ignore state load error
+        }
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
