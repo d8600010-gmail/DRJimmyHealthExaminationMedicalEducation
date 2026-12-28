@@ -1,1 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股票市場基礎知識</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #2d3748;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --success: #276749;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #bee3f8;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+    }
+
+    ul, ol {
+      margin: 0.6rem 0 1rem 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: #ebf8ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .highlight {
+      background: #ebf8ff;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .risk-box {
+      background: #fff5f5;
+      border-left: 4px solid #c53030;
+      padding: 0.9rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tip-box {
+      background: #f0fff4;
+      border-left: 4px solid var(--success);
+      padding: 0.9rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    strong {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      section { padding: 1.25rem 1rem; }
+      table { font-size: 0.88rem; }
+      th, td { padding: 0.55rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>股票市場基礎知識</h1>
+      <p class="subtitle">適合初學者的完整入門整理</p>
+    </header>
+
+    <section>
+      <h2>一、什麼是股票？</h2>
+      <p>股票是公司發行的<strong>所有權憑證</strong>。</p>
+      <p>你買進某家公司的股票，就等於成為該公司的「小股東」，擁有該公司的一部分所有權。</p>
+      <ul>
+        <li><strong>股票的價值來源</strong>：公司未來能賺多少錢、成長潛力、資產價值，以及市場對它的期待。</li>
+        <li><strong>股價波動原因</strong>：業績、消息、利率、景氣、投資人情緒等。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>二、股票市場是什麼？</h2>
+      <p>股票市場是<strong>買賣股票的地方</strong>，主要分成兩種：</p>
+      <ol>
+        <li>
+          <strong>一級市場（發行市場）</strong><br>
+          公司第一次把股票賣給投資人（例如 IPO 上市），公司拿到資金。
+        </li>
+        <li>
+          <strong>二級市場（交易市場）</strong><br>
+          投資人彼此買賣已經發行的股票（台股的證交所、櫃買中心就是二級市場）。
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>三、常見基本名詞</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>名詞</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>股價</strong></td>
+            <td>一股股票的價格</td>
+          </tr>
+          <tr>
+            <td><strong>市值</strong></td>
+            <td>股價 × 總股數（公司整體價值）</td>
+          </tr>
+          <tr>
+            <td><strong>本益比（P/E）</strong></td>
+            <td>股價 ÷ 每股盈餘，衡量股價是否昂貴</td>
+          </tr>
+          <tr>
+            <td><strong>股利率</strong></td>
+            <td>現金股利 ÷ 股價，衡量現金回報</td>
+          </tr>
+          <tr>
+            <td><strong>成交量</strong></td>
+            <td>當天買賣的股票數量，反映熱度</td>
+          </tr>
+          <tr>
+            <td><strong>漲跌停</strong></td>
+            <td>台股單日最大漲跌幅限制（目前多數為 ±10%）</td>
+          </tr>
+          <tr>
+            <td><strong>除權息</strong></td>
+            <td>公司發放股利或配股後，股價會向下調整的機制</td>
+          </tr>
+          <tr>
+            <td><strong>融資／融券</strong></td>
+            <td>借錢買股票（融資）、借股票賣出（融券）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>四、股票怎麼賺錢？</h2>
+      <p>主要有兩種方式：</p>
+      <ol>
+        <li>
+          <strong>資本利得（價差）</strong><br>
+          低買高賣，賺取股價上漲的差額。
+        </li>
+        <li>
+          <strong>股利收益</strong>
+          <ul>
+            <li><strong>現金股利</strong>：公司把獲利以現金發放給股東</li>
+            <li><strong>股票股利（配股）</strong>：用股票形式發放</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="highlight">
+        長期投資通常同時追求「價差＋股利」。
+      </div>
+    </section>
+
+    <section>
+      <h2>五、兩大分析方法</h2>
+
+      <h3>1. 基本面分析（Fundamental Analysis）</h3>
+      <p>研究「公司本身值不值得投資」：</p>
+      <ul>
+        <li>營收、獲利是否成長</li>
+        <li>毛利率、營業利益率</li>
+        <li>負債比率</li>
+        <li>產業前景</li>
+        <li>本益比、股利率是否合理</li>
+        <li>公司治理與經營團隊</li>
+      </ul>
+      <p>適合<strong>中長期投資</strong>。</p>
+
+      <h3>2. 技術面分析（Technical Analysis）</h3>
+      <p>研究「股價走勢與市場情緒」：</p>
+      <ul>
+        <li>K線圖</li>
+        <li>移動平均線（MA）</li>
+        <li>成交量</li>
+        <li>支撐與壓力</li>
+        <li>各種技術指標（KD、MACD、RSI 等）</li>
+      </ul>
+      <p>適合<strong>短中期進出</strong>。</p>
+
+      <div class="tip-box">
+        多數人會兩者搭配使用。
+      </div>
+    </section>
+
+    <section>
+      <h2>六、台股基本運作方式（以台灣為例）</h2>
+      <ul>
+        <li><strong>交易時間</strong>：週一至週五 09:00–13:30（一般交易）</li>
+        <li><strong>最小交易單位</strong>：1張 = 1,000股（也可買零股）</li>
+        <li><strong>交易方式</strong>：透過證券戶下單（券商 APP 或營業員）</li>
+        <li><strong>結算</strong>：目前為 T+2（成交後第二個營業日交割）</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>七、重要風險觀念</h2>
+      <div class="risk-box">
+        <ol>
+          <li><strong>股價可能大跌</strong>，甚至長期套牢。</li>
+          <li><strong>市場有系統性風險</strong>（景氣、利率、地緣政治）。</li>
+          <li><strong>個股有經營風險</strong>（公司獲利衰退、財務問題）。</li>
+          <li><strong>情緒風險</strong>：追高殺低是多數人虧錢的主因。</li>
+          <li><strong>槓桿風險</strong>：融資融券會放大虧損。</li>
+        </ol>
+      </div>
+      <p><strong>核心原則</strong>：只投資自己理解的公司，並控制部位大小。</p>
+    </section>
+
+    <section>
+      <h2>八、新手常見建議</h2>
+      <ul>
+        <li>先建立「緊急預備金」，再用閒錢投資。</li>
+        <li>分散投資，不要把錢押在單一股票。</li>
+        <li>長期持有優質公司，通常勝率較高。</li>
+        <li>定期檢視持股，但避免頻繁進出。</li>
+        <li>持續學習財務報表與產業知識。</li>
+        <li>不要聽信「明牌」或保證獲利的說法。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>九、簡單投資流程</h2>
+      <ol>
+        <li>開立證券帳戶（身分證＋銀行帳戶）</li>
+        <li>匯入資金</li>
+        <li>研究公司／產業</li>
+        <li>下單買進</li>
+        <li>長期追蹤或依計畫賣出</li>
+        <li>記錄與檢討</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>本頁內容僅供教育與參考用途，不構成任何投資建議。</p>
+    </footer>
+  </div>
+</body>
+</html>
