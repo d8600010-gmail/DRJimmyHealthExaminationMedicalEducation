@@ -161,6 +161,8 @@
     .smoking-link-btn:hover { background: var(--accent-amber-light); }
     footer { border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; font-size: 0.82em; color: var(--muted); letter-spacing: 0.03em; }
     footer .footer-brand { font-family: "DM Serif Display", serif; font-style: italic; color: var(--ink-soft); font-size: 1.1em; }
+    footer .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    footer .footer-links a { color: inherit; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
     .card { animation: fadeUp 0.55s ease both; }
     .card:nth-child(1) { animation-delay: 0.05s; } .card:nth-child(2) { animation-delay: 0.15s; }
@@ -740,6 +742,10 @@
 <footer>
   <div class="footer-brand">Dr. Jimmy 診間故事集</div>
   <div style="margin-top:6px">© 2026 · 用醫學說故事 · 內容僅供衛教參考,不替代個人醫療建議</div>
+  <nav class="footer-links" aria-label="相關連結">
+    <a href="https://d8600010-stmail.github.io/InnerKidWorld/" target="_blank" rel="noopener noreferrer">內在小孩世界 ↗</a>
+    <a href="https://github.com/d8600010_stmail" target="_blank" rel="noopener noreferrer">@d8600010_stmail ↗</a>
+  </nav>
 </footer>
 <script>
   function toggleCard(id, cardEl) {
