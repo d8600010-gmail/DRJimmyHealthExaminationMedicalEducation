@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>不是你懶，是身體還在遠古草原找路｜一堂給體育大學研究生的演化醫學課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --rounded-pill: 999px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.5vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.15vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline-rule);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-md);
+      max-width: 44ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hl-term {
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--primary-container) 35%, transparent) 62%);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+    .hl-petrol {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Executive Index Strip */
+    .exec-index {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .exec-index-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .exec-index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .exec-index-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+    .exec-index-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .figure-card-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Sections */
+    .lecture-section {
+      padding-top: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 56ch;
+      line-height: 1.45;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Controls: Buttons, Segmented Toggles, Sliders */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-choice:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-choice[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    /* Tag chips */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .tag-chip-petrol {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip-alert {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Interactive Night Scene Diagnostic Card (Hero Right) */
+    .diagnostic-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .era-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .era-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .era-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--on-surface) 10%, transparent);
+    }
+    .system-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .system-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .system-row:hover {
+      background: var(--surface-container);
+    }
+    .system-row[aria-selected="true"] {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .system-row-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+    .system-row-detail {
+      grid-column: 1 / -1;
+      font-size: 0.87rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Mechanism 1: Three exposed mismatch domains + interactive circadian lab */
+    .mismatch-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .mismatch-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mismatch-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mismatch-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .vs-box {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-rule);
+      font-size: 0.9rem;
+    }
+    .vs-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .vs-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Circadian & Light Simulator */
+    .sim-wrapper {
+      container-type: inline-size;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .control-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-item {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .control-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-hint {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-pill:hover {
+      background: var(--surface-container);
+    }
+    .toggle-pill[aria-pressed="true"] {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .toggle-indicator {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .toggle-pill[aria-pressed="true"] .toggle-indicator {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      width: 100%;
+      min-height: 250px;
+      position: relative;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Stat strip under charts */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-rule);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Mechanism 3: Factor Matrix */
+    .factor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .factor-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .factor-btn:hover {
+      background: var(--surface-container);
+    }
+    .factor-btn[aria-pressed="true"] {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .factor-detail-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* Environmental Design Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .meter-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Concept Check (Quiz) */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0 0 var(--space-md);
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt[data-state="correct"] {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt[data-state="wrong"] {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    /* References table / list */
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ref-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .ref-domain {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      margin-left: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-block,
+      .split-grid,
+      .split-grid-reverse,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .exec-index {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mismatch-trio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .exec-index {
+        grid-template-columns: 1fr;
+      }
+      .stat-strip {
+        grid-template-columns: 1fr;
+      }
+      .figure-card,
+      .diagnostic-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Dossier Bar & Hero -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SEMINAR BRIEFING</span>
+          <span class="dossier-meta">EVOLUTIONARY MEDICINE · 國立體育大學研究生課程導讀</span>
+        </div>
+        <span class="dossier-meta">6 篇同儕審查文獻基礎</span>
+      </div>
+
+      <div class="hero-block">
+        <div>
+          <h1 class="hero-title">不是你懶，是身體還在遠古草原找路</h1>
+          <p class="hero-standfirst">一堂給體育大學研究生的演化醫學課：當運動科學遇上現代作息，為什麼我們的身體像一支「說明書失傳的舊手機」？</p>
+          <div class="prose">
+            <p>晚上十點，你剛結束訓練，手上拿著微糖珍奶，眼睛盯著螢幕，肩頸像被誰偷偷打了結。你突然想：明明我學的是運動科學，怎麼身體還是這麼容易疲勞、發炎、睡不好？</p>
+            <p>其實，這不是你的意志力有問題，而是<span class="hl-term">現代環境跑得太快，演化來不及幫我們更新系統</span>（Corbett et al., 2018）。很多現代健康風險，並不是「身體壞了」，而是我們正拿著數十萬年前編寫的生理驅動程式，試圖運行二十一世紀的全新硬體。</p>
+          </div>
+        </div>
+
+        <!-- Interactive Diagnostic: Old OS vs Modern Hardware -->
+        <aside class="diagnostic-panel" aria-label="演化版本相容性互動診斷">
+          <div class="figure-card-header">
+            <div>
+              <h2 class="figure-card-title">生理系統「版本相容性」即時對照</h2>
+              <div class="figure-card-sub">切換環境模式並點選生理系統，檢視同一套基因在不同環境的表現</div>
+            </div>
+            <span class="tag-chip" id="diag-era-badge">現代深夜場景</span>
+          </div>
+
+          <div class="era-switch" role="group" aria-label="環境時代切換">
+            <button type="button" class="era-btn" id="btn-era-savanna" aria-pressed="false" onclick="setEraMode('savanna')">
+              數十萬年演化環境
+            </button>
+            <button type="button" class="era-btn" id="btn-era-modern" aria-pressed="true" onclick="setEraMode('modern')">
+              晚上十點研究生日常
+            </button>
+          </div>
+
+          <div class="system-list" role="listbox" aria-label="選擇生理系統">
+            <button type="button" class="system-row" id="sys-btn-metabolic" aria-selected="true" onclick="selectSystem('metabolic')">
+              <span class="system-row-title">01 飢餓與飽足系統</span>
+              <span class="tag-chip tag-chip-alert" id="sys-tag-metabolic">熱量過剩失配</span>
+              <span class="system-row-detail" id="sys-desc-metabolic">全天候高熱量飲品可得加上活動量下降，使原本「多存一點能量」的保護傾向推向代謝症候群風險。</span>
+            </button>
+            <button type="button" class="system-row" id="sys-btn-circadian" aria-selected="false" onclick="selectSystem('circadian')">
+              <span class="system-row-title">02 晝夜節律與睡眠系統</span>
+              <span class="tag-chip tag-chip-alert" id="sys-tag-circadian">光溫線索混亂</span>
+              <span class="system-row-detail" id="sys-desc-circadian">室內生活、夜間螢幕藍光與恆溫空調，讓生理時鐘失去日出日落與溫差線索。</span>
+            </button>
+            <button type="button" class="system-row" id="sys-btn-vision" aria-selected="false" onclick="selectSystem('vision')">
+              <span class="system-row-title">03 眼球生長與視覺系統</span>
+              <span class="tag-chip tag-chip-alert" id="sys-tag-vision">近距用眼錯配</span>
+              <span class="system-row-detail" id="sys-desc-vision">長時間室內近距離閱讀加上戶外自然強光減少，使眼球生長調節訊號出現錯配。</span>
+            </button>
+            <button type="button" class="system-row" id="sys-btn-immune" aria-selected="false" onclick="selectSystem('immune')">
+              <span class="system-row-title">04 發炎與壓力反應系統</span>
+              <span class="tag-chip tag-chip-alert" id="sys-tag-immune">慢性低度啟動</span>
+              <span class="system-row-detail" id="sys-desc-immune">原本用於應對急性感染與短期備戰的保護機制，在長期壓力下反覆低度啟動，轉為組織負擔。</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Executive Navigation Index -->
+      <nav class="exec-index" aria-label="課程章節索引">
+        <a href="#sec-01" class="exec-index-link">
+          <span class="index-num">01 CORE THESIS</span>
+          <span class="exec-index-title">環境換了，不是身體壞了</span>
+          <span class="exec-index-sub">釐清「演化失配」與常見復古迷思</span>
+        </a>
+        <a href="#sec-02" class="exec-index-link">
+          <span class="index-num">02 THREE MECHANISMS</span>
+          <span class="exec-index-title">三個關鍵致病機制</span>
+          <span class="exec-index-sub">失配、權衡取捨與過度保護</span>
+        </a>
+        <a href="#sec-03" class="exec-index-link">
+          <span class="index-num">03 ETHICS &amp; DESIGN</span>
+          <span class="exec-index-title">別把演化當作怪罪工具</span>
+          <span class="exec-index-sub">用演化知識設計現代訓練與生活環境</span>
+        </a>
+        <a href="#sec-04" class="exec-index-link">
+          <span class="index-num">04 CHECK &amp; SOURCES</span>
+          <span class="exec-index-title">觀念辨析與學術文獻</span>
+          <span class="exec-index-sub">即時自測與 6 篇核心論文索引</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Section 01: Core Thesis -->
+    <section id="sec-01" class="lecture-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">CORE THESIS · 核心結論</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">很多現代健康問題，不是「身體壞了」，而是「環境換了」</h2>
+      <p class="section-standfirst">演化醫學（Evolutionary Medicine）的起點，是把健康問題放回數十萬年的時間尺度中重新解讀。</p>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>演化醫學的核心概念是<span class="hl-term">「演化失配」（evolutionary mismatch）</span>：人類的代謝、免疫、睡眠與視覺調節系統，是在數十萬年的環境裡經過自然選擇慢慢形塑的；然而工業革命之後，飲食密度、身體活動量、光線節律、心理壓力與作息形態，在短短幾百年內劇烈翻轉。</p>
+          <p>過去在資源匱乏或高感染環境裡看似極為有用的適應機制，放到今天的全天候便利商店與人工照明環境中，反而可能成為慢性疾病的風險推手（Corbett et al., 2018；Lea et al., 2023）。</p>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <div class="aside-label">
+              <i data-lucide="alert-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>研究生必備釐清：不是浪漫復古</span>
+            </div>
+            <p style="margin:0; font-size:0.95rem; line-height:1.65;">談演化失配，<strong>不是「回到洞穴住」的浪漫想像，也不是說祖先就比較健康</strong>（遠古人類面對極高的傳染病、外傷與早夭風險）。它真正的比喻是一場基因與環境的<span class="hl-petrol">「版本不相容」</span>——舊版驅動程式，遇上了全新硬體。</p>
+          </div>
+        </div>
+
+        <!-- Visual: Evolutionary Timescale Disparity SVG -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <h3 class="figure-card-title">適應速度 vs. 環境變遷速度的結構性落差</h3>
+              <div class="figure-card-sub">概念尺度對照｜基因組更新需要世代累積，環境變遷卻發生在數個世代之內</div>
+            </div>
+          </div>
+          <div class="chart-box" style="min-height: 240px;">
+            <svg viewBox="0 0 600 240" role="img" aria-labelledby="svg-scale-title svg-scale-desc">
+              <title id="svg-scale-title">人類演化時間尺度與工業革命後環境劇變對照圖</title>
+              <desc id="svg-scale-desc">上方長條代表數十萬年漸進形塑的人類生理系統，末端極細的橘色標記代表工業革命後短短數百年的現代環境劇變。</desc>
+              <!-- Background bar: hundreds of thousands of years -->
+              <rect x="24" y="48" width="552" height="34" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <rect x="24" y="48" width="540" height="34" rx="4" fill="var(--data-1)"/>
+              <text x="36" y="70" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="600">數十萬年：代謝、免疫、晝夜節律與視覺系統的漸進形塑</text>
+
+              <!-- Modern sliver -->
+              <rect x="564" y="48" width="12" height="34" rx="2" fill="var(--data-2)"/>
+              <line x1="570" y1="88" x2="570" y2="128" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 3"/>
+              <circle cx="570" cy="48" r="5" fill="var(--data-2)"/>
+
+              <!-- Callout box for Modern Era -->
+              <rect x="210" y="128" width="366" height="86" rx="6" fill="var(--tertiary-soft)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="226" y="152" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12" font-weight="600">工業革命後：短短數百年</text>
+              <text x="226" y="174" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">高熱量飲食全天候可得 · 活動量下降 · 夜間藍光 · 恆溫室內</text>
+              <text x="226" y="196" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12.5">生物演化還來不及全面更新，舊機制與新環境產生系統性摩擦</text>
+
+              <!-- Timeline axis -->
+              <line x1="24" y1="24" x2="576" y2="24" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="24" y="17" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">數十萬年前（演化起點）</text>
+              <text x="576" y="17" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">今日</text>
+            </svg>
+          </div>
+          <div class="figure-card-sub" style="margin-top: var(--space-sm);">資料基礎：Corbett et al. (2018), Nature Reviews Genetics；Benton et al. (2021), Nature Reviews Genetics。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Three Key Mechanisms -->
+    <section id="sec-02" class="lecture-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">THREE MECHANISMS · 三個關鍵機制</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">三個關鍵機制，幫你理解「為什麼會生病」</h2>
+      <p class="section-standfirst">從運動代謝、睡眠節律、東亞近視率到慢性發炎，演化醫學透過「失配」、「權衡」與「過度保護」三把鑰匙拆解現代疾病風險。</p>
+
+      <!-- Mechanism 1: Evolutionary Mismatch (3 Concrete Domains Exposed) -->
+      <div style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="dossier-pill">機制 01</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">演化失配：草原身體，走進手搖飲與深夜螢幕</h3>
+        </div>
+
+        <div class="mismatch-trio">
+          <article class="mismatch-card">
+            <div class="mismatch-card-top">
+              <span class="index-num">CASE A · METABOLISM</span>
+              <span class="tag-chip tag-chip-petrol">飢餓與飽足</span>
+            </div>
+            <h3>高熱量可得 × 活動量下降</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">人類的飢餓與飽足系統，曾經幫助我們在食物供給不穩定時存活；但當高熱量食物全天候可得、日常活動量下降，原本「多存一點能量以備不時之需」的傾向，就可能推向肥胖、代謝症候群與第二型糖尿病（Corbett et al., 2018）。</p>
+            <div class="vs-box">
+              <div class="vs-row">
+                <span class="vs-label">過去適應優勢</span>
+                <span>飢荒與食物不穩定時提升能量儲備與存活率</span>
+              </div>
+              <div class="vs-row">
+                <span class="vs-label">現代失配風險</span>
+                <span>肥胖、代謝症候群與第二型糖尿病風險上升</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mismatch-card">
+            <div class="mismatch-card-top">
+              <span class="index-num">CASE B · CIRCADIAN</span>
+              <span class="tag-chip tag-chip-petrol">睡眠與節律</span>
+            </div>
+            <h3>關鍵不只是睡多久，而是何時照光</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">工業化社會雖常有更長且看似更有效率的睡眠，但研究發現非工業社會的人反而擁有更強的生理時鐘功能（Yetish et al., 2025）。室內生活、夜間藍光與氣溫控制，可能讓生理時鐘失去原本的環境線索。</p>
+            <div class="vs-box">
+              <div class="vs-row">
+                <span class="vs-label">過去環境線索</span>
+                <span>強烈日間陽光、入夜黑暗與自然晝夜溫差</span>
+              </div>
+              <div class="vs-row">
+                <span class="vs-label">現代失配風險</span>
+                <span>「何時睡、何時照光」節律訊號弱化與錯位</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mismatch-card">
+            <div class="mismatch-card-top">
+              <span class="index-num">CASE C · VISION</span>
+              <span class="tag-chip tag-chip-petrol">近視與光照</span>
+            </div>
+            <h3>室內近距離用眼 × 戶外光照不足</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">東亞近視率快速上升，與其說是基因突然突變，不如說是室內近距離用眼大幅增加、戶外自然光照減少，讓眼球生長訊號與環境刺激出現錯配；研究也顯示增加戶外光照與降低近視進展有關（Long &amp; Zhang, 2018）。</p>
+            <div class="vs-box">
+              <div class="vs-row">
+                <span class="vs-label">過去視覺刺激</span>
+                <span>高強度戶外自然光照與遠距離空間視覺</span>
+              </div>
+              <div class="vs-row">
+                <span class="vs-label">現代失配風險</span>
+                <span>眼球生長調節訊號錯配，加速近視進展</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 1: Circadian & Light Cue Simulator -->
+        <div class="figure-card sim-wrapper">
+          <div class="figure-card-header">
+            <div>
+              <h4 class="figure-card-title">互動實驗室：24 小時生理時鐘與光照／溫度線索模擬器</h4>
+              <div class="figure-card-sub">調整日間戶外光照、夜間螢幕藍光與室內恆溫條件，觀察生理時鐘節律訊號振幅（依據 Yetish et al., 2025 概念模型）</div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="resetCircadianPresets()">恢復「深夜訓練後滑手機」狀態</button>
+          </div>
+
+          <div class="sim-grid">
+            <div class="control-stack">
+              <div class="control-item">
+                <label class="control-label" for="slider-daylight">
+                  <span>日間戶外自然光照</span>
+                  <span id="val-daylight" class="index-num">不足（室內為主）</span>
+                </label>
+                <input type="range" id="slider-daylight" class="range-input" min="0" max="100" value="25" oninput="updateCircadianChart()">
+                <div class="control-hint">白天戶外強光同時校準晝夜節律與提供抑制近視進展的環境訊號。</div>
+              </div>
+
+              <div class="control-item">
+                <label class="control-label" for="slider-bluelight">
+                  <span>晚上 21:00 後螢幕與強光暴露</span>
+                  <span id="val-bluelight" class="index-num">高暴露（80%）</span>
+                </label>
+                <input type="range" id="slider-bluelight" class="range-input" min="0" max="100" value="80" oninput="updateCircadianChart()">
+                <div class="control-hint">夜間藍光讓大腦誤判仍處於白晝，延後夜間褪黑調節並削弱節律對比。</div>
+              </div>
+
+              <button type="button" class="toggle-pill" id="btn-temp-cue" aria-pressed="false" onclick="toggleTempCue()">
+                <span>模擬自然入夜降溫線索（非全天候恆溫空調）</span>
+                <span class="toggle-indicator" id="ind-temp-cue">恆溫模式</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="chart-box" style="min-height: 230px;">
+                <svg id="circadian-svg" viewBox="0 0 560 230" role="img" aria-label="24小時生理時鐘環境線索波形圖"></svg>
+              </div>
+              <div class="stat-strip">
+                <div class="stat-item">
+                  <span class="stat-label">節律對比強度</span>
+                  <span class="stat-val" id="stat-rhythm-amp">弱化（扁平訊號）</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">生理時鐘校準時間</span>
+                  <span class="stat-val" id="stat-phase-shift">向後延遲</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">視覺／戶外光保護</span>
+                  <span class="stat-val" id="stat-vision-cue">偏低</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mechanism 2: Trade-offs & Antagonistic Pleiotropy -->
+      <div style="margin-bottom: var(--space-xl); padding-top: var(--space-lg); border-top: var(--hairline-rule);">
+        <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="dossier-pill">機制 02</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">權衡取捨：同一個基因，年輕時幫你，年老時未必</h3>
+        </div>
+
+        <div class="split-grid">
+          <div class="prose">
+            <p>演化從來不是追求工程學上的「完美設計」，而是資源有限下的不斷權衡。某個基因變異，可能讓人類在食物短缺時更容易儲存脂肪，或在面對細菌與寄生蟲感染時更快啟動強烈發炎反應。</p>
+            <p>在古代，這些性狀都能顯著提高年輕時期的生存與生殖成功機會；然而在營養過剩、醫療延長壽命的現代社會，同樣的基因機制卻可能在中老年階段拉高心血管疾病、糖尿病或自體免疫疾病的風險（Corbett et al., 2018）。</p>
+            <p>這正是演化醫學中的<span class="hl-term">「拮抗性多效性」（antagonistic pleiotropy）</span>：一個基因或性狀在不同生命階段、不同環境條件下，同時帶有好處與代價。演化醫學關心的不是找出單一「壞基因」，而是這些原本合理的生命權衡，如何在現代環境中被過度放大。</p>
+          </div>
+
+          <!-- Interactive Lab 2: Antagonistic Pleiotropy Explorer -->
+          <div class="figure-card">
+            <div class="figure-card-header">
+              <div>
+                <h4 class="figure-card-title">互動模型：拮抗性多效性（生命階段 × 環境）權衡圖</h4>
+                <div class="figure-card-sub">選擇性狀並切換環境條件，觀察同一組基因如何從「早期生存紅利」轉為「晚年疾病代價」</div>
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-choice" id="btn-trait-fat" aria-pressed="true" onclick="setTrait('fat')">
+                高效率脂肪儲存傾向
+              </button>
+              <button type="button" class="btn-choice" id="btn-trait-inflam" aria-pressed="false" onclick="setTrait('inflam')">
+                高反應性發炎防禦傾向
+              </button>
+            </div>
+
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-choice" id="btn-env-ancient" aria-pressed="false" onclick="setTraitEnv('ancient')">
+                資源匱乏／高感染壓力環境
+              </button>
+              <button type="button" class="btn-choice" id="btn-env-modern" aria-pressed="true" onclick="setTraitEnv('modern')">
+                營養過剩／長壽現代環境
+              </button>
+            </div>
+
+            <div class="chart-box" style="min-height: 215px;">
+              <svg id="pleiotropy-svg" viewBox="0 0 540 215" role="img" aria-label="拮抗性多效性生命週期利弊曲線圖"></svg>
+            </div>
+
+            <div id="pleiotropy-note" class="factor-detail-box" style="margin-top: var(--space-sm);">
+              在營養過剩且平均壽命延長的現代環境中，年輕時幫助度過飢荒的高效儲能傾向失去消耗出口，隨年齡累積成為代謝症候群與心血管風險。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mechanism 3: Over-activated Adaptation & Thrifty Genotype -->
+      <div style="padding-top: var(--space-lg); border-top: var(--hairline-rule);">
+        <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="dossier-pill">機制 03</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">適應機制：不是缺陷，而是「過度啟動的保護」</h3>
+        </div>
+
+        <div class="split-grid-reverse">
+          <!-- Interactive Lab 3: Acute vs Chronic + Multi-factor Thrifty Genotype -->
+          <div class="figure-card">
+            <div class="figure-card-header">
+              <div>
+                <h4 class="figure-card-title">保護機制如何越界？急性反應 vs. 長期低度啟動</h4>
+                <div class="figure-card-sub">切換反應持續時間與頻率，對照運動表現情境與現代慢性風險</div>
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-choice" id="btn-act-acute" aria-pressed="true" onclick="setActivation('acute')">
+                急性啟動（短期保護／備戰）
+              </button>
+              <button type="button" class="btn-choice" id="btn-act-chronic" aria-pressed="false" onclick="setActivation('chronic')">
+                長期低度反覆啟動（慢性負荷）
+              </button>
+            </div>
+
+            <div id="activation-cards" style="display:grid; gap:var(--space-sm);">
+              <div class="system-row" style="cursor:default; background:var(--positive-soft); border-color:var(--positive);">
+                <span class="system-row-title">急性發炎反應</span>
+                <span class="tag-chip tag-chip-ok">保護與修復</span>
+                <span class="system-row-detail">快速清除病原體、啟動運動後微損傷的組織修復流程，任務完成後順利消退。</span>
+              </div>
+              <div class="system-row" style="cursor:default; background:var(--positive-soft); border-color:var(--positive);">
+                <span class="system-row-title">短期壓力反應</span>
+                <span class="tag-chip tag-chip-ok">專注與動員</span>
+                <span class="system-row-detail">在比賽鳴槍前或資格考前動員能量、提高警覺與注意力，協助度過關鍵挑戰。</span>
+              </div>
+              <div class="system-row" style="cursor:default; background:var(--positive-soft); border-color:var(--positive);">
+                <span class="system-row-title">能量儲存機制</span>
+                <span class="tag-chip tag-chip-ok">備援緩衝</span>
+                <span class="system-row-detail">在訓練消耗大或食物不穩定時期提供肝醣與脂肪能量緩衝，維持生理機能。</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline-rule);">
+              <div class="figure-card-title" style="font-size:1rem;">「節儉基因」假說的多因子拼圖（點擊檢視各層交互作用）</div>
+              <div class="factor-grid" role="group" aria-label="節儉基因多因子模型">
+                <button type="button" class="factor-btn" id="fac-thrifty" aria-pressed="true" onclick="selectFactor('thrifty')">
+                  <span class="index-num">01</span>
+                  <strong>節儉基因假說</strong>
+                </button>
+                <button type="button" class="factor-btn" id="fac-poly" aria-pressed="false" onclick="selectFactor('poly')">
+                  <span class="index-num">02</span>
+                  <strong>多基因交互</strong>
+                </button>
+                <button type="button" class="factor-btn" id="fac-epi" aria-pressed="false" onclick="selectFactor('epi')">
+                  <span class="index-num">03</span>
+                  <strong>表觀遺傳</strong>
+                </button>
+                <button type="button" class="factor-btn" id="fac-env" aria-pressed="false" onclick="selectFactor('env')">
+                  <span class="index-num">04</span>
+                  <strong>社會與行為環境</strong>
+                </button>
+              </div>
+              <div id="factor-detail" class="factor-detail-box">
+                <strong>節儉基因（Thrifty Genotype）假說：</strong>在食物供給不穩定的演變歷史中，較容易儲存能量的基因型具備生存優勢；但進入現代工業化飲食與低活動量環境後，同樣的基因型會與肥胖、代謝症候群及第二型糖尿病風險增加有關（Joffe &amp; Zimmet, 1998）。
+              </div>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>發炎反應、壓力荷爾蒙與能量儲存，從來就不是身體設計上的瑕疵——它們本來都是演化精選出的<strong>自我保護機制</strong>。急性發炎幫你對抗外來感染與修復運動後的肌肉組織；短期壓力反應讓你在重要比賽或口試前迅速集中注意力。</p>
+            <p>真正的轉折點在於「時間與頻率」：當現代生活讓這些反應處於<span class="hl-term">長期、低度、反覆被啟動</span>的狀態（例如長期睡眠債、持續高壓、久坐與促發炎飲食），原本用來保護身體的警報系統就會從防禦轉為慢性傷害。</p>
+            <p>經典的<span class="hl-petrol">「節儉基因」（thrifty genotype）假說</span>正是用來說明這個轉折的思考框架（Joffe &amp; Zimmet, 1998）。不過，體育與健康科學研究生必須特別留意：<strong>它是一個幫助理解的科學假說，而不是「單一基因決定命運」</strong>。個體實際的健康風險，同時牽涉多基因效應、表觀遺傳（epigenetics）、早期成長條件、社會經濟環境與日常行為因素的交織影響。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Ethics & Modern Environmental Design Studio -->
+    <section id="sec-03" class="lecture-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">ETHICS &amp; MODERN DESIGN · 倫理提醒與環境設計</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">給研究生的一個重要提醒：別把演化當成「怪罪個案」的工具</h2>
+      <p class="section-standfirst">演化失配解釋的是「族群層次的風險為何上升」，而不是用來指責「這個人為什麼不努力」。</p>
+
+      <div class="studio-grid">
+        <div class="prose">
+          <p>同樣住在都市、同樣吃外食、甚至同在一個訓練隊伍裡，每個人的基因背景、成長環境、經濟條件、課業與競技壓力、以及能夠好好睡覺的機會都截然不同。把複雜的多因子健康問題簡化成「你不夠自律」或「你意志力太差」，<span class="hl-term">既不科學，也不公平</span>。</p>
+          <p>對運動科學、公共衛生與健康促進研究者來說，一個更有力量也更準確的提問是：</p>
+          <blockquote style="margin: var(--space-md) 0; padding: var(--space-md) var(--space-lg); background: var(--surface-container); border-left: 4px solid var(--primary-container); font-family: var(--font-headline); font-weight: 700; font-size: 1.12rem; line-height: 1.55;">
+            「我們能不能設計一個更符合身體演化需求的現代環境？」
+          </blockquote>
+          <p>這不是要求大家放棄現代生活回到原始時代，而是<span class="hl-petrol">「用演化知識做現代設計」</span>——透過調整光線、建築動線、作息制度與飲食預設選項，讓身體不必每天靠消耗意志力去對抗環境。</p>
+        </div>
+
+        <!-- Interactive Modern Environmental Design Studio -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <h3 class="figure-card-title">現代環境設計工作室：五項系統降壓介入</h3>
+              <div class="figure-card-sub">勾選可執行的環境改造措施，觀察它們如何緩解四大生理系統的失配負荷</div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="toggleAllDesignLevers()">一鍵全選／重設</button>
+          </div>
+
+          <div class="control-stack" style="margin-bottom: var(--space-lg);">
+            <button type="button" class="toggle-pill" id="lev-activity" aria-pressed="true" onclick="toggleLever('activity')">
+              <span>01 增加日常步行與非訓練時段身體活動（打破久坐）</span>
+              <span class="toggle-indicator" id="ind-lev-activity">已啟用</span>
+            </button>
+            <button type="button" class="toggle-pill" id="lev-daylight" aria-pressed="false" onclick="toggleLever('daylight')">
+              <span>02 安排規律日間戶外光照（實驗室午休到戶外走動）</span>
+              <span class="toggle-indicator" id="ind-lev-daylight">未啟用</span>
+            </button>
+            <button type="button" class="toggle-pill" id="lev-sleep" aria-pressed="false" onclick="toggleLever('sleep')">
+              <span>03 固定睡眠與起床時間（穩定生理時鐘相位）</span>
+              <span class="toggle-indicator" id="ind-lev-sleep">未啟用</span>
+            </button>
+            <button type="button" class="toggle-pill" id="lev-dimnight" aria-pressed="false" onclick="toggleLever('dimnight')">
+              <span>04 減少夜間強光與螢幕藍光（訓練後調暗室內光源）</span>
+              <span class="toggle-indicator" id="ind-lev-dimnight">未啟用</span>
+            </button>
+            <button type="button" class="toggle-pill" id="lev-foodenv" aria-pressed="false" onclick="toggleLever('foodenv')">
+              <span>05 讓原型健康食物更容易取得（重塑隊伍與宿舍飲食預設）</span>
+              <span class="toggle-indicator" id="ind-lev-foodenv">未啟用</span>
+            </button>
+          </div>
+
+          <div class="meter-list" aria-live="polite">
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>能量代謝與飽足平衡</span>
+                <span class="index-num" id="score-metabolic">40% 相容</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-metabolic" style="width:40%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>晝夜節律與睡眠線索強度</span>
+                <span class="index-num" id="score-circadian">20% 相容</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-circadian" style="width:20%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>視覺發育與戶外光訊號</span>
+                <span class="index-num" id="score-vision">25% 相容</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-vision" style="width:25%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>壓力與慢性發炎緩衝</span>
+                <span class="index-num" id="score-immune">35% 相容</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-immune" style="width:35%;"></div></div>
+            </div>
+          </div>
+
+          <div id="studio-summary" class="factor-detail-box" style="margin-top: var(--space-md);">
+            目前已啟用 <strong>1 / 5</strong> 項環境設計。加入日間戶外光照與夜間減光，能同步大幅改善生理時鐘與視覺環境訊號。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Quick Check & References -->
+    <section id="sec-04" class="lecture-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">CONCEPT CHECK &amp; REFERENCES · 觀念辨析與文獻索引</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">課堂觀念即時辨析與延伸閱讀</h2>
+      <p class="section-standfirst">在進入論文研讀前，先檢視三個運動科學與公共衛生領域最容易誤讀的演化醫學命題。</p>
+
+      <div class="quiz-grid" style="margin-bottom: var(--space-2xl);">
+        <article class="quiz-card">
+          <h3 class="quiz-q">01. 如果有人主張「演化失配證明現代人應該完全模仿舊石器時代生活，因為祖先比較健康」，從演化醫學角度來看哪裡有問題？</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'a', this)">
+              <span>A. 祖先確實比較長壽且沒有任何疾病，只是現代人做不到</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'b', this)">
+              <span>B. 演化失配並非浪漫復古，也不是說祖先更健康，而是指出「舊適應機制與新環境不相容」，目標是用演化知識設計現代環境</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'c', this)">
+              <span>C. 因為人類基因在過去一百年已經完成全面適應，不存在失配問題</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1"></div>
+        </article>
+
+        <article class="quiz-card">
+          <h3 class="quiz-q">02. 為什麼「節儉基因（Thrifty Genotype）」假說不能被簡化為「某個人得糖尿病完全是單一基因註定」？</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'a', this)">
+              <span>A. 因為它是一個幫助理解能量儲存演化權衡的假說，實際風險還涉及多基因、表觀遺傳（epigenetics）、社會環境與行為因素</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'b', this)">
+              <span>B. 因為代謝症候群與基因毫無關聯，只取決於晚上十點有沒有喝珍奶</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'c', this)">
+              <span>C. 因為只有運動員才擁有節儉基因，一般族群並沒有這個機制</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2"></div>
+        </article>
+
+        <article class="quiz-card">
+          <h3 class="quiz-q">03. 關於工業化社會與非工業社會的睡眠比較（Yetish et al., 2025），下列哪一項最符合課堂重點？</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'a', this)">
+              <span>A. 只要每天睡滿固定小時數，幾點睡覺、白天有沒有照光完全不影響生理時鐘</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'b', this)">
+              <span>B. 工業化社會的睡眠時數與效率較差，所以生理時鐘功能一定較弱</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'c', this)">
+              <span>C. 工業化社會雖有較長、較有效率的睡眠，但非工業社會反而有更強的生理時鐘功能；重點不只是「睡多久」，還包含「何時睡與何時照光」</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3"></div>
+        </article>
+      </div>
+
+      <!-- Academic References -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="figure-card-title">參考文獻與延伸閱讀</h3>
+            <div class="figure-card-sub">本互動講義內容全面依據以下同儕審查學術文獻整理（不含虛構數據）</div>
+          </div>
+        </div>
+        <ol class="ref-list">
+          <li class="ref-item">
+            <span class="index-num">01</span>
+            <div>Corbett, S., Courtiol, A., Lummaa, V., Moorad, J., &amp; Stearns, S. (2018). The transition to modernity and chronic disease: mismatch and natural selection. <em>Nature Reviews Genetics</em>, 19, 419–430. <span class="ref-domain">(nature.com)</span></div>
+          </li>
+          <li class="ref-item">
+            <span class="index-num">02</span>
+            <div>Lea, A. J., et al. (2023). Applying an evolutionary mismatch framework to understand disease susceptibility. <em>PLoS Biology</em>, 21(9), e3002311. <span class="ref-domain">(journals.plos.org)</span></div>
+          </li>
+          <li class="ref-item">
+            <span class="index-num">03</span>
+            <div>Benton, M. L., et al. (2021). The influence of evolutionary history on human health and disease. <em>Nature Reviews Genetics</em>, 22, 269–283. <span class="ref-domain">(pmc.ncbi.nlm.nih.gov)</span></div>
+          </li>
+          <li class="ref-item">
+            <span class="index-num">04</span>
+            <div>Joffe, B., &amp; Zimmet, P. (1998). The thrifty genotype in type 2 diabetes: an unfinished symphony moving to its finale? <em>Endocrine</em>, 9(2), 139–141. <span class="ref-domain">(pubmed.ncbi.nlm.nih.gov)</span></div>
+          </li>
+          <li class="ref-item">
+            <span class="index-num">05</span>
+            <div>Long, E., &amp; Zhang, Y. (2018). Evolutionary medicine: Why does prevalence of myopia increase? <em>PMC</em> (相關戶外光照與近視進展實證另見 PMC8721425). <span class="ref-domain">(pmc.ncbi.nlm.nih.gov)</span></div>
+          </li>
+          <li class="ref-item">
+            <span class="index-num">06</span>
+            <div>Yetish, G., et al. (2025). Are humans facing a sleep epidemic or enlightenment? <em>Proceedings of the Royal Society B</em>, 292(2041), 20242319. <span class="ref-domain">(royalsocietypublishing.org)</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Defensive JS: template literals for strings, hoisted function declarations, null guards */
+    const state = {
+      era: `modern`,
+      selectedSystem: `metabolic`,
+      tempCue: false,
+      trait: `fat`,
+      traitEnv: `modern`,
+      activation: `acute`,
+      factor: `thrifty`,
+      levers: {
+        activity: true,
+        daylight: false,
+        sleep: false,
+        dimnight: false,
+        foodenv: false
+      }
+    };
+
+    const SYSTEM_DATA = {
+      savanna: {
+        badge: `數十萬年演化環境`,
+        metabolic: {
+          tag: `存活優勢`,
+          cls: `tag-chip tag-chip-ok`,
+          desc: `食物來源不穩定且需要大量覓食活動；高效率吸收與儲存能量能協助度過斷糧期，提升存活率。`
+        },
+        circadian: {
+          tag: `強生理時鐘`,
+          cls: `tag-chip tag-chip-ok`,
+          desc: `強烈的日間陽光、入夜全黑與自然晝夜溫差，為身體提供精準而穩定的生理時鐘校準訊號。`
+        },
+        vision: {
+          tag: `自然訊號匹配`,
+          cls: `tag-chip tag-chip-ok`,
+          desc: `長時間處於戶外高亮度自然光照與遠距離視野中，眼球生長調節訊號獲得充分刺激，不易產生屈光錯配。`
+        },
+        immune: {
+          tag: `精準急性防禦`,
+          cls: `tag-chip tag-chip-ok`,
+          desc: `面對外傷、急性感染與掠食者威脅時快速啟動發炎與壓力反應，危機解除後即回落休息。`
+        }
+      },
+      modern: {
+        badge: `現代深夜場景`,
+        metabolic: {
+          tag: `熱量過剩失配`,
+          cls: `tag-chip tag-chip-alert`,
+          desc: `全天候高熱量飲品可得加上活動量下降，使原本「多存一點能量」的保護傾向推向肥胖與代謝症候群風險。`
+        },
+        circadian: {
+          tag: `光溫線索混亂`,
+          cls: `tag-chip tag-chip-alert`,
+          desc: `室內生活、夜間螢幕藍光與恆溫空調，讓生理時鐘失去日出日落與溫差線索，影響何時睡與節律強度。`
+        },
+        vision: {
+          tag: `近距用眼錯配`,
+          cls: `tag-chip tag-chip-alert`,
+          desc: `長時間室內近距離閱讀加上戶外自然強光減少，使眼球生長調節訊號出現錯配，推升近視進展風險。`
+        },
+        immune: {
+          tag: `慢性低度啟動`,
+          cls: `tag-chip tag-chip-alert`,
+          desc: `原本用於應對急性感染與短期備戰的保護機制，在長期壓力與熬夜下反覆低度啟動，轉為組織與代謝負擔。`
+        }
+      }
+    };
+
+    function setEraMode(mode) {
+      state.era = mode;
+      const btnSav = document.getElementById(`btn-era-savanna`);
+      const btnMod = document.getElementById(`btn-era-modern`);
+      if (btnSav) btnSav.setAttribute(`aria-pressed`, String(mode === `savanna`));
+      if (btnMod) btnMod.setAttribute(`aria-pressed`, String(mode === `modern`));
+
+      const eraData = SYSTEM_DATA[mode];
+      const badge = document.getElementById(`diag-era-badge`);
+      if (badge && eraData) {
+        badge.textContent = eraData.badge;
+        badge.className = mode === `savanna` ? `tag-chip tag-chip-ok` : `tag-chip`;
+      }
+
+      const keys = [`metabolic`, `circadian`, `vision`, `immune`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const tagEl = document.getElementById(`sys-tag-` + k);
+        const descEl = document.getElementById(`sys-desc-` + k);
+        if (tagEl && eraData[k]) {
+          tagEl.textContent = eraData[k].tag;
+          tagEl.className = eraData[k].cls;
+        }
+        if (descEl && eraData[k]) {
+          descEl.textContent = eraData[k].desc;
+        }
+      }
+    }
+
+    function selectSystem(sys) {
+      state.selectedSystem = sys;
+      const keys = [`metabolic`, `circadian`, `vision`, `immune`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const el = document.getElementById(`sys-btn-` + k);
+        if (el) el.setAttribute(`aria-selected`, String(k === sys));
+      }
+    }
+
+    /* Lab 1: Circadian & Light Cue Chart */
+    function toggleTempCue() {
+      state.tempCue = !state.tempCue;
+      const btn = document.getElementById(`btn-temp-cue`);
+      const ind = document.getElementById(`ind-temp-cue`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(state.tempCue));
+      if (ind) ind.textContent = state.tempCue ? `自然溫差` : `恆溫模式`;
+      updateCircadianChart();
+    }
+
+    function resetCircadianPresets() {
+      const dl = document.getElementById(`slider-daylight`);
+      const bl = document.getElementById(`slider-bluelight`);
+      if (dl) dl.value = `25`;
+      if (bl) bl.value = `80`;
+      state.tempCue = false;
+      const btn = document.getElementById(`btn-temp-cue`);
+      const ind = document.getElementById(`ind-temp-cue`);
+      if (btn) btn.setAttribute(`aria-pressed`, `false`);
+      if (ind) ind.textContent = `恆溫模式`;
+      updateCircadianChart();
+    }
+
+    function updateCircadianChart() {
+      const dlEl = document.getElementById(`slider-daylight`);
+      const blEl = document.getElementById(`slider-bluelight`);
+      const svg = document.getElementById(`circadian-svg`);
+      if (!dlEl || !blEl || !svg) return;
+
+      const daylight = Number(dlEl.value);
+      const bluelight = Number(blEl.value);
+      const tempBonus = state.tempCue ? 18 : 0;
+
+      const valDl = document.getElementById(`val-daylight`);
+      const valBl = document.getElementById(`val-bluelight`);
+      if (valDl) {
+        if (daylight >= 70) valDl.textContent = `充足（戶外達標 ` + daylight + `%）`;
+        else if (daylight >= 40) valDl.textContent = `中等（` + daylight + `%）`;
+        else valDl.textContent = `不足（室內為主 ` + daylight + `%）`;
+      }
+      if (valBl) {
+        if (bluelight >= 65) valBl.textContent = `高暴露（` + bluelight + `%）`;
+        else if (bluelight >= 30) valBl.textContent = `中度暴露（` + bluelight + `%）`;
+        else valBl.textContent = `低干擾（` + bluelight + `%）`;
+      }
+
+      /* Compute conceptual circadian signal clarity (0 to 100) and phase shift */
+      const strength = Math.max(15, Math.min(100, Math.round(35 + daylight * 0.52 - bluelight * 0.35 + tempBonus)));
+      const phaseShiftHours = ((bluelight / 100) * 2.2 - (daylight / 100) * 0.6).toFixed(1);
+
+      const statAmp = document.getElementById(`stat-rhythm-amp`);
+      const statPhase = document.getElementById(`stat-phase-shift`);
+      const statVision = document.getElementById(`stat-vision-cue`);
+
+      if (statAmp) {
+        if (strength >= 72) {
+          statAmp.textContent = `清晰強健（` + strength + ` 分）`;
+          statAmp.style.color = `var(--positive)`;
+        } else if (strength >= 48) {
+          statAmp.textContent = `中等訊號（` + strength + ` 分）`;
+          statAmp.style.color = `var(--tertiary)`;
+        } else {
+          statAmp.textContent = `弱化扁平（` + strength + ` 分）`;
+          statAmp.style.color = `var(--error)`;
+        }
+      }
+      if (statPhase) {
+        const numShift = Number(phaseShiftHours);
+        if (numShift > 0.8) {
+          statPhase.textContent = `延後約 +` + phaseShiftHours + ` 小時`;
+          statPhase.style.color = `var(--error)`;
+        } else if (numShift > 0.2) {
+          statPhase.textContent = `略延後 +` + phaseShiftHours + ` 小時`;
+          statPhase.style.color = `var(--tertiary)`;
+        } else {
+          statPhase.textContent = `穩定對齊自然日夜`;
+          statPhase.style.color = `var(--positive)`;
+        }
+      }
+      if (statVision) {
+        if (daylight >= 65) {
+          statVision.textContent = `戶外光線充足`;
+          statVision.style.color = `var(--positive)`;
+        } else if (daylight >= 35) {
+          statVision.textContent = `需再增加戶外時間`;
+          statVision.style.color = `var(--tertiary)`;
+        } else {
+          statVision.textContent = `偏低（近視錯配風險）`;
+          statVision.style.color = `var(--error)`;
+        }
+      }
+
+      /* Render 24h circadian SVG wave (6:00 to 6:00 next day) */
+      const W = 560;
+      const H = 230;
+      const padL = 42;
+      const padR = 20;
+      const padT = 26;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const midY = padT + plotH * 0.52;
+
+      /* Reference non-industrial strong wave */
+      let refPoints = [];
+      let userPoints = [];
+      const steps = 48;
+      const ampRef = plotH * 0.40;
+      const ampUser = plotH * (0.12 + (strength / 100) * 0.29);
+      const shiftRad = (Number(phaseShiftHours) / 24) * Math.PI * 2;
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = padL + t * plotW;
+        const angle = t * Math.PI * 2 - Math.PI * 0.15;
+        const yRef = midY - Math.sin(angle) * ampRef;
+        const yUsr = midY - Math.sin(angle - shiftRad) * ampUser;
+        refPoints.push(x.toFixed(1) + `,` + yRef.toFixed(1));
+        userPoints.push(x.toFixed(1) + `,` + yUsr.toFixed(1));
+      }
+
+      /* Night band from 21:00 (t = 15/24 = 0.625) to 06:00 (t = 1.0) */
+      const nightX = padL + 0.625 * plotW;
+      const nightW = plotW * 0.375;
+      const hoursLabels = [
+        { t: 0, txt: `06:00` },
+        { t: 0.25, txt: `12:00` },
+        { t: 0.5, txt: `18:00` },
+        { t: 0.625, txt: `21:00` },
+        { t: 0.75, txt: `00:00` },
+        { t: 1, txt: `06:00` }
+      ];
+
+      let axisMarkup = ``;
+      for (let j = 0; j < hoursLabels.length; j++) {
+        const hl = hoursLabels[j];
+        const hx = padL + hl.t * plotW;
+        axisMarkup += `<line x1="${hx.toFixed(1)}" y1="${padT}" x2="${hx.toFixed(1)}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>`;
+        axisMarkup += `<text x="${hx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${hl.txt}</text>`;
+      }
+
+      const blueOverlayOpacity = (bluelight / 100) * 0.26;
+
+      svg.innerHTML = `
+        <rect x="${nightX.toFixed(1)}" y="${padT}" width="${nightW.toFixed(1)}" height="${plotH}" fill="var(--surface-container)" />
+        <rect x="${nightX.toFixed(1)}" y="${padT}" width="${nightW.toFixed(1)}" height="${plotH}" fill="var(--data-2)" fill-opacity="${blueOverlayOpacity.toFixed(2)}" />
+        ${axisMarkup}
+        <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${W - padR}" y2="${midY.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>
+        <text x="${padL + 6}" y="${padT + 14}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">日間清醒警覺高峰</text>
+        <text x="${nightX + 8}" y="${padT + 14}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10.5">夜間藍光與入睡區間</text>
+        <polyline points="${refPoints.join(` `)}" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4"/>
+        <polyline points="${userPoints.join(` `)}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${padL + plotW * 0.25}" y="${padT + 30}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">虛線：自然光溫線索（強節律）</text>
+        <text x="${padL + plotW * 0.25}" y="${padT + 45}" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10.5" font-weight="600">實線：目前設定之節律訊號</text>
+      `;
+    }
+
+    /* Lab 2: Antagonistic Pleiotropy Curve */
+    const PLEIOTROPY_INFO = {
+      fat: {
+        ancient: `在食物匱乏且壽命較短的環境中，高效儲存脂肪讓年輕個體更有能力度過飢荒、維持生殖與存活，晚年慢性代謝負擔幾乎沒有機會顯現。`,
+        modern: `在營養過剩且平均壽命延長的現代環境中，年輕時幫助存活的高效儲能傾向失去消耗出口，隨年齡累積成為代謝症候群、第二型糖尿病與心血管風險。`
+      },
+      inflam: {
+        ancient: `面對高傳染病與外傷威脅的環境，快速且強烈的發炎反應能大幅提升年輕時期的存活率，是自然選擇保留下來的防禦利器。`,
+        modern: `在感染威脅大幅下降但壽命延長的現代，過度敏感的發炎系統在中老年階段容易轉為慢性低度發炎與自體免疫疾病風險。`
+      }
+    };
+
+    function setTrait(t) {
+      state.trait = t;
+      const b1 = document.getElementById(`btn-trait-fat`);
+      const b2 = document.getElementById(`btn-trait-inflam`);
+      if (b1) b1.setAttribute(`aria-pressed`, String(t === `fat`));
+      if (b2) b2.setAttribute(`aria-pressed`, String(t === `inflam`));
+      updatePleiotropyChart();
+    }
+
+    function setTraitEnv(e) {
+      state.traitEnv = e;
+      const b1 = document.getElementById(`btn-env-ancient`);
+      const b2 = document.getElementById(`btn-env-modern`);
+      if (b1) b1.setAttribute(`aria-pressed`, String(e === `ancient`));
+      if (b2) b2.setAttribute(`aria-pressed`, String(e === `modern`));
+      updatePleiotropyChart();
+    }
+
+    function updatePleiotropyChart() {
+      const svg = document.getElementById(`pleiotropy-svg`);
+      const note = document.getElementById(`pleiotropy-note`);
+      if (!svg) return;
+
+      const isModern = state.traitEnv === `modern`;
+      const isFat = state.trait === `fat`;
+      if (note && PLEIOTROPY_INFO[state.trait]) {
+        note.textContent = PLEIOTROPY_INFO[state.trait][state.traitEnv];
+      }
+
+      const W = 540;
+      const H = 215;
+      const padL = 44;
+      const padR = 20;
+      const padT = 26;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const zeroY = padT + plotH * 0.46;
+
+      /* Construct curve: early positive payoff vs late-life risk slope */
+      const earlyBenefit = isModern ? (isFat ? 0.35 : 0.42) : (isFat ? 0.85 : 0.90);
+      const latePenalty = isModern ? (isFat ? -0.92 : -0.84) : (isFat ? -0.20 : -0.25);
+
+      let pts = [];
+      const steps = 40;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps; /* 0 = youth, 1 = older age */
+        const x = padL + u * plotW;
+        /* Smooth transition from positive early-life fitness to late-life cost */
+        const val = earlyBenefit * Math.pow(1 - u, 1.35) + latePenalty * Math.pow(u, 1.55);
+        const y = zeroY - val * (plotH * 0.44);
+        pts.push(x.toFixed(1) + `,` + y.toFixed(1));
+      }
+
+      const reproEndX = padL + plotW * 0.45;
+      const lineColor = isModern ? `var(--data-4)` : `var(--data-3)`;
+
+      svg.innerHTML = `
+        <rect x="${padL}" y="${padT}" width="${plotW * 0.45}" height="${plotH}" fill="var(--positive-soft)" fill-opacity="0.55" />
+        <rect x="${reproEndX.toFixed(1)}" y="${padT}" width="${plotW * 0.55}" height="${plotH}" fill="${isModern ? `var(--error-soft)` : `var(--surface-container)`}" fill-opacity="0.65" />
+        <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="var(--outline)" stroke-width="1.2"/>
+        <line x1="${reproEndX.toFixed(1)}" y1="${padT}" x2="${reproEndX.toFixed(1)}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="${padL + 8}" y="${padT + 14}" fill="var(--positive)" font-family="var(--font-label)" font-size="11" font-weight="600">有利生存與生殖（正向淨效益）</text>
+        <text x="${W - padR - 8}" y="${H - padB - 8}" text-anchor="end" fill="${isModern ? `var(--error)` : `var(--on-surface-variant)`}" font-family="var(--font-label)" font-size="11" font-weight="600">${isModern ? `現代延壽環境：慢性風險放大區` : `古早環境：高齡期較少進入風險放大區`}</text>
+        <polyline points="${pts.join(` `)}" fill="none" stroke="${lineColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${padL}" y="${H - 12}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">青年／生殖高峰期</text>
+        <text x="${W - padR}" y="${H - 12}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">中老年／延壽期</text>
+      `;
+    }
+
+    /* Lab 3: Acute vs Chronic Activation & Multi-factor Thrifty Genotype */
+    const ACTIVATION_DATA = {
+      acute: [
+        {
+          title: `急性發炎反應`,
+          tag: `保護與修復`,
+          chipCls: `tag-chip tag-chip-ok`,
+          bg: `var(--positive-soft)`,
+          bd: `var(--positive)`,
+          desc: `快速清除病原體、啟動運動後微損傷的組織修復流程，任務完成後順利消退。`
+        },
+        {
+          title: `短期壓力反應`,
+          tag: `專注與動員`,
+          chipCls: `tag-chip tag-chip-ok`,
+          bg: `var(--positive-soft)`,
+          bd: `var(--positive)`,
+          desc: `在比賽鳴槍前或資格考前動員能量、提高警覺與注意力，協助度過關鍵挑戰。`
+        },
+        {
+          title: `能量儲存機制`,
+          tag: `備援緩衝`,
+          chipCls: `tag-chip tag-chip-ok`,
+          bg: `var(--positive-soft)`,
+          bd: `var(--positive)`,
+          desc: `在訓練消耗大或食物不穩定時期提供肝醣與脂肪能量緩衝，維持生理機能。`
+        }
+      ],
+      chronic: [
+        {
+          title: `長期低度發炎`,
+          tag: `組織損傷風險`,
+          chipCls: `tag-chip tag-chip-alert`,
+          bg: `var(--error-soft)`,
+          bd: `var(--error)`,
+          desc: `當發炎警報長期低度反覆開啟而無法完全關閉，原本的修復機制會轉為血管與組織慢性負擔。`
+        },
+        {
+          title: `持續性慢性壓力`,
+          tag: `恢復力下降`,
+          chipCls: `tag-chip tag-chip-alert`,
+          bg: `var(--error-soft)`,
+          bd: `var(--error)`,
+          desc: `學業、訓練負荷加上夜間藍光與睡眠不足，讓壓力系統持續空轉，導致疲勞累積與恢復困難。`
+        },
+        {
+          title: `過度持續能量囤積`,
+          tag: `代謝失衡風險`,
+          chipCls: `tag-chip tag-chip-alert`,
+          bg: `var(--error-soft)`,
+          bd: `var(--error)`,
+          desc: `節儉儲存機制在無飢荒的現代持續接收高糖高熱量訊號，使肥胖與第二型糖尿病風險上升。`
+        }
+      ]
+    };
+
+    function setActivation(mode) {
+      state.activation = mode;
+      const b1 = document.getElementById(`btn-act-acute`);
+      const b2 = document.getElementById(`btn-act-chronic`);
+      if (b1) b1.setAttribute(`aria-pressed`, String(mode === `acute`));
+      if (b2) b2.setAttribute(`aria-pressed`, String(mode === `chronic`));
+
+      const container = document.getElementById(`activation-cards`);
+      if (!container || !ACTIVATION_DATA[mode]) return;
+
+      const list = ACTIVATION_DATA[mode];
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        html += `
+          <div class="system-row" style="cursor:default; background:${item.bg}; border-color:${item.bd};">
+            <span class="system-row-title">${item.title}</span>
+            <span class="${item.chipCls}">${item.tag}</span>
+            <span class="system-row-detail">${item.desc}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    const FACTOR_TEXTS = {
+      thrifty: `<strong>節儉基因（Thrifty Genotype）假說：</strong>在食物供給不穩定的演變歷史中，較容易儲存能量的基因型具備生存優勢；但進入現代工業化飲食與低活動量環境後，同樣的基因型會與肥胖、代謝症候群及第二型糖尿病風險增加有關（Joffe &amp; Zimmet, 1998）。`,
+      poly: `<strong>多基因效應（Polygenic Architecture）：</strong>慢性代謝疾病極少由單一「壞基因」主導，而是成百上千個微效基因變異在不同環境閾值下的累加表現；這也是為什麼演化醫學談的是「族群風險機率」，而非單一基因決定命運。`,
+      epi: `<strong>表觀遺傳（Epigenetics）：</strong>胎兒期與早年成長環境的營養狀態、壓力與作息訊號，會透過表觀遺傳調控影響基因表現開關，改變個體成年後對現代高熱量環境的代謝反應彈性。`,
+      env: `<strong>社會環境與行為因素：</strong>外食結構、經濟條件、工時與訓練課表、夜間光害與健康食物的可近性，都會直接決定哪些生理適應機制被推向極限，絕對不能簡化為個人自律問題。`
+    };
+
+    function selectFactor(fac) {
+      state.factor = fac;
+      const keys = [`thrifty`, `poly`, `epi`, `env`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`fac-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === fac));
+      }
+      const box = document.getElementById(`factor-detail`);
+      if (box && FACTOR_TEXTS[fac]) {
+        box.innerHTML = FACTOR_TEXTS[fac];
+      }
+    }
+
+    /* Section 03: Modern Environmental Design Studio */
+    function toggleLever(key) {
+      state.levers[key] = !state.levers[key];
+      const btn = document.getElementById(`lev-` + key);
+      const ind = document.getElementById(`ind-lev-` + key);
+      const active = state.levers[key];
+      if (btn) btn.setAttribute(`aria-pressed`, String(active));
+      if (ind) ind.textContent = active ? `已啟用` : `未啟用`;
+      updateStudioMeters();
+    }
+
+    function toggleAllDesignLevers() {
+      const keys = [`activity`, `daylight`, `sleep`, `dimnight`, `foodenv`];
+      let allOn = true;
+      for (let i = 0; i < keys.length; i++) {
+        if (!state.levers[keys[i]]) {
+          allOn = false;
+          break;
+        }
+      }
+      const target = !allOn;
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        state.levers[k] = target;
+        const btn = document.getElementById(`lev-` + k);
+        const ind = document.getElementById(`ind-lev-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, String(target));
+        if (ind) ind.textContent = target ? `已啟用` : `未啟用`;
+      }
+      updateStudioMeters();
+    }
+
+    function updateStudioMeters() {
+      const L = state.levers;
+      const metabolic = 20 + (L.activity ? 30 : 0) + (L.foodenv ? 30 : 0) + (L.sleep ? 20 : 0);
+      const circadian = 15 + (L.daylight ? 30 : 0) + (L.sleep ? 30 : 0) + (L.dimnight ? 25 : 0);
+      const vision = 25 + (L.daylight ? 55 : 0) + (L.dimnight ? 20 : 0);
+      const immune = 20 + (L.activity ? 20 : 0) + (L.sleep ? 25 : 0) + (L.dimnight ? 15 : 0) + (L.foodenv ? 20 : 0);
+
+      const metrics = [
+        { id: `metabolic`, val: Math.min(100, metabolic) },
+        { id: `circadian`, val: Math.min(100, circadian) },
+        { id: `vision`, val: Math.min(100, vision) },
+        { id: `immune`, val: Math.min(100, immune) }
+      ];
+
+      for (let i = 0; i < metrics.length; i++) {
+        const m = metrics[i];
+        const scoreEl = document.getElementById(`score-` + m.id);
+        const barEl = document.getElementById(`bar-` + m.id);
+        if (scoreEl) scoreEl.textContent = m.val + `% 相容`;
+        if (barEl) {
+          barEl.style.width = m.val + `%`;
+          barEl.style.backgroundColor = m.val >= 75 ? `var(--positive)` : (m.val >= 45 ? `var(--data-1)` : `var(--warning)`);
+        }
+      }
+
+      let activeCount = 0;
+      const keys = [`activity`, `daylight`, `sleep`, `dimnight`, `foodenv`];
+      for (let j = 0; j < keys.length; j++) {
+        if (L[keys[j]]) activeCount++;
+      }
+
+      const summary = document.getElementById(`studio-summary`);
+      if (summary) {
+        if (activeCount === 5) {
+          summary.innerHTML = `已啟用全部 <strong>5 / 5</strong> 項環境設計！透過日光、作息、活動與飲食可近性的協同調整，能讓身體在現代生活裡獲得最接近演化需求的環境線索。`;
+        } else if (activeCount === 0) {
+          summary.innerHTML = `目前尚未啟用環境調整（<strong>0 / 5</strong>）。在現代高壓、室內久坐與夜間藍光環境下，生理系統只能單靠意志力苦撐。`;
+        } else {
+          summary.innerHTML = `目前已啟用 <strong>` + activeCount + ` / 5</strong> 項環境設計。試著搭配「規律日間戶外光照」與「減少夜間螢幕強光」，同步強化生理時鐘與視覺環境保護。`;
+        }
+      }
+    }
+
+    /* Section 04: Concept Check Quiz */
+    const QUIZ_SOLUTIONS = {
+      1: {
+        correct: `b`,
+        fbCorrect: `正確！演化醫學強調的不是「回到洞穴住」的浪漫復古，而是看清基因與環境的「版本不相容」，並利用這些知識來設計更友善的現代生活與訓練環境。`,
+        fbWrong: `再想一下：遠古祖先承受很高的感染與外傷死亡風險，並非毫無疾病；演化失配真正的意義是「舊版適應機制遇上全新現代環境」，提醒我們重新設計現代環境。`
+      },
+      2: {
+        correct: `a`,
+        fbCorrect: `完全正確！「節儉基因」是一個協助理解代謝權衡的經典假說，而非單一基因決定論——實際疾病風險受多基因、表觀遺傳（epigenetics）、社會環境與日常行為共同塑造。`,
+        fbWrong: `請留意機制 03 的重點：演化醫學反對單一基因決定論，也反對將疾病完全歸咎於個人夜晚喝珍奶；實際風險是由基因背景、表觀遺傳與環境因素交互作用產生。`
+      },
+      3: {
+        correct: `c`,
+        fbCorrect: `精準掌握！Yetish et al. (2025) 指出工業化社會雖有更長且較有效率的睡眠，但非工業社會反而保留了更強的生理時鐘功能——關鍵不只在「睡多久」，還包含「何時睡與何時照到光」。`,
+        fbWrong: `參考 Yetish et al. (2025) 的核心發現：問題不只是總睡眠時數，室內生活、夜間藍光與恆溫削弱了環境線索，使「什麼時候睡、什麼時候照到光」變得同樣關鍵。`
+      }
+    };
+
+    function answerQuiz(qNum, choice, btnEl) {
+      const sol = QUIZ_SOLUTIONS[qNum];
+      if (!sol || !btnEl) return;
+
+      const card = btnEl.closest(`.quiz-card`);
+      if (card) {
+        const opts = card.querySelectorAll(`.quiz-opt`);
+        for (let i = 0; i < opts.length; i++) {
+          opts[i].removeAttribute(`data-state`);
+        }
+      }
+
+      const isRight = choice === sol.correct;
+      btnEl.setAttribute(`data-state`, isRight ? `correct` : `wrong`);
+
+      const fb = document.getElementById(`quiz-fb-` + qNum);
+      if (fb) {
+        fb.textContent = isRight ? sol.fbCorrect : sol.fbWrong;
+        fb.classList.add(`visible`);
+      }
+    }
+
+    /* Scroll reveal observer (runs once per element) */
+    function initReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < els.length; i++) els[i].classList.add(`in-view`);
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`in-view`);
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < els.length; i++) {
+        obs.observe(els[i]);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      updateCircadianChart();
+      updatePleiotropyChart();
+      updateStudioMeters();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
